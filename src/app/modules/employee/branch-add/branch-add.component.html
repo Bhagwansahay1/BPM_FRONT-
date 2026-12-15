@@ -1,0 +1,79 @@
+<h2 mat-dialog-title *ngIf="id==0">Add New Branch</h2>
+<h2 mat-dialog-title *ngIf="id!=0">Edit Branch</h2>
+<mat-dialog-content class="mat-typography">
+   
+    <div class="x_content">
+        <form [formGroup]="addForm" (ngSubmit)="submitForm()" class="form-horizontal form-label-left">
+    
+            <!-- <div class="form-group">
+                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="last-name">Select Zone <span class="required">*</span>
+                </label>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                  <select formControlName="zone_id" name="zone_id" required="required" class="form-control col-md-7 col-xs-12">
+                    <option selected disabled value="">--select zone--</option>
+                    <option *ngFor="let row of zones;" value="{{row.id}}">{{row.name}}</option>
+                  </select>
+                  
+                  <div *ngIf="isSubmitted && formControls['zone_id'].errors" class="ValidationError">
+                      <div *ngIf="formControls['zone_id'].errors['required']">Zone is required.</div>
+                  </div>
+  
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="last-name">Select Regional Office <span class="required">*</span>
+                </label>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                  <select formControlName="regional_id" name="regional_id" required="required" class="form-control col-md-7 col-xs-12">
+                    <option selected disabled value="">--select Regional Office--</option>
+                    <option *ngFor="let roww of RegionalOfficeAr;" value="{{roww.id}}">{{roww.name}}</option>
+                  </select>
+                  
+                  <div *ngIf="isSubmitted && formControls['regional_id'].errors" class="ValidationError">
+                      <div *ngIf="formControls['regional_id'].errors['required']">Regional Office is required.</div>
+                  </div>
+  
+                </div>
+              </div> -->
+
+            <div class="form-group">
+              
+                <label class="control-label col-md-3 col-sm-3 col-xs-12" for="first-name">Name <span class="required">*</span>
+                </label>
+              <div class="col-md-6 col-sm-6 col-xs-12">
+                <input type="text" formControlName="name" name="name" id="first-name" required="required" class="form-control col-md-7 col-xs-12" (input)="sanitizeInput($event, 'name')">
+                <div *ngIf="isSubmitted && formControls['name'].errors" class="ValidationError">
+                    <div *ngIf="formControls['name'].errors['required']">Name is required.</div>
+                </div>
+            </div>
+
+
+            </div>
+
+            <div class="form-group">
+              <label class="control-label col-md-3 col-sm-3 col-xs-12" for="last-name">Status <span class="required">*</span>
+              </label>
+              <div class="col-md-6 col-sm-6 col-xs-12">
+                <select formControlName="status" name="status" required="required" class="form-control col-md-7 col-xs-12">
+                    <option value="1">Active</option>
+                    <option value="0">In-Active</option>
+                </select>
+                
+                <div *ngIf="isSubmitted && formControls['status'].errors" class="ValidationError">
+                    <div *ngIf="formControls['status'].errors['required']">Status is required.</div>
+                </div>
+
+              </div>
+            </div>
+           
+            <mat-dialog-actions align="center">
+                <button class="btn btn-primary">Submit</button>
+                <button class="btn btn-danger" (click)="CloseModel()">Cancel</button>
+              </mat-dialog-actions>
+
+          </form>
+    </div>
+
+</mat-dialog-content>
+

@@ -1,0 +1,160 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+      <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2 *ngIf="urlPath == '/rm-auth/select-rule'">Select Rule</h2>
+              <div class="title_right" style="text-align: right">
+                <div class="col-md-11 col-sm-11 col-xs-12" class="example-sidenav-content">
+                  <lyte-button class="ignite-btn-add header-btn" lt-prop-appearance="primary" data-zcqa="listviewInquiriesCreateBtn" click="lyte-button => check(event) ; zt-view-header => openCreateModalForMod(oCurrentModMeta)" mousedown="lyte-button => check(event)" final-style final-class="lyte-button lytePrimaryBtn" lyte-rendered>
+                </lyte-button>
+  
+                  <button
+                    (click)="IsFilterOpen()"
+                    class="btn btn-info"
+                    type="button"
+                  >
+                    Filter's <i *ngIf="IsOpen == 0" class="fa fa-plus"></i>
+                    <i *ngIf="IsOpen == 1" class="fa fa-minus"></i>
+                  </button>
+                </div>
+              </div>
+  
+              <div class="clearfix"></div>
+            </div>
+  
+            <form
+              *ngIf="IsOpen == 1"
+              [formGroup]="searchForm"
+              (ngSubmit)="search()"
+            >
+              <div class="row">
+                <div class="col-sm-3">
+                  <label class="control-label" for="label_id">Status</label>
+                  <select class="form-control" formControlName="status" name="status">
+                    <option disabled="" selected value="">---Select---</option>
+                    <option *ngFor="let item of filterAr['status']">
+                      {{ item }}
+                    </option>
+                  </select>
+                </div>
+  
+                <div class="col-sm-3">
+                  <label class="control-label" for="label_id"
+                    >Date or Date-Range</label
+                  >
+  
+                  <mat-date-range-input
+                    class="form-control"
+                    [rangePicker]="picker"
+                    [max]="maxDate"
+                  >
+                    <input
+                      formControlName="start_date"
+                      matStartDate
+                      placeholder="Start date"
+                      (input)="onDateInput($event, 'start_date')"
+                    />
+                    <input
+                      formControlName="end_date"
+                      matEndDate
+                      placeholder="End date"
+                      (input)="onDateInput($event, 'end_date')"
+                    />
+                  </mat-date-range-input>
+                  <mat-datepicker-toggle
+                    matIconSuffix
+                    [for]="picker"
+                  ></mat-datepicker-toggle>
+                  <mat-date-range-picker
+                    #picker
+                    [max]="maxDate"
+                  ></mat-date-range-picker>
+  
+                  <div
+                    *ngIf="isSubmitted && formControls['start_date'].errors"
+                    class="ValidationError"
+                  >
+                    <div *ngIf="formControls['start_date'].errors['required']">
+                      Date or Date-Range is required.
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="col-sm-3" style="margin-top: 30px">
+                  <input type="submit" value="Search" class="btn btn-primary" />
+  
+                  <input
+                    *ngIf="Is_Export == 1"
+                    type="button"
+                    (click)="ExcelExport()"
+                    value="Export"
+                    class="btn btn-info"
+                  />
+  
+                  <input
+                    type="button"
+                    (click)="ClearSearch()"
+                    value="Reset"
+                    class="btn btn-danger"
+                  />
+                </div>
+  
+                <!-- <hr style="width: 100%;"> -->
+              </div>
+            </form>
+  
+            <div *ngIf="urlPath == '/rm-auth/select-rule'" class="x_content table-responsive">
+              <table datatable [dtOptions]="dtOptions" class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Sr.No</th>
+                    <th>Action</th>
+                    <th>Rule Name</th>
+                    <th>Broker Name</th>
+                    <th>Product</th>
+                    <th>Fuel Type</th>
+                    <th>Insurance Company</th>
+                    <!-- <th>Assigned To</th> -->
+                    <th>Rule Creation D&T</th>
+                    <th>Last Modified D&T</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="dataAr?.length != 0">
+                  <tr *ngFor="let row of dataAr">
+                    <td>{{ row.SrNo }}.</td>
+                    <td style="display: flex; gap: 10px;">
+                      <a
+                        href="javascript:void(0);"
+                        (click)="selectRule(row.id, row.rule)" 
+                        
+                        ><span class="label label-info">Select</span></a
+                      >
+                    </td>
+                    <td>{{ row.name }}</td>
+                    <td>{{ row.brokerName }}</td>
+                    <td>{{ row.product  }}</td>
+                    <td>{{row.fuelType}}</td>
+                    <td>{{row.insuranceCompany}}</td>
+                    <td>{{ row.createdAt }}</td>
+                    <td>{{ row.updatedAt }}</td>
+                  </tr>
+                </tbody>
+  
+                <tbody *ngIf="dataAr?.length == 0">
+                  <tr>
+                    <td colspan="9" align="center">No data available !</td>
+                  </tr>
+                </tbody>
+                <tbody></tbody>
+              </table>
+            </div>           
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /page content -->
+  

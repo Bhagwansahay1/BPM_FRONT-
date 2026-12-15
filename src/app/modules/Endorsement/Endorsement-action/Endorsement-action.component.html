@@ -1,0 +1,319 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <h4 style="font-size: 20px !important; color: #000">
+        Endorsement Action
+      </h4>
+      <div class="x_title">
+        <h4 style="font-size: 20px !important; color: #000">
+          Lead ID:- {{ row.id }}
+        </h4>
+
+        <div class="title_right col-md-10" style="text-align: right">
+          <button (click)="goBack()" class="btn btn-info" type="button">
+            Back <i class="fa fa-reply"></i>
+          </button>
+        </div>
+
+        <div class="clearfix"></div>
+      </div>
+
+      <div class="row customer-details">
+        <ng-container>
+          <div class="col-md-4 col-sm-6 col-xs-12">
+            <div class="form-group" style="color: #000">
+              <!-- <label>Customer Name</label> -->
+              <h2>Customer Name:- {{ row.customer_name }}</h2>
+            </div>
+          </div>
+        </ng-container>
+        <ng-container>
+          <div class="form-group" style="color: #000">
+            <h2>Endorsement Type:- {{ row.endorsement_type }}</h2>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+    <div class="x_panel">
+      <div class="row">
+        <h2><span style="color: #000">Endorsement Detail</span></h2>
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Field Name</th>
+                <th>Current {{ endorsementTypeName }}</th>
+                <th>New {{ endorsementTypeName }}</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="endorsementFields.length != 0">
+              <tr *ngFor="let row of endorsementFields">
+                <td>{{ row.key }}</td>
+                <td>{{ row.old }}</td>
+                <td>{{ row.new }}</td>
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="row['remark'].length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="x_panel">
+      <div class="row">
+        <h2><span style="color: #000">All Documents</span></h2>
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Document Name</th>
+                <th>View Document</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="documentsData.length != 0">
+              <tr *ngFor="let row of documentsData">
+                <td>{{ row.name }}</td>
+                <td>
+                  <a
+                    href="javascript:void(0)"
+                    (click)="openDecryptedLink(row.value)"
+                    style="font-size: 16px"
+                  >
+                    Click to view
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="row['remark'].length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+      <div class="x_panel">
+        <div class="row">
+          <h2><span style="color: #000">Lead Action</span></h2>
+
+          <div class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+            <div class="form-group">
+              <h5>Status<span class="astrik">*</span></h5>
+              <select
+                formControlName="status"
+                name="status"
+                class="form-control"
+              >
+                <option>Select Lead Status</option>
+                <option *ngFor="let item of filterArr['status']">
+                  {{ item }}
+                </option>
+              </select>
+              <div
+                *ngIf="isSubmitted_I && formControls['status'].errors"
+                class="ValidationError"
+              >
+                <div *ngIf="formControls['status'].errors['required']">
+                  Status is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            *ngIf="
+              formControls['status']['value'] == 'Payment Link Shared' &&
+              row.status != 'Payment Link Shared'
+            "
+            class="col-md-4 col-sm-6 col-xs-12 inputMinHeight"
+          >
+            <div class="form-group">
+              <h5>Payment Link<span class="astrik">*</span></h5>
+              <input
+                type="text"
+                id="payment_link"
+                class="form-control"
+                formControlName="payment_link"
+                name="payment_link"
+              />
+              <div
+                *ngIf="isSubmitted_I && formControls['payment_link'].errors"
+                class="ValidationError"
+              >
+                <div *ngIf="formControls['payment_link'].errors['required']">
+                  Payment Link is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+            <div class="form-group">
+              <h5>Remark<span class="astrik">*</span></h5>
+              <input
+                type="text"
+                id="remark"
+                class="form-control"
+                formControlName="remark"
+                name="remark"
+              />
+              <div
+                *ngIf="isSubmitted_I && formControls['remark'].errors"
+                class="ValidationError"
+              >
+                <div *ngIf="formControls['remark'].errors['required']">
+                  Remark is required.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          *ngIf="
+            formControls['status']['value'] == 'Payment Done' ||
+            formControls['status']['value'] == 'Payment Fail'
+          "
+          class="col-md-4 col-sm-6 col-xs-12 inputMinHeight"
+        >
+          <div class="form-group">
+            <h5>Payment Confirmation</h5>
+            <input
+              type="file"
+              (change)="UploadDocss($event, 'payment_doc')"
+              id="payment_doc"
+              class="form-control"
+              formControlName="payment_doc"
+              name="payment_doc"
+            />
+          </div>
+        </div>
+
+        <div
+          *ngIf="formControls['status']['value'] == 'Policy Issued'"
+          class="col-md-4 col-sm-6 col-xs-12 inputMinHeight"
+        >
+          <div class="form-group">
+            <h5>Policy Doc <span class="astrik text-danger">*</span></h5>
+            <input
+              type="file"
+              (change)="UploadDocss($event, 'policy_doc')"
+              id="policy_doc"
+              class="form-control"
+              formControlName="policy_doc"
+              name="policy_doc"
+            />
+          </div>
+        </div>
+
+        <div
+          *ngIf="formControls['status']['value'] == 'Policy Endorsed'"
+          class="col-md-4 col-sm-6 col-xs-12 inputMinHeight"
+        >
+          <div class="form-group">
+            <h5>
+              Endorsement Letter <span class="astrik text-danger">*</span>
+            </h5>
+            <input
+              type="file"
+              (change)="UploadDocss($event, 'endorsement_letter')"
+              id="endorsement_letter"
+              class="form-control"
+              formControlName="endorsement_letter"
+              name="endorsement_letter"
+            />
+          </div>
+        </div>
+        <div
+          *ngIf="formControls['status']['value'] == 'Policy Endorsed'"
+          class="col-md-4 col-sm-6 col-xs-12 inputMinHeight"
+        >
+          <div class="form-group">
+            <h5>
+              Endorsement ID 
+            </h5>
+            <input
+                type="text"
+                id="endorsement_id"
+                class="form-control"
+                formControlName="endorsement_id"
+                name="endorsement_id"
+              />
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+          <button
+            *ngIf="row.status == 'Payment Link Shared'"
+            (click)="copyClickBoard(row.payment_link)"
+            href="javascript:void(0);"
+            class="btn btn-info"
+            type="button"
+          >
+            Copy Payment Link
+          </button>
+          <button
+            *ngIf="row.status == 'Payment Link Shared'"
+            (click)="openDecryptedLink(row.payment_link)"
+            href="javascript:void(0);"
+            class="btn btn-success"
+            type="button"
+          >
+            Pay Now
+          </button>
+          <button
+            type="button"
+            routerLink="/report/employee"
+            class="btn btn-danger"
+            (click)="goBack()"
+          >
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="row['remark'] && row['remark'].length != 0" class="x_panel">
+      <div class="row">
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Remark By</th>
+                <th>Remark</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="row['remark'].length != 0">
+              <tr *ngFor="let row of row['remark']">
+                <td>{{ row.userName }}</td>
+                <td>{{ row.remark }}</td>
+                <td>{{ row.date }}</td>
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="row['remark'].length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

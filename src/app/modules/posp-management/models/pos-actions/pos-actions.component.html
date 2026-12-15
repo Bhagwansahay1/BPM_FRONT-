@@ -1,0 +1,65 @@
+<div class="x_content" style="padding: 20px;">
+
+    <div class="row">
+
+        <form [formGroup]="searchForm" (ngSubmit)="submitForm()">
+
+            <div *ngIf="posp_stage=='0'" class="col-sm-12">
+                <label class="control-label" for="label_id">Select POSP Lead Status</label>
+                    <mat-select formControlName="status" class="form-control">
+                    <!-- <mat-option> 
+                        <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                        </ngx-mat-select-search>
+                    </mat-option> -->
+                    <mat-option value="Approve">Approve</mat-option>
+                    <mat-option value="Reject">Reject</mat-option>
+                    <mat-option value="In-Complete">In-Complete</mat-option>
+                </mat-select> 
+
+                <div *ngIf="isSubmitted && formControls['status'].errors" class="ValidationError">
+                    <div *ngIf="formControls['status'].errors['required']">Please choose the posp lead status.</div>
+                </div>
+            </div>
+
+            <div *ngIf="posp_stage=='5'" class="col-sm-12">
+                <label class="control-label" for="label_id">Select Status</label>
+                    <mat-select formControlName="status" class="form-control">
+                    <mat-option> 
+                        <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                        </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option value="Accept For Training">Accept For Training</mat-option>
+                    <mat-option value="Reject">Reject</mat-option>
+                     
+                </mat-select> 
+
+                <div *ngIf="isSubmitted && formControls['status'].errors" class="ValidationError">
+                    <div *ngIf="formControls['status'].errors['required']">Please choose the posp lead status.</div>
+                </div>
+            </div>
+
+            <div *ngIf="posp_stage=='6'" class="col-sm-12">
+
+            </div>
+
+            <div class="col-sm-12">
+                <label class="control-label" for="label_id">Remark</label>
+                <textarea formControlName="remark" class="form-control" style="height:75px !important;" (input)="sanitizeInput($event, 'remark')"></textarea>
+                <div *ngIf="isSubmitted && formControls['remark'].errors" class="ValidationError">
+                    <div *ngIf="formControls['remark'].errors['required']">Please enter the remark.</div>
+                </div>
+            </div>
+
+            <div class="col-sm-12" style="margin-top: 30px; text-align: right; ">
+
+            <input *ngIf="posp_stage=='0' || posp_stage=='5'" type="submit" value="Submit" class="btn btn-primary">
+            <input *ngIf="posp_stage=='6'" type="submit" value="Complete Training Modules" class="btn btn-primary">
+            <input type="button" (click)="CloseModel()" value="Cancel" class="btn btn-danger">
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

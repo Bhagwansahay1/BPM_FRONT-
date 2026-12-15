@@ -1,0 +1,76 @@
+<h2 mat-dialog-title *ngIf="id==0">Add New Health Plan</h2>
+<h2 mat-dialog-title *ngIf="id!=0">Edit Health Plan</h2>
+<mat-dialog-content class="mat-typography">
+
+  <div class="x_content">
+    <form [formGroup]="addForm" (ngSubmit)="submitForm()" class="form-horizontal form-label-left">
+
+      <div class="form-group">
+
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="first-name">Insurer Name <span
+            class="required">*</span>
+        </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+
+          <mat-select class="form-control" formControlName="insurerId" Class="custom-select-panel">
+            <mat-option Class="custom-select-panel">
+              <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                (input)="sanitizeInput($event, 'insurerName')">
+              </ngx-mat-select-search>
+            </mat-option>
+            <mat-option *ngFor="let r of insurer | search : searchTxt" [value]="r.insurerId"
+              [disabled]="(r.offlineStatus==true)?false:true">
+              {{ r.insurerName }}
+            </mat-option>
+          </mat-select>
+
+
+          <div *ngIf="isSubmitted && formControls['insurerId'].errors" class="ValidationError">
+            <div *ngIf="formControls['insurerId'].errors['required']">Insurer Name is required.</div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="form-group">
+
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="plan">Plan <span class="required">*</span>
+        </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <input type="text" formControlName="plan" name="plan" id="plan" required="required"
+            class="form-control col-md-7 col-xs-12" (input)="sanitizeInput($event, 'plan')">
+          <div *ngIf="isSubmitted && formControls['plan'].errors" class="ValidationError">
+            <div *ngIf="formControls['plan'].errors['required']">Plan is required.</div>
+          </div>
+        </div>
+
+
+      </div>
+
+      <div class="form-group">
+        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="last-name">Status <span class="required">*</span>
+        </label>
+        <div class="col-md-6 col-sm-6 col-xs-12">
+          <select formControlName="status" name="status" required="required" class="form-control col-md-7 col-xs-12">
+            <option value="1">Active</option>
+            <option value="2">In-Active</option>
+          </select>
+
+          <div *ngIf="isSubmitted && formControls['status'].errors" class="ValidationError">
+            <div *ngIf="formControls['status'].errors['required']">Status is required.</div>
+          </div>
+
+        </div>
+      </div>
+
+      <mat-dialog-actions align="center">
+        <button class="btn btn-primary">Submit</button>
+        <button type="button" class="btn btn-danger" (click)="CloseModel()">Cancel</button>
+      </mat-dialog-actions>
+
+    </form>
+  </div>
+
+</mat-dialog-content>

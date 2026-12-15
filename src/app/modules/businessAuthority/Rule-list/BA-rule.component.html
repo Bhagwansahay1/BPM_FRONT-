@@ -1,0 +1,264 @@
+<!-- page content -->
+<app-business-auth-drawer
+[isDrawerOpen]="isDrawerOpen"
+[editRuleData]="selectedRuleData"
+(closeDrawer)="handleDrawerClose($event)">
+</app-business-auth-drawer>
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="urlPath == '/business-auth/report'">Business Authority</h2>
+            <!-- <h2 *ngIf="urlPath == '/epc/pending-document'">Pending Docs Leads</h2>
+            <h2 *ngIf="urlPath == '/epc/pending-payment'">Pending Payment Leads</h2>
+            <h2 *ngIf="urlPath == '/epc/my-policies'">My Policies</h2>
+ -->
+            <div class="title_right" style="text-align: right">
+              <div class="col-md-11 col-sm-11 col-xs-12" class="example-sidenav-content">
+                <lyte-button class="ignite-btn-add header-btn" lt-prop-appearance="primary" data-zcqa="listviewInquiriesCreateBtn" click="lyte-button => check(event) ; zt-view-header => openCreateModalForMod(oCurrentModMeta)" mousedown="lyte-button => check(event)" final-style final-class="lyte-button lytePrimaryBtn" lyte-rendered>
+                <button
+                  routerLink="/business-auth/add-rule"
+                  class="btn btn-info"
+                  type="button"
+                >
+                  Add New <i class="fa fa-plus"></i>
+                </button>
+              </lyte-button>
+
+                <!-- <button
+                  (click)="IsFilterOpen()"
+                  class="btn btn-info"
+                  type="button"
+                >
+                  Filter's <i *ngIf="IsOpen == 0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen == 1" class="fa fa-minus"></i>
+                </button> -->
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+          <form
+            *ngIf="IsOpen == 1"
+            [formGroup]="searchForm"
+            (ngSubmit)="search()"
+          >
+            <div class="row">
+              <div class="col-sm-3">
+                <label class="control-label" for="label_id">Status</label>
+                <select class="form-control" formControlName="status" name="status">
+                  <option disabled="" selected value="">---Select---</option>
+                  <option *ngFor="let item of filterAr['status']">
+                    {{ item }}
+                  </option>
+                  <!-- <option value="1">Active</option>
+                  <option value="2">In-Active</option>
+                  <option value="3">Resigned</option>
+                  <option value="4">Deleted</option> -->
+                </select>
+              </div>
+
+              <div class="col-sm-3">
+                <label class="control-label" for="label_id"
+                  >Date or Date-Range</label
+                >
+
+                <mat-date-range-input
+                  class="form-control"
+                  [rangePicker]="picker"
+                  [max]="maxDate"
+                >
+                  <input
+                    formControlName="start_date"
+                    matStartDate
+                    placeholder="Start date"
+                    (input)="onDateInput($event, 'start_date')"
+                  />
+                  <input
+                    formControlName="end_date"
+                    matEndDate
+                    placeholder="End date"
+                    (input)="onDateInput($event, 'end_date')"
+                  />
+                </mat-date-range-input>
+                <mat-datepicker-toggle
+                  matIconSuffix
+                  [for]="picker"
+                ></mat-datepicker-toggle>
+                <mat-date-range-picker
+                  #picker
+                  [max]="maxDate"
+                ></mat-date-range-picker>
+
+                <div
+                  *ngIf="isSubmitted && formControls['start_date'].errors"
+                  class="ValidationError"
+                >
+                  <div *ngIf="formControls['start_date'].errors['required']">
+                    Date or Date-Range is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-3" style="margin-top: 30px">
+                <input type="submit" value="Search" class="btn btn-primary" />
+
+                <input
+                  *ngIf="Is_Export == 1"
+                  type="button"
+                  (click)="ExcelExport()"
+                  value="Export"
+                  class="btn btn-info"
+                />
+
+                <input
+                  type="button"
+                  (click)="ClearSearch()"
+                  value="Reset"
+                  class="btn btn-danger"
+                />
+              </div>
+
+              <!-- <hr style="width: 100%;"> -->
+            </div>
+          </form>
+
+          <div *ngIf="urlPath == '/business-auth/report'" class="x_content table-responsive">
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Rule Name</th>
+                  <th>Broker Name</th>
+                  <th>Product</th>
+                  <th>Fuel Type</th>
+                  <th>Insurance Company</th>
+                  <!-- <th>Assigned To</th> -->
+                  <th>Rule Creation D&T</th>
+                  <th>Last Modified D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px;">
+                    <a
+                      href="javascript:void(0);"
+                      (click)="Edit(row)" 
+                      ><span class="label label-primary">Edit</span></a
+                    >
+                    <!-- <a
+                    *ngIf="row.status == 'Pending Payment' || row.status == 'Payment Done'"
+                      href="javascript:void(0)"
+                      routerLink="/epc/leads/action/{{ row.lead_id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      routerLink="/epc/leads/detail/{{ row.lead_id }}"
+                      ><span class="label label-info">Details</span></a
+                    >
+                    <a
+                    *ngIf="row.status == 'Pending Payment'"
+                    (click)="openDecryptedLink(row.payment_link)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Pay Now</span></a
+                    >
+                    <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.name }}</td>
+                  <td>{{ row.brokerName }}</td>
+                  <td>{{ row.product }}</td>
+                  <td>{{row.fuelType}}</td>
+                  <td>{{row.insuranceCompany}}</td>
+                  <!-- <td>{{ row.ops_name }}</td> -->
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- <div *ngIf="urlPath == '/epc/my-policies'" class="x_content table-responsive">
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Lead ID</th>
+                  <th>Current Status</th>
+                  <th>Customer Name</th>
+                  <th>Customer Mobile No</th>
+                  <th>LOB</th>
+                  <th>Product</th>
+                  <th>Policy Number</th>
+                  <th>Lead Creation D&T</th>
+                  <th>Policy Issued D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td><a
+                      href="javascript:void(0);"
+                      (click)="Details(row)"
+                      ><i class="fa fa-eye"></i></a
+                    >&nbsp;
+                    <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><i class="fa fa-download"></i></a
+                    >&nbsp;
+                  </td>
+                  <td>{{ row.lead_id }}</td>
+                  <td *ngIf="isEmpty(row?.sr) == false">
+                    <span *ngIf="isEmpty(row?.sr) == false && row?.sr?.status === 1">Policy Issued / Booked</span>
+                    <span *ngIf="isEmpty(row?.sr) == false && row?.sr?.status === 2">Policy Issued / Un-Booked</span>
+                    <span *ngIf="isEmpty(row?.sr) == false && row?.sr?.status === 3">Policy Issued / Cancelled</span>
+                    <span *ngIf="isEmpty(row?.sr) == true">{{ row.status }}</span>
+                </td>
+                  <td>{{ row.customer_name }}</td>
+                  <td>{{ row.customer_mobile_number }}</td>
+                  <td>Motor</td>
+                  <td>{{ row.sr?.product || '' }}</td>
+                  <td>{{ row.sr?.policy_no || '' }}</td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div> -->
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

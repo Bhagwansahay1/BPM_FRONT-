@@ -1,0 +1,82 @@
+ 
+
+
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Training Module's Report</h2>
+  
+                <div class="title_right" style="text-align: right;">
+                   
+                </div>
+  
+                <div class="clearfix"></div>
+              </div>
+
+         
+              
+              <div class="x_content table-responsive">
+                 
+                <table datatable [dtOptions]="dtOptions" class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Sr.No.</th> 
+                      <th>Module Name</th>    
+                      <th>Module Content</th>               
+                      <!-- <th>Action</th> -->
+                      <th>Create Date/Time</th>
+                      <th>Last Update Date/Time</th>     
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="dataAr?.length != 0">
+                    <tr *ngFor="let row of dataAr">
+                      <td>{{row.SrNo}}.</td>
+
+                       
+                      <td>{{row.name}}</td>
+
+                      <td>
+                        <!-- {{row.content}}... -->
+                        
+                        
+                        <a (click)="view(row.id,'Details')" href="javascript:void();"><span class="label label-success">Details</span></a>
+                        &nbsp;&nbsp;&nbsp;
+                        <a (click)="view(row.id,'Update')" href="javascript:void();"><span class="label label-danger">Update</span></a>
+                      </td>
+                      
+                      <!-- <td>
+                        
+                        <a (click)="view(row.id,'Details')" href="javascript:void();"><span class="label label-success">Details</span></a>
+                        &nbsp;&nbsp;&nbsp;
+                        <a (click)="view(row.id,'Update')" href="javascript:void();"><span class="label label-danger">Update</span></a>
+                      </td> -->
+
+                      
+                      <td>{{row.created_at}}</td>
+                      <td>{{row.updated_at}}</td>
+                    </tr>       
+                  </tbody>
+  
+                  <tbody *ngIf="dataAr?.length == 0">
+                    <tr>
+                      <td colspan="7" align="center">No data available !</td>
+                    </tr>
+                  <tbody>
+  
+                    
+                </table>
+  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  

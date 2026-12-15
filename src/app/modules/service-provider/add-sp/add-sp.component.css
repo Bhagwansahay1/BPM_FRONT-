@@ -1,0 +1,21 @@
+.wizard_horizontal ul.wizard_steps {
+    width: 90% !important;
+}
+mat-option#mat-option-0 {
+    background: #fff;
+}
+mat-option#mat-option-1 {
+    background: #fff;
+}
+mat-option#mat-option-2 {
+    background: #fff;
+}
+mat-option#mat-option-3 {
+    background: #fff;
+}
+mat-option#mat-option-84{
+    background-color: #fff;
+}
+/* .mat-mdc-option.contains-mat-select-search{
+    background-color: aqua;
+} */

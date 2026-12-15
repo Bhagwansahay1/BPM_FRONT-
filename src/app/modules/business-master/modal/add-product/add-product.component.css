@@ -1,0 +1,9 @@
+.new-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+/* .new-group label input {
+    height: 30px !important;
+} */

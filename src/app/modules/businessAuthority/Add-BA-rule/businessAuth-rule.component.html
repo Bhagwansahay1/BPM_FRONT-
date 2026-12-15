@@ -1,0 +1,110 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <div class="x_title">
+        <h2>Add BA Rule</h2>
+
+        <div class="title_right" style="text-align: right">
+          <div class="col-md-11 col-sm-11 col-xs-12">
+            <button routerLink="/business-auth/report" class="btn btn-info" type="button">
+              Back <i class="fa fa-reply"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="clearfix"></div>
+      </div>
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+        <div class="row">
+          <!-- For Normal Text & File inputs -->
+          <!-- <h2>Broker</h2> -->
+          <ng-container *ngFor="let item of fieldArr">
+            <div class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+              <div class="form-group">
+                <label>{{ item.label }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+
+                <ng-container [ngSwitch]="item.inputType">
+                  <!-- Input Field -->
+                  <!-- <input *ngSwitchCase="'input'" type="{{ item.type }}" id="{{ item.keyName }}"
+                    formControlName="{{ item.keyName }}" placeholder="{{ item.label }}" class="form-control" 
+                    (change)="item.type === 'file' && UploadDocss($event, item.keyName)"
+                    (input)="item.type != 'file' && sanitizeInput($event, item.keyName, item.regex, item.excludedCharacters, item.max)" /> -->
+
+                  <!-- Dropdown -->
+                  <!-- <select *ngSwitchCase="'dropDown' && item.keyName === 'broker' " id="{{ item.keyName }}" formControlName="{{ item.keyName }}"
+                    class="form-control">
+                    <option *ngFor="let option of item.options" [value]="option.name">{{ option.name }}</option>
+                  </select>  -->
+
+                  <mat-select *ngSwitchCase="'dropDown'" [multiple]="item.multiSelect" class="form-control"
+                    formControlName="{{ item.keyName }}" (selectionChange)="setVehicleType($event,item.keyName)">
+                    <mat-option style="background-color: #fff;">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let option of item.options | search : searchTxt" [value]="option">
+                      {{option.name}}
+                    </mat-option>
+                  </mat-select>
+
+
+                  <!-- Checkbox -->
+                  <!-- <input *ngSwitchCase="'checkbox'" type="checkbox" id="{{ item.keyName }}" formControlName="{{ item.keyName }}" /> -->
+
+                  <!-- Radio Buttons -->
+                  <!-- <div *ngSwitchCase="'radio'">
+                    <label *ngFor="let option of item.options">
+                      <input type="radio" [value]="option.value" formControlName="{{ item.keyName }}" /> {{ option.label }}
+                    </label>
+                  </div> -->
+
+                  <!-- File Upload -->
+                  <!-- <input *ngSwitchCase="'file'" type="file" id="{{ item.keyName }}" class="form-control"
+                    (change)="UploadDocss($event, item.keyName)" /> -->
+
+                  <!-- Default Case (Fallback) -->
+                  <!-- <input *ngSwitchDefault type="text" id="{{ item.keyName }}" formControlName="{{ item.keyName }}"
+                    class="form-control" placeholder="Enter value" /> -->
+                </ng-container>
+
+                <div *ngIf="formControls[item.keyName]?.invalid && formControls[item.keyName]?.touched"
+                  class="ValidationError">
+                  <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <div class="col-md-4 col-sm-4 col-xs-12">
+            <label class="control-label" for="label_id">Date or Date-Range</label>
+
+            <mat-date-range-input class="form-control" [rangePicker]="picker" >
+              <input formControlName="start_date" matStartDate placeholder="Start date"
+                >
+              <input formControlName="end_date" matEndDate placeholder="End date"
+                >
+            </mat-date-range-input>
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-date-range-picker #picker></mat-date-range-picker>
+
+
+            <div *ngIf="isSubmitted_I && formControls['start_date'].errors" class="ValidationError">
+              <div *ngIf="formControls['start_date'].errors['required']">Date or Date-Range is required.</div>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <lyte-modal-freeze class="freeze" style="opacity: 0.8;"></lyte-modal-freeze>
+</div>

@@ -1,0 +1,158 @@
+<!-- page content -->
+<detailModel
+[isDetailDrawerOpen]="isDetailDrawerOpen"
+[detailsData]="detailsData"
+[tableHedars]="tableHedars"
+[detailsHeading]="detailsHeading"
+[detailDocumentData]="detailDocumentData"
+redirectUrl="business-master/firm"
+(closeDrawer)="handleDetailDrawerClose($event)">
+</detailModel>
+
+<firmDrawer
+[isDrawerOpen]="isDrawerOpen"
+[editRuleData]="selectedRuleData"
+[isEditMode]="isEdit"
+[formType]="form_type"
+(closeDrawer)="handleDrawerClose($event)">
+</firmDrawer>
+
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="urlPath == 'firm'">Firm</h2>
+            <!-- <h2 *ngIf="urlPath == 'pending-doc'">
+              Document Pending
+            </h2>
+            <h2 *ngIf="urlPath == 'raised-to-insurer'">
+              Raised with Insurer
+            </h2>
+            <h2 *ngIf="urlPath == 'rejected'">
+              Rejected Endorsement
+            </h2>
+            <h2 *ngIf="urlPath == 'endorsed'">Endorsement Done</h2>
+            <h2 *ngIf="urlPath == 'pending-payment'">
+              Pending Payment
+            </h2>
+            <h2 *ngIf="urlPath == 'my-leads'">
+              My Leads
+            </h2> -->
+
+            <div class="title_right" style="text-align: right">
+              <div
+                class="col-md-11 col-sm-11 col-xs-12"
+                class="example-sidenav-content"
+              >
+                <lyte-button
+                  class="ignite-btn-add header-btn"
+                  lt-prop-appearance="primary"
+                  data-zcqa="listviewInquiriesCreateBtn"
+                  click="lyte-button => check(event) ; zt-view-header => openCreateModalForMod(oCurrentModMeta)"
+                  mousedown="lyte-button => check(event)"
+                  final-style
+                  final-class="lyte-button lytePrimaryBtn"
+                  lyte-rendered
+                >
+                <button
+                *ngIf="urlPath == 'firm'"
+                (click)="AddNew()"
+                class="btn btn-info"
+                type="button"
+              >
+                Add New <i class="fa fa-plus"></i>
+              </button>
+                </lyte-button>
+
+                <!-- <button
+                  (click)="IsFilterOpen()"
+                  class="btn btn-info"
+                  type="button"
+                >
+                  Filter's <i *ngIf="IsOpen == 0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen == 1" class="fa fa-minus"></i>
+                </button> -->
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <!-- Admin & Employee Table -->
+          <div
+            *ngIf="user_type == 3 || user_type == 1"
+            class="x_content table-responsive"
+          >
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Firm Name</th>
+                  <th>Firm Account holder Name</th>
+                  <th>Account Number</th>
+                  <th>GSTIN Number</th>
+                  <th>PAN Number</th>
+                  <th>TDS %</th>
+                  <th>Status</th>
+                  <th>Create Date</th>
+                  <th>Last Update Date</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px">
+                    <a
+                      href="javascript:void(0);"
+                      (click)="Edit(row)" 
+                      ><span class="label label-primary">Edit</span></a
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      (click)="viewDetails(row)"
+                      ><span class="label label-info">Details</span></a
+                    >      
+                    <a  href="javascript:void(0)" (click)="Actions(row)">
+                      <span class="label label-default">Action</span>
+                    </a>
+                    <!-- <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.firm_name }}</td>
+                  <td>{{ row.account_holder_name }}</td>
+                  <td>{{ row.account_number }}</td>
+                  <td>{{ row.gstin_number }}</td>
+                  <td>{{ row.pan_number }}</td>
+                  <td>{{ row.tds_percentage }}</td>
+                  <td>
+                    <span *ngIf="row.status=='active'" class="label label-success">Active</span>
+                    <span *ngIf="row.status=='pending'" class="label label-warning">Pending</span>
+                  </td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

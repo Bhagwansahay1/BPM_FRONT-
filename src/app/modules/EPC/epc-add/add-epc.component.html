@@ -1,0 +1,331 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <div class="x_title">
+        <h2>Easy Policy Creation</h2>
+
+        <div class="title_right" style="text-align: right">
+          <div class="col-md-11 col-sm-11 col-xs-12">
+            <button routerLink="/epc/leads" class="btn btn-info" type="button">
+              Back <i class="fa fa-reply"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="clearfix"></div>
+      </div>
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+        <div class="row">
+          <!-- For Normal Text & File inputs -->
+          <h2>Customer Detail</h2>
+          <ng-container *ngFor="let item of fieldArr">
+            <div *ngIf="item.subDivision == 'customerDetail'" class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+              <div class="form-group">
+                <label>{{ item.label
+                  }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+                <input type="{{ item.type }}" id="{{ item.keyName }}" minlength="item.min" maxlength="item.max"
+                  formControlName="{{ item.keyName }}" placeholder="{{ item.label }}" class="form-control" (change)="
+                    item.type === 'file' && UploadDocss($event, item.keyName)
+                  " (input)="
+                    item.type != 'file' &&
+                      sanitizeInput(
+                        $event,
+                        item.keyName,
+                        item.regex,
+                        item.excludedCharacters,
+                        item.max
+                      )
+                  " />
+                <div *ngIf="
+                    formControls[item.keyName]?.invalid &&
+                    formControls[item.keyName]?.touched
+                  " class="ValidationError">
+                  <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="row">
+          <!-- For File inputs of Vehicle Details -->
+          <h2>Vehicle Detail</h2>
+          <ng-container *ngFor="let item of fieldArr">
+            <div *ngIf="item.subDivision == 'vehicleDetail' && !uploadedDocs[item.keyName]"
+              class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+
+              <!-- Dropdown -->
+              <div *ngIf="item.inputType == 'dropDown'" class="form-group">
+                <label>{{ item.label
+                  }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+                  <mat-select (selectionChange)="dropSelection($event.value)" class="form-control" formControlName="{{ item.keyName }}">
+                    <mat-option style="background-color: #fff;">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search"
+                        noEntriesFoundLabel="No matching data found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of dropData['products'] | search: searchTxt" [value]="r.id">
+                      {{ r.name }}
+                    </mat-option>
+                  </mat-select>
+                <div *ngIf="
+                    formControls[item.keyName]?.invalid &&
+                    formControls[item.keyName]?.touched
+                  " class="ValidationError">
+                  <span *ngIf="form_I.controls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+
+              <div *ngIf="item.inputType != 'dropDown'" class="form-group">
+                <label>{{ item.label
+                  }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+                <input type="{{ item.type }}" id="{{ item.keyName }}" minlength="item.min" maxlength="item.max"
+                  formControlName="{{ item.keyName }}" placeholder="{{ item.label }}" class="form-control" (change)="
+                    item.type === 'file' && UploadDocss($event, item.keyName)
+                  " (input)="
+                    item.type != 'file' &&
+                      sanitizeInput(
+                        $event,
+                        item.keyName,
+                        item.regex,
+                        item.excludedCharacters,
+                        item.max
+                      )
+                  " />
+                <div *ngIf="
+                    formControls[item.keyName]?.invalid &&
+                    formControls[item.keyName]?.touched
+                  " class="ValidationError">
+                  <span *ngIf="form_I.controls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <!-- <ng-container *ngFor="let doc of updateOtherDocs">
+            <div *ngIf="doc.doc_name == 'invoice'">
+              <div class="col-md-4 col-sm-6 col-xs-12">
+                <div *ngIf="doc.doc_name == 'invoice'" class="form-group">
+                  <a>Invoice</a>
+                </div>
+              </div>
+              <div class="col-md-8 col-sm-6 col-xs-12">
+                <div class="form-group doc_link">
+                  <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a>
+                </div>
+              </div>
+
+              <td>
+                <input type="file" (change)="UploadDocss($event, doc.doc_name)" [formControlName]="doc.doc_name"
+                  style="width: 40%" class="form-control" />
+              </td>
+            </div>
+          </ng-container> -->
+
+          <table *ngIf="id != 0" class="table">
+            <thead>
+              <tr>
+                <th>Document Type</th>
+                <th>Document link</th>
+                <th>Browse Document</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let doc of updateOtherDocs; let i = index">
+                <ng-container *ngIf="doc.doc_name == 'invoice'">
+                  <td *ngIf="doc.doc_name == 'invoice'">
+                    Invoice
+                  </td>
+
+                  <td>
+                    <a *ngIf="doc.doc_link != ''" href="javascript:void(0)"
+                      (click)="openDecryptedLink(doc.doc_link)">Click to View</a>
+                  </td>
+
+                  <td>
+                    <input type="file" (change)="UploadDocss($event, doc.doc_name)" [formControlName]="doc.doc_name"
+                      style="width: 40%" class="form-control" />
+                  </td>
+                </ng-container>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row">
+          <!-- KYC Details -->
+          <h2>KYC Details</h2>
+          <ng-container *ngFor="let item of fieldArr">
+            <div *ngIf="item.subDivision == 'kycDetail' && !uploadedDocs[item.keyName]"
+              class="col-md-4 col-sm-6 col-xs-12 inputMinHeight">
+              <div class="form-group">
+                <label>{{ item.label
+                  }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+                <input type="{{ item.type }}" id="{{ item.keyName }}" minlength="item.min" maxlength="item.max"
+                  formControlName="{{ item.keyName }}" placeholder="{{ item.label }}" class="form-control" (change)="
+                    item.type === 'file' && UploadDocss($event, item.keyName)
+                  " (input)="
+                    item.type != 'file' &&
+                      sanitizeInput(
+                        $event,
+                        item.keyName,
+                        item.regex,
+                        item.excludedCharacters,
+                        item.max
+                      )
+                  " />
+                <div *ngIf="
+                    formControls[item.keyName]?.invalid &&
+                    formControls[item.keyName]?.touched
+                  " class="ValidationError">
+                  <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <table *ngIf="id != 0" class="table">
+            <thead>
+              <tr>
+                <th>Document Type</th>
+                <th>Document link</th>
+                <th>Browse Document</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let doc of updateOtherDocs; let i = index">
+                <ng-container *ngIf="doc.doc_name != 'invoice'">
+                  <td *ngIf="doc.doc_name == 'aadhar_front'">
+                    Aadhar Card Front
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'aadhar_back'">
+                    Aadhar Card Back
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'pan'">
+                    PAN Card
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'other_doc'">
+                    Other Docs
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'payment_doc'">
+                    Payment Confirmation Document
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'policy_doc'">
+                    Policy Doc
+                  </td>
+
+                  <td *ngIf="doc.doc_name == 'quote_doc'">
+                    Quotation Screenshot
+                  </td>
+
+                  <td>
+                    <a *ngIf="doc.doc_link != ''" href="javascript:void(0)"
+                      (click)="openDecryptedLink(doc.doc_link)">Click to View</a>
+                  </td>
+
+                  <td>
+                    <input type="file" (change)="UploadDocss($event, doc.doc_name)" [formControlName]="doc.doc_name"
+                      style="width: 40%" class="form-control" />
+                  </td>
+                </ng-container>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+
+        <div class="row">
+          <!-- Other Documents added fields -->
+          <div *ngFor="let item of docFields" class="col-md-4 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label>{{ item.label + " " + item.id }}<span class="astrik">*</span>
+              </label>
+              <input type="{{ item.type }}" id="{{ item.keyName }}" formControlName="{{ item.keyName }}"
+                placeholder="{{ item.label }}" class="form-control" (change)="
+                  item.type === 'file' && UploadDocss($event, item.keyName)
+                " />
+              <div *ngIf="
+                  formControls[item.keyName]?.invalid &&
+                  formControls[item.keyName]?.touched
+                " class="ValidationError">
+                <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Remark Field -->
+          <ng-container *ngFor="let item of fieldArr">
+            <div *ngIf="item.subDivision == 'remark'" class="col-md-12 col-sm-12 col-xs-12 inputMinHeight">
+              <div class="form-group">
+                <label>{{ item.label
+                  }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+                <input type="{{ item.keyName == 'customer_email' ? 'email' : item.type }}" id="{{ item.keyName }}"
+                  minlength="item.min" maxlength="item.max" formControlName="{{ item.keyName }}"
+                  placeholder="{{ item.label }}" class="form-control" (change)="
+                    item.type === 'file' && UploadDocss($event, item.keyName)
+                  " (input)="
+                    item.type != 'file' &&
+                      sanitizeInput(
+                        $event,
+                        item.keyName,
+                        item.regex,
+                        item.excludedCharacters,
+                        item.max
+                      )
+                  " />
+                <div *ngIf="
+                    formControls[item.keyName]?.invalid &&
+                    formControls[item.keyName]?.touched
+                  " class="ValidationError">
+                  <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+          <button type="button" (click)="addDocField()" class="btn btn-success">
+            <i class="fa fa-plus"></i>
+          </button>
+          <button type="button" (click)="removeDocField()" class="btn btn-danger">
+            <i class="fa fa-minus"></i>
+          </button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

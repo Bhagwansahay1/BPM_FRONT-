@@ -1,0 +1,202 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <div class="x_title">
+        <h2 style="font-size: 20px !important; color: #000;">Lead ID:- {{ row?.lead_id }}</h2>
+
+        <div class="title_right" style="text-align: right">
+          <div class="col-md-11 col-sm-11 col-xs-12">
+            <button (click)="goBack()" class="btn btn-info" type="button">
+              Back <i class="fa fa-reply"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="clearfix"></div>
+      </div>
+
+      <div class="row customer-details">
+        <!-- For Normal Text & File inputs -->
+        <h2><span style="color: #000;">Customer Detail</span></h2>
+        <ng-container>
+          <div class="col-md-4 col-sm-6 col-xs-12">
+            <div class="form-group">
+              <!-- <label>Customer Name</label> -->
+              <h4>Customer Name:- {{ row?.customer_name }}</h4>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container>
+          <div class="col-md-4 col-sm-6 col-xs-12">
+            <div class="form-group">
+              <!-- <label>Customer Mobile Number</label> -->
+              <h4>
+                Customer Mobile:-
+                {{ row?.customer_mobile_number }}
+              </h4>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-container>
+          <div class="col-md-4 col-sm-6 col-xs-12">
+            <div class="form-group">
+              <!-- <label>Customer Email</label> -->
+              <h4>
+                Customer Email:- {{ row?.customer_email }}
+              </h4>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="row customer-details">
+        <!-- For File inputs of Vehicle Details -->
+        <h2><span style="color: #000;">Vehicle Detail</span></h2>
+        <ng-container *ngFor="let doc of updateOtherDocs">
+          <div *ngIf="doc?.doc_name == 'invoice'">
+            <div class="col-md-4 col-sm-6 col-xs-12">
+              <div *ngIf="doc?.doc_name == 'invoice'" class="form-group">
+                <h4>Invoice</h4>
+              </div>
+            </div>
+            <div class="col-md-8 col-sm-6 col-xs-12">
+              <div class="form-group doc_link">
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc?.doc_link)" style="font-size: 16px;">Click to
+                  view</a>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="row">
+        <!-- For File inputs of KYC Details -->
+        <h2><span style="color: #000;">KYC Detail</span></h2>
+        <ng-container *ngFor="let doc of updateOtherDocs">
+          <div *ngIf="doc.doc_name != 'invoice'">
+            <div class="col-md-4 col-sm-6 col-xs-12">
+              <div *ngIf="doc.doc_name == 'aadhar_front'" class="form-group">
+                <h4>Aadhar Card Front</h4>
+              </div>
+              <div *ngIf="doc.doc_name == 'aadhar_back'" class="form-group">
+                <h4>Aadhar Card Back</h4>
+              </div>
+              <div *ngIf="doc.doc_name == 'pan'" class="form-group">
+                <h4>PAN Card</h4>
+              </div>
+              <div *ngIf="doc.doc_name.startsWith('other_doc')" class="form-group">
+                <h4>Other Documents</h4>
+              </div>
+              <div *ngIf="doc.doc_name == 'payment_doc'" class="form-group">
+                <h4>Payment Confirmation Document</h4>
+              </div>
+              <div *ngIf="doc.doc_name == 'policy_doc'" class="form-group">
+                <h4>Policy PDF</h4>
+              </div>
+              <div *ngIf="doc.doc_name == 'quote_doc'" class="form-group">
+                <h4>Quotation Screenshot</h4>
+              </div>
+            </div>
+            <div class="col-md-8 col-sm-6 col-xs-12">
+              <div class="form-group doc_link">
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)" style="font-size: 16px;">Click to
+                  view</a>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Rule Details -->
+      <div class="row">
+        <h2><span style="color: #000;">RM Rule</span></h2>
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Broker</th>
+                <th>Insurer</th>
+                <th>Fuel Type</th>
+                <th>Vehicle Type</th>
+                <th>Payment Mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ brokerName }}</td>
+                <td>{{ ruleDetails?.insurers[0] }}</td>
+                <td>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'p'">Petrol</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'd'">Diesel</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'e'">Electric</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'c'">CNG</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'l'">LPG</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'h'">Hybrid</span>
+                  <span *ngIf="ruleDetails?.fuelTypes[0] == 'o'">Other</span>
+                </td>
+                <td>{{ ruleDetails?.vehicleTypes[0] }}</td>
+                <td>
+                  {{ payoutModes }}
+                </td>
+
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="row?.remark?.length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 20px; text-align: center;">
+        <button *ngIf="row?.status == 'Payment Link Shared'" (click)="openDecryptedLink(row?.payment_link)"
+          href="javascript:void(0);" class="btn btn-success btn-lg" type="button">
+          Pay Now
+        </button>
+        <button *ngIf="row?.status == 'Payment Link Shared'" (click)="copyClickBoard(row)" href="javascript:void(0);"
+          class="btn btn-info btn-lg" type="button">
+          Copy Payment Link
+        </button>
+
+      </div>
+    </div>
+
+    <div *ngIf="row?.remark && row['remark'].length != 0" class="x_panel">
+      <div class="row">
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Remark By</th>
+                <th>Remark</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="row['remark'].length != 0">
+              <tr *ngFor="let row of row['remark']">
+                <td>{{ row.remarkBy }}.</td>
+                <td>{{ row.remark }}.</td>
+                <td>{{ row.date }}.</td>
+
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="row['remark'].length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>

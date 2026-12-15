@@ -1,0 +1,43 @@
+.x_content {
+  padding: 0 0px 0px !important;
+  margin-top: 15px !important;
+}
+.wizard_horizontal ul.wizard_steps {
+  width: 90% !important;
+}
+.row {
+  margin-right: 20px !important;
+  margin-left: 20px !important;
+}
+
+label {
+  font-weight: 500 !important;
+}
+.astrik {
+  color: red;
+}
+mat-option#mat-option-0 {
+  background: #fff;
+}
+mat-option#mat-option-1 {
+  background: #fff;
+}
+mat-option#mat-option-2 {
+  background: #fff;
+}
+mat-option#mat-option-3 {
+  background: #fff;
+}
+
+table {
+  border: 1px solid #ccc;
+  border-collapse: collapse;
+}
+
+td {
+  border: none;
+}
+
+.doc_link {
+  margin-top: 15px;
+}

@@ -1,0 +1,284 @@
+<!-- page content -->
+<raise-endorsement
+[isDrawerOpen]="isDrawerOpen"
+[editRuleData]="selectedRuleData"
+[isEditMode]="isEdit"
+[formType]="form_type"
+(closeDrawer)="handleDrawerClose($event)">
+</raise-endorsement>
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="urlPath == 'report'">New Cases</h2>
+            <h2 *ngIf="urlPath == 'pending-doc'">
+              Document Pending
+            </h2>
+            <h2 *ngIf="urlPath == 'raised-to-insurer'">
+              Raised with Insurer
+            </h2>
+            <h2 *ngIf="urlPath == 'rejected'">
+              Rejected Endorsement
+            </h2>
+            <h2 *ngIf="urlPath == 'endorsed'">Endorsement Done</h2>
+            <h2 *ngIf="urlPath == 'pending-payment'">
+              Pending Payment
+            </h2>
+            <h2 *ngIf="urlPath == 'my-leads'">
+              My Leads
+            </h2>
+
+            <div class="title_right" style="text-align: right">
+              <div
+                class="col-md-11 col-sm-11 col-xs-12"
+                class="example-sidenav-content"
+              >
+                <lyte-button
+                  class="ignite-btn-add header-btn"
+                  lt-prop-appearance="primary"
+                  data-zcqa="listviewInquiriesCreateBtn"
+                  click="lyte-button => check(event) ; zt-view-header => openCreateModalForMod(oCurrentModMeta)"
+                  mousedown="lyte-button => check(event)"
+                  final-style
+                  final-class="lyte-button lytePrimaryBtn"
+                  lyte-rendered
+                >
+                <button
+                *ngIf="urlPath == 'report'"
+                (click)="AddNew()"
+                class="btn btn-info"
+                type="button"
+              >
+                Add New <i class="fa fa-plus"></i>
+              </button>
+                </lyte-button>
+
+                <!-- <button
+                  (click)="IsFilterOpen()"
+                  class="btn btn-info"
+                  type="button"
+                >
+                  Filter's <i *ngIf="IsOpen == 0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen == 1" class="fa fa-minus"></i>
+                </button> -->
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <!-- Admin & Employee Table -->
+          <div
+            *ngIf="user_type == 3 || user_type == 1"
+            class="x_content table-responsive"
+          >
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Lead Id</th>
+                  <th>Policy Number</th>
+                  <th>Current Status</th>
+                  <th>Assigned To</th>
+                  <th>RM Name</th>
+                  <th>Dealer Name</th>
+                  <th>Product</th>
+                  <th>Endorsement Type</th>
+                  <th>Customer Name</th>
+                  <th>Raised By</th>
+                  <th>Last Modified By</th>
+                  <th>Rule Creation D&T</th>
+                  <th>Last Modified D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px">
+                    <a
+                    *ngIf="row.status === 'Lead Assigned' || row.status === 'Payment Link Shared' || row.status === 'Payment Done' || row.status === 'Lead Updated' || row.status === 'Raised To Insurer' || row.status === 'Lead Requested' ||row.status === 'Pending Doc'"
+                      href="javascript:void(0);"
+                      (click)="Edit(row)" 
+                      ><span class="label label-primary">Edit</span></a
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      routerLink="/endorsement/{{url_type}}/detail/{{ row.id }}"
+                      ><span class="label label-info">Details</span></a
+                    >
+                    <a
+                      *ngIf="row.status == 'Lead Requested' && row.status != 'Lead Assigned'"
+                      href="javascript:void(0);"
+                      (click)="AssignMe(row)"
+                      ><span class="label label-warning">Assign To Me</span></a
+                    >
+                    <!-- <span
+                      *ngIf="row.status === 'Lead Assigned'"
+                      class="label label-success"
+                      >Assigned</span
+                    > -->
+                    <a
+                    *ngIf="row.isQCManager && (row.status === 'Lead Assigned' || row.status === 'Payment Link Shared' || row.status === 'Payment Done' || row.status === 'Lead Updated' || row.status === 'Raised To Insurer' ||  row.status === 'Pending Doc')"
+                      href="javascript:void(0)"
+                      routerLink="/endorsement/{{url_type}}/action/{{ row.id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    >
+                    <!-- <a
+                    *ngIf="row.status == 'Pending Payment' || row.status == 'Payment Done'"
+                      href="javascript:void(0)"
+                      routerLink="/endorsement/{{url_type}}/action/{{ row.id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    > -->
+
+                    <a
+                    *ngIf="row.status == 'Pending Payment' || row.status === 'Payment Link Shared'"
+                    (click)="openDecryptedLink(row.payment_link)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Pay Now</span></a
+                    >
+
+                    <a
+                    *ngIf="row.status == 'Policy Endorsed'"
+                    (click)="openDecryptedLink(row.endorsement_letter)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Endorsement Letter</span></a
+                    >
+                    <!-- <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.policy_number }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.emp_name }}</td>
+                  <td>{{ row.rm_cp_name }}</td>
+                  <td>{{ row.dealer_name }}</td>
+                  <td>{{ row.product }}</td>
+                  <td>{{ row.endorsement_type }}</td>
+                  <td>{{ row.customer_name }}</td>
+                  <td>{{ row.created_by_name }}</td>
+                  <td>{{ row.lastModifiedByName }}</td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- CP Table -->
+          <div
+            *ngIf="user_type == 4"
+            class="x_content table-responsive"
+          >
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Lead Id</th>
+                  <th>Policy Number</th>
+                  <th>Current Status</th>
+                  <th>Assigned To</th>
+                  <th>RM Name</th>
+                  <th>Product</th>
+                  <th>Endorsement Type</th>
+                  <th>Customer Name</th>
+                  <th>Raised By</th>
+                  <th>Rule Creation D&T</th>
+                  <th>Last Modified D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px">
+                    <a href="javascript:void(0);" (click)="Edit(row)"
+                      ><span class="label label-primary">Edit</span></a
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      routerLink="/endorsement/{{url_type}}/detail/{{ row.id }}"
+                      ><span class="label label-info">Details</span></a
+                    >
+                    <!-- <a
+                      *ngIf="row.status != 'Lead Assigned'"
+                      href="javascript:void(0);"
+                      (click)="AssignMe(row)"
+                      ><span class="label label-warning">Assign To Me</span></a
+                    >&nbsp;
+                    <span
+                      *ngIf="row.status === 'Lead Assigned'"
+                      class="label label-success"
+                      >Assigned</span
+                    > -->
+                    <a
+                    *ngIf="row.isQCManager && (row.status === 'Lead Assigned' || row.status == 'Payment Link Shared')"
+                      href="javascript:void(0)"
+                      routerLink="/endorsement/{{url_type}}/action/{{ row.id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    >
+                    <!-- <a
+                      href="javascript:void(0);"
+                      routerLink="/epc/leads/detail/{{ row.lead_id }}"
+                      ><span class="label label-info">Details</span></a
+                    > -->
+                    <a
+                    *ngIf="row.status == 'Pending Payment' || row.status === 'Payment Link Shared'"
+                    (click)="openDecryptedLink(row.payment_link)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Pay Now</span></a
+                    >
+                    <!-- <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.policy_number }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.emp_name }}</td>
+                  <td>{{ row.rm_cp_name }}</td>
+                  <td>{{ row.product }}</td>
+                  <td>{{ row.endorsement_type }}</td>
+                  <td>{{ row.customer_name }}</td>
+                  <td>{{ row.created_by_name }}</td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

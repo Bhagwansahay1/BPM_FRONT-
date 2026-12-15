@@ -1,0 +1,163 @@
+<!-- page content -->
+<Add-PayIn-Rule *ngIf="isDrawerOpen" [editRuleData]="selectedRuleData" [historyData]="selectedRuleData?.history || []" [isEditMode]="isEdit" [cpId]="cpId"
+  [formType]="form_type" [isDrawerOpen]="true" (closeDrawer)="handleDrawerClose($event)">
+</Add-PayIn-Rule>
+<payInDetailModel [isDetailDrawerOpen]="isDetailDrawerOpen" [detailsData]="detailsData" [tableHedars]="tableHeaders"
+  detailsHeading="Pay-In Details" redirectUrl="/pay-in" (closeDrawer)="handleDetailDrawerClose($event)">
+</payInDetailModel>
+<div class="right_col" role="main" [class.drawer-blur]="isDrawerOpen || isDetailDrawerOpen">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2>Pay-In</h2>
+
+            <div class="title_right" style="text-align:right">
+              <button (click)="AddNew()" class="btn btn-info">Add New <i class="fa fa-plus"></i></button>
+              <button (click)="IsFilterOpen()" class="btn btn-info">
+                Filter
+                <i *ngIf="!IsOpen" class="fa fa-plus"></i>
+                <i *ngIf="IsOpen" class="fa fa-minus"></i>
+              </button>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <!-- SEARCH FILTER -->
+          <form *ngIf="IsOpen" [formGroup]="searchForm" (ngSubmit)="search()">
+
+            <!-- Row 1 -->
+            <div class="row custom-row">
+              <div class="col-md-4 custom-col">
+                <div class="form-group">
+                  <label class="control-label">RM Name</label>
+
+                  <mat-select formControlName="rm_id" [multiple]="true" class="form-control"
+                    (selectionChange)="getAgents($event)">
+                    <mat-option>
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone:true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No results found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+
+                    <mat-option *ngFor="let r of filterAr['rm'] | search: searchTxt" [value]="r.id">
+                      {{ r.name }}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </div>
+
+              <div class="col-md-4 custom-col">
+                <div class="form-group">
+                  <label class="control-label">CP Name</label>
+
+                  <mat-select formControlName="agent_id" [multiple]="true" class="form-control">
+                    <mat-option>
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone:true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No results found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+
+                    <mat-option *ngFor="let r of filterAr['agents'] | search: searchTxt" [value]="r.id">
+                      {{ r.name }}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- Row 2 -->
+            <div class="row custom-row">
+              <div class="col-sm-3 custom-col">
+                <label class="control-label">Date or Date-Range</label>
+
+                <mat-date-range-input class="form-control" [rangePicker]="picker" [max]="maxDate">
+                  <input matStartDate formControlName="start_date" placeholder="Start Date">
+                  <input matEndDate formControlName="end_date" placeholder="End Date">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker [max]="maxDate"></mat-date-range-picker>
+              </div>
+
+              <div class="col-sm-3 custom-col" style="margin-top:30px;">
+                <input type="submit" value="Search" class="btn btn-primary">
+                <input type="button" value="Reset" class="btn btn-danger" (click)="ClearSearch()">
+              </div>
+            </div>
+          </form>
+
+
+
+          <!-- ⭐ REUSABLE PAY-IN TABLE STRUCTURE (MATCHES YOUR RENEWAL TABLE STRUCTURE) ⭐ -->
+          <div class="x_content table-responsive" [class.content-blur]="isDrawerOpen || isDetailDrawerOpen">
+            <table datatable [dtOptions]="dtOptions" class="table table-hover" *ngIf="isTableReady">
+
+              <thead>
+                <tr>
+                  <th *ngFor="let header of tableHeaders">
+                    {{ header.label }}
+                  </th>
+                </tr>
+              </thead>
+
+
+              <tbody *ngIf="dataAr?.rows?.length">
+                <tr *ngFor="let row of dataAr.rows">
+                  <td *ngFor="let header of tableHeaders">
+
+                    <ng-container [ngSwitch]="header.key">
+
+                      <!-- CTA action button field -->
+                      <ng-container *ngSwitchCase="'action'">
+                        <button *ngIf="row[header.key]?.type === 'button'" class=""
+                          (click)="viewDetails(row[header.key].payload)">
+                          <!-- {{ row[header.key].label }} -->
+                          <i class="fa fa-eye"></i>
+                        </button>
+                        <button (click)="Edit(row)">
+                          <i class="fa fa-wrench"></i>
+                        </button>
+                      </ng-container>
+
+                      <!-- Default value -->
+                      <ng-container *ngSwitchDefault>
+
+                        <!-- If value is array → join names -->
+                        <ng-container *ngIf="isArray(row[header.key]); else normalValue">
+                          {{ extractNames(row[header.key]) }}
+                        </ng-container>
+
+                        <!-- Normal values -->
+                        <ng-template #normalValue>
+                          {{ row[header.key] }}
+                        </ng-template>
+
+                      </ng-container>
+
+                    </ng-container>
+
+                  </td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="!dataAr?.rows?.length">
+                <tr>
+                  <td colspan="20" align="center">No data available!</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

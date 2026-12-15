@@ -1,0 +1,148 @@
+<div class="drawer-container" [ngClass]="{ open: isDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ isEdit ? 'Edit' : 'New' }} Rule
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body p-3">
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+        <div class="form-container">
+          <!--  CURRENT Fields -->
+          <h4 *ngIf="fieldArr.length">Pay-In Details</h4>
+          <div class="row">
+            <ng-container *ngFor="let item of visibleFields">
+              <div *ngIf="item.inputType !== 'file'" class="form-group col-md-6"
+                [ngClass]="{ 'decline-field': item.condition === 'decline' }">
+
+                <mat-form-field appearance="outline" class="w-100">
+
+                  <mat-label>{{ item.label }} </mat-label>
+
+                  <!-- SWITCH FIELD TYPE -->
+                  <ng-container [ngSwitch]="item.inputType">
+
+                    <!-- DROPDOWN -->
+                    <mat-select *ngSwitchCase="'dropDown'" [formControlName]="item.keyName"
+                      [multiple]="item.multiSelect" (selectionChange)="onSelectChange($event.value, item.keyName)">
+
+                      <!-- SEARCH -->
+                      <mat-option disabled>
+                        <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                          placeholderLabel="Search" noEntriesFoundLabel="No data"
+                          (ngModelChange)="searchBank($event, item.keyName)">
+                        </ngx-mat-select-search>
+                      </mat-option>
+
+                      <!-- SELECT ALL (MULTISELECT ONLY) -->
+                      <mat-option *ngIf="item.multiSelect" value="SELECT_ALL_OPTION" (onSelectionChange)="$event.isUserInput && toggleSelectAll(item)">
+                        <mat-pseudo-checkbox [state]="getSelectAllState(item)"></mat-pseudo-checkbox>
+                        Select All
+                      </mat-option>
+
+                      <!-- OPTIONS -->
+                      <mat-option *ngFor="let option of item.option | search: searchTxt" [value]="option">
+                        {{ option.name }}
+                      </mat-option>
+
+                    </mat-select>
+
+                    <!-- DATE -->
+                    <input *ngSwitchCase="'date'" matInput type="date" [formControlName]="item.keyName" [max]="maxDate"
+                      [readonly]="item.isDisabled" />
+
+                    <!-- TEXT -->
+                    <input *ngSwitchDefault matInput type="text" [formControlName]="item.keyName"
+                      [readonly]="item.isDisabled" [placeholder]="item.label" />
+
+                  </ng-container>
+                </mat-form-field>
+
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="row">
+            <ng-container *ngFor="let item of fieldArr">
+              <div *ngIf="item.inputType == 'file'" class="form-group col-md-6">
+                <label class="font-weight-bold">
+                  {{ item.label }}
+                  <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                </label>
+
+                <ng-container [ngSwitch]="item.inputType">
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Drawer Footer Buttons -->
+        <!-- ================== HISTORY SECTION (Only in Edit Mode) ================== -->
+        <div *ngIf="isEditMode && historyData.length > 0" class="mt-4 p-3 history-wrapper">
+
+          <h4 class="text-primary font-weight-bold">Previous Change History</h4>
+
+          <mat-accordion multi="true" class="mt-3">
+
+            <mat-expansion-panel *ngFor="let h of historyData; let i = index" class="mb-2">
+
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <b>{{ i + 1 }}.</b> Updated On:
+                  {{ h.saved_at || h.createdAt | date:'dd-MM-yyyy HH:mm' }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+
+              <table class="table table-bordered table-sm mt-2">
+                <thead class="thead-light">
+                  <tr>
+                    <th>Field</th>
+                    <th>Old Value</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let k of getObjectKeys(h.old_data)">
+                    <td>{{ k }}</td>
+                    <td>
+                      <!-- If value is an array -->
+                      <span *ngIf="isArray(h.old_data[k]); else notArr">
+                        {{ extractList(h.old_data[k]) }}
+                      </span>
+
+                      <!-- If value is normal -->
+                      <ng-template #notArr>
+                        {{ h.old_data[k] }}
+                      </ng-template>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+            </mat-expansion-panel>
+
+          </mat-accordion>
+
+        </div>
+        <!-- ================== END HISTORY SECTION ================== -->
+
+        <!-- ================== END HISTORY SECTION ================== -->
+
+        <div class="drawer-footer mt-4 d-flex justify-content-end">
+          <button type="button" class="btn btn-secondary btn-sm mx-2" (click)="close()">
+            <i class="fa fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fa fa-check"></i> {{ isEdit ? 'Update' : 'Submit' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

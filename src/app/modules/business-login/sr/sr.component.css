@@ -1,0 +1,45 @@
+.wizard_horizontal ul.wizard_steps {
+    width: 90% !important;
+}
+
+.registration_no{
+    width: 25%;
+    float: left;
+}
+
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+/* .step_no{
+  background-color: lightgray !important;
+  color: #000;
+} */
+/* .step_no::before{
+  background: #1ABB9C !important;
+} */
+.active {
+  color: #fff;
+  background: #1ABB9C;
+  font-weight: bold;
+}
+.wizard_horizontal ul.wizard_steps li:first-child a:before{
+  background:#1ABB9C;
+}
+mat-option#mat-option-274 {
+  background: #fff;
+}
+mat-option#mat-option-275 {
+  background: #fff;
+}
+mat-option#mat-option-276 {
+  background: #fff;
+}

@@ -1,0 +1,600 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-8 col-sm-8 col-xs-12">
+        <div class="row">
+          <div class="col-md-12 col-sm-8 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Quote Request Details</h2>
+
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">
+                <table class="table">
+                  <tbody>
+                    <tr>
+                      <th>Quotation Id</th>
+                      <th>File Type</th>
+                      <th>Product</th>
+                      <th>Policy Type</th>
+                    </tr>
+                    <tr>
+                      <td>{{ row.quote_id }}</td>
+                      <td>{{ row.file_type }}</td>
+                      <td>{{ row.product }}</td>
+                      <td>{{ row.policy_type }}</td>
+                    </tr>
+
+                    <tr>
+                      <th>Vehicle Type</th>
+                      <th>Vehicle No.</th>
+                      <th>Preferred IDV</th>
+                      <th></th>
+                    </tr>
+                    <tr>
+                      <td>{{ row.product }}</td>
+                      <td>{{ row.reg_no }}</td>
+                      <td>{{ row.idv }}</td>
+                      <td></td>
+                    </tr>
+
+                    <tr *ngIf="row.claim_status == 'No'">
+                      <td><b>Claim Status :</b> {{ row.claim_status }}</td>
+                      <td><b>Owner Change :</b> {{ row.owner_change }}</td>
+                      <td><b>NCB :</b> {{ row.ncb }}</td>
+                      <td></td>
+                    </tr>
+
+                    <tr *ngIf="row.customer_status == 'Yes'">
+                      <th>Customer Name</th>
+                      <th>Customer Email</th>
+                      <th>Customer Mobile No</th>
+                      <th></th>
+                    </tr>
+                    <tr *ngIf="row.customer_status == 'Yes'">
+                      <td>{{ row.customer_name }}</td>
+                      <td>
+                        <a href="mailto:{{ row.customer_email }}" title="Click to Email">{{ row.customer_email }}</a>
+                      </td>
+                      <td>
+                        <a href="tel:{{ row.customer_mobile_no }}" title="Click to Call">{{ row.customer_mobile_no
+                          }}</a>
+                      </td>
+                      <td></td>
+                    </tr>
+
+                    <tr *ngIf="row.pyp_status == 'Yes'">
+                      <th colspan="4">Previous Year Policy Details</th>
+                    </tr>
+                    <tr *ngIf="row.pyp_status == 'Yes'">
+                      <td colspan="2">
+                        <b>Company Name :</b> {{ row.ins_name }}
+                      </td>
+                      <td colspan="2">
+                        <b>Expiry Date :</b> {{ row.pyp_expiry_date }}
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <th colspan="4">Add on covers Details</th>
+                    </tr>
+                    <tr>
+                      <td colspan="4">{{ row.add_ons }}</td>
+                    </tr>
+
+                    <tr>
+                      <td colspan="4"><b>Remark :</b> {{ row.remark }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Document Details -->
+          <div *ngIf="row['offlineQuoteDocument']?.length > 0" class="col-md-12 col-sm-8 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Documents Details</h2>
+
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Document Type</th>
+                      <th>Document View</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let doc of row['offlineQuoteDocument']">
+                      <td>{{ doc.doc_name }}</td>
+                      <td>
+                        <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upload New Documents -->
+          <div *ngIf="api.GetUserData('Type') == '2' || api.GetUserData('Type') == '4'"
+            class="col-md-12 col-sm-8 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Upload Documents</h2>
+
+                <div class="clearfix"></div>
+              </div>
+              <div *ngIf="docNames?.length > 0" class="x_content">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Document Type</th>
+                      <th>Document Upload</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let doc of docNames">
+                      <td>{{ doc }}</td>
+                      <td>
+                        <input (change)="UploadDocss($event,doc)" type="file" id="doc" class="form-control" />
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="x_content align-items-right"><button class="btn btn-success"
+                  (click)="addOtherEntry()">Add</button><button class="btn btn-danger"
+                  (click)="removeLastOtherEntry()">Remove</button><button class="btn btn-primary"
+                  (click)="addAditionalDocuments()">Submit</button></div>
+            </div>
+
+          </div>
+
+          <div class="col-md-12 col-sm-8 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Preferred Quote</h2>
+
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">
+                <table *ngIf="
+                    (row['status'] == 1 || row['status'] == 2) &&
+                    (api.GetUserData('Type') == '1' ||
+                      api.GetUserData('Type') == '3')
+                  " class="table">
+                  <thead>
+                    <tr>
+                      <th>Insurer</th>
+                      <th>Quotes</th>
+                      <th>Gross Premium</th>
+                      <th>Remarks</th>
+                      <!-- <th>Quotes Release Date</th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- If Preferred Quote is available -->
+
+                    <ng-container *ngIf="preferredInsArr?.length > 0">
+                      <tr *ngFor="let ins of preferredInsArr; let i = index">
+                        <td style="width: 100px" *ngIf="row['preferred_quote'] == 'Yes'">
+                          {{ ins.insurerName }}
+                        </td>
+
+                        <td style="width: 300px" *ngIf="row['preferred_quote'] == 'No'">
+                          <mat-select (selectionChange)="
+                              setDataIn_Insurer($event.value, i, 'insurer_id')
+                            " class="form-control">
+                            <mat-option>
+                              <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                                placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                              </ngx-mat-select-search>
+                            </mat-option>
+                            <mat-option *ngFor="let r of insurerArr | search: searchTxt" [value]="r.insurerId">
+                              {{ r.insurerName }}
+                            </mat-option>
+                          </mat-select>
+                        </td>
+
+                        <td>
+                          <input (change)="UploadDocss($event, i)" class="form-control" type="file" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, i, 'gross_premium')" min="1" class="form-control"
+                            type="number" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, i, 'remark')" class="form-control" type="text" />
+                        </td>
+                      </tr>
+                    </ng-container>
+
+                    <ng-container *ngIf="preferredInsArr?.length == 0">
+                      <tr>
+                        <td style="width: 300px" *ngIf="row['preferred_quote'] == 'No'">
+                          <mat-select (selectionChange)="
+                              setDataIn_Insurer($event.value, 0, 'insurerId')
+                            " class="form-control">
+                            <mat-option>
+                              <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                                placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                              </ngx-mat-select-search>
+                            </mat-option>
+                            <mat-option *ngFor="let r of insurerArr | search: searchTxt" [value]="r.insurerId">
+                              {{ r.insurerName }}
+                            </mat-option>
+                          </mat-select>
+                        </td>
+
+                        <td>
+                          <input (change)="UploadDocss($event, 0)" class="form-control" type="file" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, 0, 'gross_premium')" min="1" class="form-control"
+                            type="number" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, 0, 'remark')" class="form-control" type="text" />
+                        </td>
+                      </tr>
+                    </ng-container>
+
+                    <!-- Recomend Quote -->
+
+                    <ng-container *ngIf="recommend==true">
+                      <tr>
+                        <td style="width: 300px">
+                          <mat-select (selectionChange)="
+                              setDataIn_Insurer($event.value, 'rec', 'insurerId')
+                            " class="form-control">
+                            <mat-option>
+                              <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                                placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                              </ngx-mat-select-search>
+                            </mat-option>
+                            <mat-option *ngFor="let r of insurerArr | search: searchTxt" [value]="r.insurerId">
+                              {{ r.insurerName }}
+                            </mat-option>
+                          </mat-select>
+                        </td>
+
+                        <td>
+                          <input (change)="UploadDocss($event, 'rec')" class="form-control" type="file" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, 'rec', 'gross_premium')" min="1" class="form-control"
+                            type="number" />
+                        </td>
+                        <td>
+                          <input (keyup)="setData($event, 'rec', 'remark')" class="form-control" type="text" />
+                        </td>
+                      </tr>
+                    </ng-container>
+
+                    <tr>
+                      <th colspan="4" style="text-align: right">
+                        <button (click)="recommendQuote()" type="button" class="btn btn-info">Recommend</button>
+                        <button (click)="SubmitQuote()" type="submit" class="btn btn-primary">
+                          Submit Quote
+                        </button>
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <table *ngIf="
+                    row['status'] == 5 &&
+                    (api.GetUserData('Type') == '1' ||
+                      api.GetUserData('Type') == '3')
+                  " class="table">
+                  <thead>
+                    <tr>
+                      <th>Insurer Name</th>
+                      <th>Quote</th>
+                      <th>Gross Premium</th>
+                      <th>Payment Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container *ngFor="let ins of row['preferredInsurer']; let i = index">
+                      <ng-container *ngIf="ins.is_accepted == 1">
+                        <tr>
+                          <td style="width: 100px">{{ ins.ins_name }}</td>
+                          <td>
+                            <a href="javascript:void(0)" (click)="openDecryptedLink(ins.quote_file)">View Quote</a>
+                          </td>
+                          <td>{{ ins.gross_premium }}</td>
+                          <td>
+                            <input [(ngModel)]="ins.payment_link" class="form-control" type="text" />
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <th colspan="6" style="text-align: center">
+                            <textarea [(ngModel)]="acceptQuote_Remark" class="form-control"></textarea>
+                          </th>
+                        </tr>
+
+                        <tr>
+                          <th colspan="4" style="text-align: right">
+                            <button (click)="SubmitPaymentLink()" type="submit" class="btn btn-primary">
+                              Submit Payment Link
+                            </button>
+                          </th>
+                        </tr>
+                      </ng-container>
+                    </ng-container>
+                  </tbody>
+                </table>
+
+                <table *ngIf="
+                    row['status'] == 4 &&
+                    (api.GetUserData('Type') == '4' ||
+                      api.GetUserData('Type') == '2' ||
+                      api.GetUserData('Type') == '3')
+                  " class="table">
+                  <thead>
+                    <tr>
+                      <th>Insurer</th>
+                      <th>Quotes</th>
+                      <th>Gross Premium</th>
+                      <th>Remarks</th>
+                      <!-- <th>Quotes Release Date</th> -->
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let ins of row['preferredInsurer']; let i = index">
+                      <td style="width: 100px; position: relative;">{{ ins.ins_name }} <span style="position: absolute;
+                         top: -9px; 
+                         line-height: 0;
+                         padding: 10px;
+                         color:white; 
+                         font-size: 12px;
+                          left: 5px;
+                          background-color: green;
+                          border-radius: 8px;
+                          " *ngIf="ins.isRecomended">Recomended</span> </td>
+                      <td>
+                        <a href="javascript:void(0)" (click)="openDecryptedLink(ins.quote_file)">View Quote</a>
+                      </td>
+                      <td>{{ ins.gross_premium }}</td>
+                      <td>{{ ins.remark }}</td>
+                      <!-- <td>{{ins.release_date}}</td> -->
+
+                      <td>
+                        <input type="radio" [(ngModel)]="acceptQuote_Id" [value]="ins.id" name="quote_id"
+                          (input)="sanitizeInput($event, 'remark')" />
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <th colspan="6" style="text-align: center">
+                        <textarea [(ngModel)]="acceptQuote_Remark" class="form-control"></textarea>
+                      </th>
+                    </tr>
+                    <tr>
+                      <th colspan="6" style="text-align: right">
+                        <button (click)="AcceptByPOSP()" type="submit" class="btn btn-primary">
+                          Accept Quote
+                        </button>
+                      </th>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <table *ngIf="
+                    row['status'] == 6 &&
+                    (api.GetUserData('Type') == '4' ||
+                      api.GetUserData('Type') == '2' ||
+                      api.GetUserData('Type') == '3')
+                  " class="table">
+                  <thead>
+                    <tr>
+                      <th>Insurer Name</th>
+                      <th>Quote</th>
+                      <th>Gross Premium</th>
+                      <th>Remark</th>
+                      <th>Payment Link</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container *ngFor="let ins of row['preferredInsurer']; let i = index">
+                      <ng-container *ngIf="ins.is_accepted == 1">
+                        <tr>
+                          <td style="width: 100px">{{ ins.ins_name }}</td>
+                          <td>
+                            <a href="javascript:void(0)" (click)="openDecryptedLink(ins.quote_file)">View Quote</a>
+                          </td>
+                          <td>{{ ins.gross_premium }}</td>
+                          <td>{{ ins.remark }}</td>
+
+                          <td>
+                            <a href="{{ ins.payment_link }}" target="_blank">Pay Now </a><span
+                              (click)="copyClickBoard(ins.payment_link)"><i class="fa fa-copy"
+                                style="cursor: pointer;"></i></span>
+                          </td>
+                          <!-- <td><button (click)="copyClickBoard(ins.payment_link)">Copy</button></td> -->
+                        </tr>
+
+                        <tr>
+                          <th colspan="6" style="text-align: left">
+                            <label>Payment Proof</label>
+                            <input type="file" (change)="UploadDocss($event, 'payment_proof')" class="form-control" />
+                          </th>
+                        </tr>
+                        <tr>
+                          <th colspan="6" style="text-align: right">
+                            <button (click)="SubmitPaymentProof()" type="submit" class="btn btn-primary">
+                              Sumbit
+                            </button>
+                          </th>
+                        </tr>
+                      </ng-container></ng-container>
+                  </tbody>
+                </table>
+
+                <table *ngIf="row['status'] == 7 || row['status'] == 8" class="table">
+                  <thead>
+                    <tr>
+                      <th>Insurer Name</th>
+                      <th>Quote</th>
+                      <th>Payment Details</th>
+                      <th>Gross Premium</th>
+                      <th>Remark</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <ng-container *ngFor="let ins of row['preferredInsurer']; let i = index">
+                      <ng-container *ngIf="ins.is_accepted == 1">
+                        <tr>
+                          <td style="width: 100px">{{ ins.ins_name }}</td>
+                          <td>
+                            <a href="javascript:void(0)" (click)="openDecryptedLink(ins.quote_file)">View Quote</a>
+                          </td>
+
+                          <td>
+                            <a href="javascript:void(0)" (click)="openDecryptedLink(ins.payment_proof)">View Payment
+                              Proof</a>
+                          </td>
+                          <td>{{ ins.gross_premium }}</td>
+                          <td>{{ ins.remark }}</td>
+                        </tr>
+
+                        <tr *ngIf="row['status'] == 8">
+                          <th colspan="6" style="text-align: left">
+                            <!-- <label>Policy PDF</label>
+                              <br> -->
+                            <a href="javascript:void(0)" (click)="openDecryptedLink(ins.policy_pdf)">Click to Download
+                              Policy PDF</a>
+                          </th>
+                        </tr>
+
+                        <tr *ngIf="row['status'] == 7">
+                          <th colspan="6" style="text-align: left">
+                            <label>Upload Policy PDF</label>
+                            <input type="file" (change)="UploadDocss($event, 'policy_pdf')" class="form-control" />
+                          </th>
+                        </tr>
+                        <tr *ngIf="row['status'] == 7">
+                          <th colspan="6" style="text-align: right">
+                            <button (click)="SubmitPolicyPDF()" type="submit" class="btn btn-primary">
+                              Sumbit
+                            </button>
+                          </th>
+                        </tr>
+                      </ng-container></ng-container>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+      <div class="col-md-4 col-sm-4 col-xs-12">
+        <div class="row">
+          <div class="col-md-12 col-sm-8 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Chat Support</h2>
+
+                <div class="clearfix"></div>
+              </div>
+              <div class="x_content">
+                <div class="card direct-chat direct-chat-primary">
+                  <div class="card-body">
+                    <div class="direct-chat-messages" #chatBox>
+                      <div *ngFor="let row of messages; let i = index">
+                        <div *ngIf="row.divClass == 'left'" class="direct-chat-msg">
+                          <div class="direct-chat-infos clearfix">
+                            <span class="direct-chat-name float-left">{{
+                              row.userName
+                              }}</span>
+                            <span class="direct-chat-timestamp float-right">{{
+                              row.add_stamp
+                              }}</span>
+                          </div>
+                          <img class="direct-chat-img" src="assets/images/profile-img.png" alt="message user image" />
+                          <div class="direct-chat-text">{{ row.msg }}</div>
+
+                          <div *ngIf="row.type == 2" class="">
+                            <img src="assets/images/attach.png" (click)="openDecryptedLink(row.attachment_file)"
+                              style="height: 40px; width: 50px; cursor: pointer;" title="Click to View" />
+                          </div>
+                          <div *ngIf="row.type == 3" class="">
+                            <a (click)="openDecryptedLink(row.attachment_file)" href="javascript:void()">Click to
+                              view</a>
+                          </div>
+                        </div>
+
+                        <div *ngIf="row.divClass == 'right'" class="direct-chat-msg right">
+                          <div class="direct-chat-infos clearfix">
+                            <span class="direct-chat-name float-right">{{
+                              row.userName
+                              }}</span>
+                            <span class="direct-chat-timestamp float-left">{{
+                              row.add_stamp
+                              }}</span>
+                          </div>
+                          <img class="direct-chat-img" src="assets/images/profile-img.png" alt="message user image" />
+                          <div *ngIf="row.type == 1" class="direct-chat-text">
+                            {{ row.msg }}
+                          </div>
+                          <div *ngIf="row.type == 2" class="">
+                            <img src="assets/images/attach.png" (click)="openDecryptedLink(row.attachment_file)"
+                              style="height: 40px; width: 50px; cursor: pointer;" title="Click to View" />
+                          </div>
+                          <div *ngIf="row.type == 3" class="">
+                            <a (click)="openDecryptedLink(row.attachment_file)" href="javascript:void()">Click to
+                              view</a>
+                          </div>
+                        </div>
+
+                        <div id="targetChat"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer chat_footer">
+                  <form action="#" method="post">
+                    <div class="input-group">
+                      <input type="text" name="message" placeholder="Type Message ..." class="form-control"
+                        [(ngModel)]="newMessage" (keyup)="$event.keyCode == 13 && sendMessage()" />
+
+                      <!-- <button class="attach_file"> -->
+                      <label for="file-input2" class="attach_file">
+                        <input (change)="UploadDocss($event, 'chat')" style="display: none" type="file"
+                          id="file-input2" />
+                        <i class="fa fa-paperclip"></i>
+                      </label>
+                      <!-- </button> -->
+
+                      <span class="input-group-append">
+                        <button [disabled]="newMessage == '' ? true : false" (click)="sendMessage()" type="button"
+                          class="btn btn-primary">
+                          Send
+                        </button>
+                      </span>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

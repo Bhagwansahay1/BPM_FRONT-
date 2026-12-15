@@ -1,0 +1,114 @@
+<div class="drawer-container" [ngClass]="{ open: isDetailDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ detailsHeading }}
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    <h4 *ngIf="bpmHeading === 'CRM'"class=" drawer-header d-flex  justify-content-between align-items-center">CRM (Continue with Telecaller)</h4>
+
+    <div class="drawer-body p-3">
+      <div id="wizard" class="form_wizard wizard_horizontal">
+
+        <!-- Dynamic Sections -->
+        <div class="x_panel" *ngFor="let section of getGroupKeys(groupedFields)">
+          <h4 class="text-primary mt-3 mb-2">{{ section }}</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped fixed-table">
+              <thead>
+                <tr>
+                  <th class="field-name-column">Field Name</th>
+                  <th class="value-column">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let field of groupedFields[section]">
+                  <td>{{ field.label }}</td>
+                  <td>{{ field.value }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KYC Documents -->
+        <div class="x_panel" *ngIf="kycDocuments && kycDocuments.length > 0">
+          <h4 class="text-primary">KYC Documents</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped fixed-table">
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of kycDocuments">
+                  <td>{{ item.key }}</td>
+                  <td>
+                    <a href="javascript:void(0)" target="_blank" (click)="openDecryptedLink(item.value)">View</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Claim / Vehicle Documents -->
+        <div class="x_panel" *ngIf="claimDocuments && claimDocuments.length > 0">
+          <h4 class="text-primary">Vehicle Documents</h4>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped fixed-table">
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of claimDocuments">
+                  <td>{{ item.key }}</td>
+                  <td>
+                    <a href="javascript:void(0)" target="_blank" (click)="openDecryptedLink(item.value)">View</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Remarks -->
+        <div *ngIf="remarkList && remarkList.length > 0" class="x_panel">
+          <div class="row">
+            <h4 class="text-primary">Action history</h4>
+            <div class="x_content table-responsive">
+              <table class="table table-hover table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Remark By</th>
+                    <th>Remark</th>
+                    <th>Status</th>
+                    <th>Date & Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of remarkList">
+                    <td>{{ row.userName }}</td>
+                    <td>{{ row.remark }}</td>
+                    <td>{{ row.status}}</td>
+                    <td>{{ row.date }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

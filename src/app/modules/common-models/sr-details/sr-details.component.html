@@ -1,0 +1,399 @@
+<div class="x_content">
+
+
+  <div class="box-tools pull-right">
+
+    <button type="button" (click)="CloseModel()" class="btn btn-box-tool">Close <i style="color: red;"
+        class="fa fa-remove"></i></button>
+  </div>
+
+
+  <table *ngIf="srData.lob=='Motor'" class="table table-bordered">
+    <tbody>
+
+      <tr>
+        <th colspan="6" style="text-align: center;">SR No. {{srData.full_sr_no}}</th>
+      </tr>
+
+      <tr>
+        <th>Broker Name</th>
+        <th>RM Name</th>
+        <th>Partner Name</th>
+        <th>LOB</th>
+        <th>File Type</th>
+        <th>Insurer Renewal</th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.broker || ''}}</td>
+        <td>{{srData?.rm || ''}}</td>
+        <td>{{srData?.agent || ''}}</td>
+        <td>{{srData?.lob || ''}}</td>
+        <td>{{srData?.file_type || ''}}</td>
+        <td *ngIf="srData.insurer_renewal">{{srData?.insurer_renewal || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>PA Owner</th>
+        <th>PA Owner Tenure</th>
+        <th>Product</th>
+        <th>Policy Type</th>
+        <th>
+
+          <span
+            *ngIf="(srData.product_short_name=='GCV' || srData.product_short_name=='PCV' || srData.product_short_name=='Misc D')"
+            class="control-label" for="sub_product">Category</span>
+          <span
+            *ngIf="(srData.product_short_name=='TW' || srData.product_short_name=='PC' || srData.product_short_name=='' || srData.product_short_name==null)"
+            class="control-label" for="sub_product">Tenure Category</span>
+
+
+        </th>
+        <th>Class</th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.pa_owner || ''}}</td>
+        <td>
+          <span *ngIf="srData.pa_owner=='Yes'">{{srData?.pa_owner_tenure || ''}} Year</span>
+        </td>
+        <td>{{srData?.product || ''}}</td>
+        <td>{{srData?.policy_type || ''}}</td>
+        <td>{{srData?.tenure_category || ''}}</td>
+        <td>{{srData?.class || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>Make </th>
+        <th>Model</th>
+        <th>Variant</th>
+        <th>Body Type</th>
+        <th>Fuel Type</th>
+        <th>Seating Capacity</th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.mmvData?.make || ''}}</td>
+        <td>{{srData?.mmvData?.model || ''}}</td>
+        <td>{{srData?.mmvData?.variant || ''}}</td>
+        <td>{{srData?.body_type || ''}}</td>
+        <td>{{srData?.fuel_type || ''}}</td>
+        <td>{{srData?.seating_capacity || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>
+          <span>CC </span>
+          <span>GVW</span>
+        </th>
+        <!-- <th>
+                    <span *ngIf="srData.product_short_name=='TW' || srData.product_short_name=='PC' || srData.product_short_name=='PCV'">CC</span>
+                    <span *ngIf="srData.product_short_name=='GCV' || srData.product_short_name=='Misc D'">GVW</span>
+                </th> -->
+        <th>Purchase Date</th>
+        <th>Year Of Manufacturing</th>
+        <th>Vehicle Type</th>
+        <th>Vehicle No. </th>
+        <th>Engine/Chassis No.</th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.gvw_cc || ''}}</td>
+        <td>{{srData?.purchase_date || ''}}</td>
+        <td>{{srData?.manufacture_year || ''}}</td>
+        <td>{{srData?.vehicle_type || ''}}</td>
+        <td>{{srData?.reg_no || ''}}</td>
+        <td>{{srData?.engine_no || ''}} / {{srData?.chasis_no || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>State </th>
+        <th>RTO </th>
+        <th>Insurance Company</th>
+        <th>Policy Issuing Branch</th>
+        <th>Insured Type</th>
+        <th>Customer Full Name</th>
+      </tr>
+      <tr>
+        <td>{{srData?.state || ''}}</td>
+        <td>{{srData?.rtoCode || ''}}</td>
+        <td>{{srData?.insurerName || ''}}</td>
+        <td>{{srData?.policy_issuing_branch_name || ''}}</td>
+        <td>{{srData?.insured_type || ''}}</td>
+        <td>{{srData?.customer_name || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>Customer Mobile No.</th>
+        <th>WhatsApp No. </th>
+        <th>Customer Email </th>
+        <th>Policy Status</th>
+        <th>Policy No. </th>
+        <th>Policy Issuance Date</th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.customer_mobile_no || ''}}</td>
+        <td>{{srData?.whatsapp_no || ''}}</td>
+        <td>{{srData?.customer_email || ''}}</td>
+        <td>{{srData?.policy_status || ''}}</td>
+        <td>{{srData?.policy_no || ''}}</td>
+        <td>{{srData?.issuance_date || ''}}</td>
+      </tr>
+
+      <tr>
+        <th>Policy Start Date</th>
+        <th>Policy End Date</th>
+        <th>Policy Start Date (OD)</th>
+        <th>Policy End Date (OD)</th>
+        <th colspan="2"></th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.rsd_tp || ''}}</td>
+        <td>{{srData?.red_tp || ''}}</td>
+        <td>{{srData?.rsd_od || ''}}</td>
+        <td>{{srData?.red_od || ''}}</td>
+
+        <td colspan="2"></td>
+      </tr>
+
+
+
+
+      <tr *ngIf="srData.pyp_status=='1' || srData.pyp_status=='2' || srData.pyp_status=='3'">
+        <th>PYP Status</th>
+        <th>Previous Company</th>
+        <th>Policy No.</th>
+        <th>Expiry Date</th>
+        <th></th>
+        <th></th>
+      </tr>
+      <tr *ngIf="srData.pyp_status=='1' || srData.pyp_status=='2' || srData.pyp_status=='3'">
+        <td>
+          <span *ngIf="srData.pyp_status=='1'">Continue</span>
+          <span *ngIf="srData.pyp_status=='2'">Expire within 90 days</span>
+          <span *ngIf="srData.pyp_status=='3'">Expire more than 90 days</span>
+
+        </td>
+        <td>{{srData?.pyp_ins_name || ''}}</td>
+        <td>{{srData?.pyp_policy_no || ''}}</td>
+        <td>{{srData?.pyp_expiry_date || ''}}</td>
+        <td></td>
+        <td></td>
+      </tr>
+
+      <tr>
+
+        <th>Mode of Payment</th>
+        <!-- <th>Payment/Cheque Ref No.</th> -->
+        <th>Payout Mode</th>
+        <th>TPPD </th>
+        <th>Basic OD</th>
+        <th></th>
+      </tr>
+      <tr>
+
+        <td>{{srData?.payment_mode || ''}}</td>
+        <!-- <td>{{srData?.payment_ref_no || ''}}</td> -->
+        <td>{{srData?.payout_mode || ''}}</td>
+        <td>{{srData?.tppd || ''}}</td>
+        <td>{{srData?.od || ''}}</td>
+        <td></td>
+      </tr>
+
+      <tr>
+        <th>Basic TP</th>
+        <th>Other TP</th>
+        <th>PA Cover</th>
+        <th>Net Premium</th>
+        <th>Gross Premium</th>
+        <th></th>
+      </tr>
+      <tr>
+        <td>{{srData?.tp || ''}}</td>
+        <td>{{srData?.other_tp || ''}}</td>
+        <td>{{srData?.pa_cover || ''}}</td>
+        <td>{{srData?.net || ''}}</td>
+        <td>{{srData?.gross || ''}}</td>
+        <td>{{srData?.payout_mode || ''}}</td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <table *ngIf="srData?.lob!='Motor'" class="table table-bordered table-striped">
+    <tbody>
+
+      <tr>
+        <th colspan="6" style="text-align: center;">SR No. {{srData?.full_sr_no}}</th>
+      </tr>
+
+      <tr>
+        <th>Broker Name</th>
+        <th>RM Name</th>
+        <th>Partner Name</th>
+        <th colspan="2">Insurance Company</th>
+        <th>Policy Issuing Branch</th>
+      </tr>
+
+      <tr>
+
+        <td>{{srData?.broker}}</td>
+        <td>{{srData?.rm}}</td>
+        <td>{{srData?.agent}}</td>
+        <td colspan="2">{{srData?.insurerName}}</td>
+        <td>{{srData?.policy_issuing_branch_name}}</td>
+
+      </tr>
+
+      <tr>
+        <th>LOB</th>
+        <th>File Type</th>
+        <th>Insurer Renewal</th>
+        <th>Plan</th>
+        <th>Tenure</th>
+        <th></th>
+      </tr>
+
+      <tr>
+        <td>{{srData?.lob}}</td>
+        <td>{{srData?.file_type}}</td>
+        <td>{{srData?.insurer_renewal}}</td>
+        <td>{{srData?.planName}}</td>
+        <td>{{srData?.tenure}}</td>
+        <td></td>
+      </tr>
+
+
+      <tr>
+        <th>Insured Type</th>
+        <th>Customer Full Name</th>
+        <th>Customer Mobile No.</th>
+        <th>Customer Email </th>
+        <th>Customer DOB</th>
+        <th></th>
+      </tr>
+      <tr>
+        <td>{{srData?.insured_type}}</td>
+        <td>{{srData?.customer_name}}</td>
+        <td>{{srData?.customer_mobile_no}}</td>
+        <td>{{srData?.customer_email}}</td>
+        <td>{{srData?.customer_dob}}</td>
+        <td></td>
+      </tr>
+
+      <tr>
+        <th colspan="6">Address</th>
+      </tr>
+      <tr>
+        <td colspan="6">
+          <span *ngIf="srData?.address_line_1">{{srData?.address_line_1}}, </span>
+          <span *ngIf="srData?.address_line_2">{{srData?.address_line_2}}, </span>
+          <span *ngIf="srData?.address_line_3">{{srData?.address_line_3}}, </span>
+          <span *ngIf="srData?.city">{{srData?.city}}, </span>
+          <span *ngIf="srData?.state">{{srData?.state}}, </span>
+          <span *ngIf="srData?.pincode">{{srData?.pincode}}</span>
+        </td>
+      </tr>
+
+      <tr>
+
+        <th>Policy Status</th>
+        <th>Policy No. </th>
+        <th>Policy Issuance Date</th>
+        <th>Policy Start Date</th>
+        <th>Policy End Date</th>
+        <th></th>
+      </tr>
+
+      <tr>
+
+        <td>{{srData?.policy_status}}</td>
+        <td>{{srData?.policy_no}}</td>
+        <td>{{srData?.issuance_date}}</td>
+        <td>{{srData?.rsd}}</td>
+        <td>{{srData?.red}}</td>
+        <td></td>
+      </tr>
+
+
+
+
+
+      <tr *ngIf="srData.pyp_status=='1'">
+        <th>PYP Status</th>
+        <th>Previous Company</th>
+        <th>Policy No.</th>
+        <th>Expiry Date</th>
+        <th></th>
+        <th></th>
+      </tr>
+      <tr *ngIf="srData.pyp_status=='1'">
+        <td>
+          <span *ngIf="srData.pyp_status=='1'">Continue</span>
+        </td>
+        <td>{{srData.pypInsurerName}}</td>
+        <td>{{srData.pyp_policy_no}}</td>
+        <td>{{srData.pyp_expiry_date}}</td>
+        <td></td>
+        <td></td>
+      </tr>
+
+      <tr>
+
+        <th>Mode of Payment</th>
+        <th>Net Premium </th>
+        <th>Gross Premium</th>
+        <th>Sum Insured</th>
+        <th></th>
+        <th></th>
+      </tr>
+      <tr>
+
+        <td>{{srData.payment_mode}}</td>
+        <td>{{srData.net}}</td>
+        <td>{{srData.gross}}</td>
+        <td>{{srData.sum_insured}}</td>
+        <td></td>
+        <td></td>
+      </tr>
+
+
+
+    </tbody>
+  </table>
+
+
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Document Type</th>
+        <th>Document link</th>
+        <!-- <th>Browse Document</th> -->
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr *ngFor="let doc of srData['srDocument']; let i=index;">
+        <td>
+          {{doc.doc_name}}
+        </td>
+
+        <td>
+          <a *ngIf="doc.doc_link!=''" href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to
+            View</a>
+        </td>
+
+        <!-- <td>
+                  <input type="file" (change)="UploadDocs($event,doc.doc_type)" style="width: 40%;" class="form-control"> 
+              </td> -->
+      </tr>
+    </tbody>
+
+  </table>
+
+
+
+</div>

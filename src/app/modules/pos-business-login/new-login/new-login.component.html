@@ -1,0 +1,317 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+
+
+        <div class="row">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="x_panel">
+                    <div class="x_title">
+                        <h2>{{activeLob}} SR</h2>
+                        <div class="title_right" style="text-align: right;">
+                            <div class="col-md-11 col-sm-11 col-xs-12">
+                                <button routerLink="/posp-business-login/report/{{activeLob}}" class="btn btn-info"
+                                    type="button">Back <i class="fa fa-reply"></i></button>
+                            </div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+
+                    <form [formGroup]="form_I" (ngSubmit)="submitForm()" class="form-horizontal form-label-left">
+                        <div class="row">
+                            <div *ngIf="api.GetUserData('Type') == '1' || api.GetUserData('Type') == '3'">
+
+                                <div class="col-md-3 col-sm-3 col-xs-12">
+                                    <div class="form-group">
+                                        <label class="control-label" for="label_id">Partner
+                                        </label>
+                                        <mat-select (selectionChange)="getRmDetails($event.value)" class="form-control"
+                                            formControlName="agent_id">
+                                            <mat-option class="custom-select-panel">
+                                                <ngx-mat-select-search (ngModelChange)="serchAgent($event)"
+                                                    [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                                                    placeholderLabel="Search"
+                                                    noEntriesFoundLabel="No matching data found"
+                                                    (input)="sanitizeInput($event, 'name')">
+                                                </ngx-mat-select-search>
+                                            </mat-option>
+                                            <mat-option *ngFor="let r of filterAr['agents'] | search : searchTxt"
+                                                [value]="r.id">
+                                                {{ r.name }}
+                                            </mat-option>
+                                        </mat-select>
+                                        <div *ngIf="isSubmitted_I && formControls['agent_id'].errors"
+                                            class="ValidationError">
+                                            <div *ngIf="formControls['agent_id'].errors['required']">Partner is
+                                                required.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="label_id">Relationship Manager (RM)
+                                    </label>
+                                    <select class="form-control" formControlName="rm_id">
+                                        <option disabled *ngFor="let row of rm_ar" [value]="row.id">{{row.name}}
+                                        </option>
+                                    </select>
+
+                                    <div *ngIf="isSubmitted_I && formControls['rm_id'].errors" class="ValidationError">
+                                        <div *ngIf="formControls['rm_id'].errors['required']">RM is required.</div>
+                                    </div>
+
+                                </div>
+                            </div> -->
+
+
+
+                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="file_type">Case Type <span
+                                            class="required">*</span>
+                                    </label>
+                                    <select (change)="isChangeFile_Type()" formControlName="file_type"
+                                        class="form-control">
+                                        <option disabled="" value="">---Select---</option>
+                                        <option *ngFor="let row of filterAr['file_type'];" [value]="row">{{row}}
+                                        </option>
+                                    </select>
+                                    <div *ngIf="isSubmitted_I && formControls['file_type'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['file_type'].errors['required']">Case Type is
+                                            required.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div *ngIf="activeLob == 'Motor'" class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="product">Vehicle Type
+                                    </label>
+                                    <mat-select (selectionChange)="getPolicyType($event.value)" class="form-control"
+                                        formControlName="product">
+                                        <mat-option class="custom-select-panel">
+                                            <ngx-mat-select-search [(ngModel)]="searchTxt"
+                                                [ngModelOptions]="{standalone: true}" placeholderLabel="Search"
+                                                noEntriesFoundLabel="No matching data found"
+                                                (input)="sanitizeInput($event, 'name')">
+                                            </ngx-mat-select-search>
+                                        </mat-option>
+                                        <mat-option *ngFor="let r of filterAr['products'] | search : searchTxt"
+                                            [value]="r.id">
+                                            {{ r.name }}
+                                        </mat-option>
+                                    </mat-select>
+
+
+                                    <div *ngIf="isSubmitted_I && formControls['product'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['product'].errors['required']">Vehicle Type is
+                                            required.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div *ngIf="activeLob == 'Health'" class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="label_id">Insurance
+                                        Company
+                                    </label>
+                                    <mat-select class="form-control" formControlName="insurerId">
+                                        <mat-option class="custom-select-panel">
+                                            <ngx-mat-select-search [(ngModel)]="searchTxt"
+                                                [ngModelOptions]="{standalone: true}" placeholderLabel="Search"
+                                                noEntriesFoundLabel="No matching data found"
+                                                (input)="sanitizeInput($event, 'insurerName')">
+                                            </ngx-mat-select-search>
+                                        </mat-option>
+                                        <mat-option *ngFor="let r of insurData | search : searchTxt"
+                                            [value]="r.insurerId">
+                                            {{ r.insurerName }}
+                                        </mat-option>
+                                    </mat-select>
+
+                                    <div *ngIf="isSubmitted_I && formControls['insurerId'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['insurerId'].errors['required']">Insurance Company
+                                            is
+                                            required.</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="chasis_no">Policy No<span
+                                            class="required">*</span>
+                                    </label>
+                                    <input type="text" Camalcase formControlName="policy_no" class="form-control"
+                                        (input)="sanitizeInput($event, 'policy_no')">
+                                    <div *ngIf="isSubmitted_I && formControls['policy_no'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['policy_no'].errors['required']">Policy No is
+                                            required.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="label_id">Customer Mobile
+                                        No. <span class="required">*</span>
+                                    </label>
+                                    <input type="text" maxlength="10" Onlynumber formControlName="customer_mobile_no"
+                                        class="form-control" (input)="sanitizeInput($event, 'customer_mobile_no')">
+                                    <div *ngIf="isSubmitted_I && formControls['customer_mobile_no'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['customer_mobile_no'].errors['required']">Customer
+                                            Mobile No. is required.</div>
+                                        <div *ngIf="formControls['customer_mobile_no'].errors['pattern']">Please
+                                            enter
+                                            vaild Mobile no.</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                <div class="form-group">
+                                    <label class="control-label" for="label_id">Policy Issue Date <span
+                                            class="required">*</span>
+                                    </label>
+                                    <input type="date" [max]="maxDate" formControlName="issuance_date" class="form-control">
+                                    <div *ngIf="isSubmitted_I && formControls['issuance_date'].errors"
+                                        class="ValidationError">
+                                        <div *ngIf="formControls['issuance_date'].errors['required']">Policy Issue
+                                            Date
+                                            is required.</div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="row">
+
+
+
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Document Type</th>
+                                        <th>Browse Document</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+
+                                    <!-- 
+                                    <tr
+                                        *ngIf="form_I.value['file_type']=='Used' || form_I.value['file_type']=='Renewal' || form_I.value['file_type']=='Rollover'">
+                                        <td>
+                                            RC_Copy_Front
+                                        </td>
+                                        <td>
+                                            <input type="file" (change)="UploadDocss($event,'RC_Copy_Front')"
+                                                formControlName="RC_Copy_Front" style="width: 40%;"
+                                                class="form-control">
+                                            <div *ngIf="isSubmitted_I && formControls['RC_Copy_Front'].errors"
+                                                class="ValidationError">
+                                                <div *ngIf="formControls['RC_Copy_Front'].errors['required']">
+                                                    RC_Copy_Front is required.</div>
+                                            </div>
+                                        </td>
+                                    </tr> -->
+
+                                    <!-- <tr
+                                        *ngIf="form_I.value['file_type']=='Used' || form_I.value['file_type']=='Renewal' || form_I.value['file_type']=='Rollover'">
+                                        <td>
+                                            RC_Copy_Back
+                                        </td>
+                                        <td>
+                                            <input type="file" (change)="UploadDocss($event,'RC_Copy_Back')"
+                                                formControlName="RC_Copy_Back" style="width: 40%;" class="form-control">
+                                            <div *ngIf="isSubmitted_I && formControls['RC_Copy_Back'].errors"
+                                                class="ValidationError">
+                                                <div *ngIf="formControls['RC_Copy_Back'].errors['required']">
+                                                    RC_Copy_Back is required.</div>
+                                            </div>
+                                        </td>
+                                    </tr> -->
+
+                                    <tr
+                                        *ngIf="form_I.value['file_type']=='Renewal' || form_I.value['file_type']=='Rollover'">
+                                        <td>
+                                            Previous_Policy_Copy<span class="required">*</span>
+                                        </td>
+                                        <td>
+                                            <input type="file" (change)="UploadDocss($event,'Previous_Policy_Copy')"
+                                                formControlName="Previous_Policy_Copy" style="width: 40%;"
+                                                class="form-control">
+                                            <div *ngIf="isSubmitted_I && formControls['Previous_Policy_Copy'].errors"
+                                                class="ValidationError">
+                                                <div *ngIf="formControls['Previous_Policy_Copy'].errors['required']">
+                                                    Previous_Policy_Copy is required.</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>
+                                            Policy_PDF<span class="required">*</span>
+                                        </td>
+                                        <td>
+                                            <input type="file" (change)="UploadDocss($event,'Policy_PDF')"
+                                                formControlName="Policy_PDF" style="width: 40%;" class="form-control">
+                                            <div *ngIf="isSubmitted_I && formControls['Policy_PDF'].errors"
+                                                class="ValidationError">
+                                                <div *ngIf="formControls['Policy_PDF'].errors['required']">Policy_PDF is
+                                                    required.</div>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    <tr *ngIf="form_I.value['file_type']=='New'">
+                                        <td>
+                                            Invoice
+                                        </td>
+                                        <td>
+                                            <input type="file" (change)="UploadDocss($event,'Invoice')"
+                                                formControlName="Invoice" style="width: 40%;" class="form-control">
+                                        </td>
+                                    </tr>
+
+
+
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /page content -->

@@ -1,0 +1,200 @@
+<div class="drawer-container" [ngClass]="{ open: isDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div
+      class="drawer-header d-flex justify-content-between align-items-center"
+    >
+      <h2 class="text-primary font-weight-bold">
+        {{ isEdit ? 'Edit' : 'Add' }} Firm
+      </h2>
+      <button
+        type="button"
+        class="close-btn btn btn-light border"
+        (click)="close()"
+      >
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body p-3">
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+        <div class="form-container">
+          <!-- <h4 class="text-primary font-weight-bold">Firm Details</h4> -->
+
+          <div class="form-group">
+            <label>Firm Name <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="firmName"
+              (input)="sanitizeInput($event, 'firmName')"
+            />
+          </div>
+
+          <div class="form-group">
+            <label
+              >Account Holder Name <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              formControlName="accountHolder"
+              (input)="sanitizeInput($event, 'accountHolder')"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Account Number <span class="text-danger">*</span></label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="accountNumber"
+              (input)="sanitizeInput($event, 'accountNumber')"
+            />
+          </div>
+
+          <div class="form-group">
+            <label
+              >Re-enter Account Number <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              formControlName="reAccountNumber"
+              (input)="sanitizeInput($event, 'reAccountNumber')"
+            />
+            <div
+              *ngIf="
+            formControls['reAccountNumber'].touched &&
+            formControls['reAccountNumber'].dirty &&
+            form_I.errors?.['accountMismatch']
+          "
+              class="text-danger small mt-1"
+            >
+              Account numbers do not match.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>GSTIN Number</label>
+            <input type="text" class="form-control" formControlName="gstin" (input)="sanitizeInput($event, 'gstin')"/>
+          </div>
+          <div
+            *ngIf="
+              formControls['gstin']?.invalid &&
+              (formControls['gstin']?.touched || isSubmitted_I)
+            "
+            class="text-danger small mt-1"
+          >
+            Invalid GSTIN Number (e.g., ABCDE1234F)
+          </div>
+
+          <div class="form-group">
+            <label>Pan Number</label>
+            <input type="text" class="form-control" formControlName="pan" (input)="sanitizeInput($event, 'pan')"/>
+          </div>
+          <div
+            *ngIf="
+              formControls['pan']?.invalid &&
+              (formControls['pan']?.touched || isSubmitted_I)
+            "
+            class="text-danger small mt-1"
+          >
+            Invalid PAN format (e.g., ABCDE1234F)
+          </div>
+
+          <div class="form-group">
+            <label>TDS %</label>
+            <input
+              type="number"
+              class="form-control"
+              formControlName="tdsPercent"
+            />
+          </div>
+          <div
+            *ngIf="formControls['tdsPercent']?.errors?.['max'] &&
+            (formControls['tdsPercent']?.touched || isSubmitted_I)"
+            class="text-danger small mt-1"
+          >
+            TDS cannot be more than 10%
+          </div>
+          <div class="form-group">
+            <label
+              >Remark <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              class="form-control"
+              formControlName="remark"
+            />
+          </div>
+
+          <h4 class="mt-4 text-primary font-weight-bold">Firm Documents</h4>
+
+          <div class="form-group">
+            <label>Upload GSTIN</label>
+            <input
+              type="file"
+              formControlName="gstinDoc"
+              class="form-control-file"
+              (change)="UploadDocss($event, 'gstinDoc')"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Upload PAN</label>
+            <input
+              type="file"
+              formControlName="panDoc"
+              class="form-control-file"
+              (change)="UploadDocss($event, 'panDoc')"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Cancelled Cheque</label>
+            <input
+              type="file"
+              formControlName="chequeDoc"
+              class="form-control-file"
+              (change)="UploadDocss($event, 'chequeDoc')"
+            />
+          </div>
+          <div class="form-group">
+            <label>Passbook</label>
+            <input
+              type="file"
+              formControlName="passbookDoc"
+              class="form-control-file"
+              (change)="UploadDocss($event, 'passbookDoc')"
+            />
+          </div>
+        </div>
+
+        <div class="drawer-footer mt-4 d-flex justify-content-end">
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm mx-2"
+            (click)="close()"
+          >
+            <i class="fa fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fa fa-check"></i> Submit
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <!-- <h2 class="text-primary font-weight-bold">Firm Details</h2> -->
+      <button
+        type="button"
+        class="close-btn btn btn-light border"
+        (click)="close()"
+      >
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+</div>

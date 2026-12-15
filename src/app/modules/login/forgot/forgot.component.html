@@ -1,0 +1,111 @@
+<div>
+    <a class="hiddenanchor" id="signup"></a>
+    <a class="hiddenanchor" id="signin"></a>
+  
+    <div class="login_page">
+      <img class="wave" src="assets/images/wave.png" />
+      <div class="container">
+        <div class="img">
+          <img
+            src="https://raw.githubusercontent.com/sefyudem/Responsive-Login-Form/master/img/bg.svg"
+          />
+        </div>
+        <div class="login-content">
+
+          <form *ngIf="changepasswordFormView==0"  [formGroup]="loginForm" (ngSubmit)="login()">
+            <img src="assets/images/avatar.png" />
+            <h2 class="title">Forgot Password</h2>
+            <section>
+              <input type="text" class="form-control" formControlName="Email" name="Email" />
+              <label for="name">Email / User Name</label>
+              <div *ngIf="isSubmitted && formControls['Email'].errors" class="ValidationError" >
+                <div *ngIf="formControls['Email'].errors['required']">
+                    Email is required
+                </div>
+                <div *ngIf="formControls['Email'].errors['pattern']">
+                  please enter the valid email address.
+              </div>
+              </div>
+            </section>
+        
+            <div class="row">
+              <div class="col-md-6 text-left">
+                <a routerLink="/">
+                  <small class="form-check-label for-pass" for="exampleCheck1">
+                    back to login
+                  </small>
+                </a>
+              </div>
+            </div>
+            <button type="submit">Submit</button>
+          </form>
+
+
+          <form *ngIf="changepasswordFormView==1" [formGroup]="changepasswordForm" (ngSubmit)="updatePass()">
+            <img src="assets/images/avatar.png" />
+            <h2 class="title">Forgot Password</h2>
+            
+            <section>
+              <input type="number" class="form-control" formControlName="otp" name="otp">
+              <label for="name">OTP</label>
+              <div *ngIf="isSubmitted2 && fcc['otp'].errors" class="ValidationError" >
+                <div *ngIf="fcc['otp'].errors['required']">
+                  otp is required
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <input type="password" class="form-control" formControlName="pass" name="pass">
+              <label for="name">New Password</label>
+              <div *ngIf="isSubmitted2 && fcc['pass'].errors" class="ValidationError" >
+                  <div *ngIf="fcc['pass'].errors['required']">
+                    New Password is required.
+                  </div>
+                  <div *ngIf="fcc['pass'].errors['pattern']" style="color:red;">    
+                    The minimum password length is 8 characters, 1 capital letter, and 1 special character.
+                </div>  
+
+              </div>
+            </section>
+
+            <section>
+              <input type="password" class="form-control" formControlName="confirm_pass" name="confirm_pass">
+              <label for="name">Confirm Password</label>
+              <div *ngIf="isSubmitted2 && fcc['confirm_pass'].errors" class="ValidationError" >
+                <div *ngIf="fcc['confirm_pass'].errors['required']">
+                  Confirm Password is required.
+                </div>
+
+                <span *ngIf="fcc['confirm_pass'].errors['confirmedValidator']" style="color:red;">
+                  Password and Confirm Password must be match?
+                </span>
+
+              </div>
+            </section>
+        
+           
+            <button type="submit">Submit</button>
+
+            <button type="button" (click)="ResendOTP()">Resend OTP</button>
+          </form>
+
+
+        </div>
+        <ul class="colorlib-bubbles">
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+          <li></li>
+        </ul>
+      </div>
+    </div>
+   
+  </div>
+  

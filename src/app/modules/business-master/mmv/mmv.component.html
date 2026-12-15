@@ -1,0 +1,74 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+      
+  
+      <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Make & Model</h2>
+
+              <!-- <div class="title_right" style="text-align: right;">
+                <div class="col-md-11 col-sm-11 col-xs-12">
+                  <button (click)="openAddDialog(0)" class="btn btn-info" type="button">Add New <i class="fa fa-plus"></i></button>
+                </div>
+              </div> -->
+
+              <div class="clearfix"></div>
+            </div>
+
+            
+            <div class="x_content">
+               
+              <table datatable [dtOptions]="dtOptions" class="table table-hover">
+                <thead>
+                  <tr>
+                    <th>Sr.No.</th>
+                    <!-- <th>Action</th> -->
+                    <th>Product</th>
+                    <th>Make</th>
+                    <th>Model</th>
+                    <th>Varient</th>
+                    <th>Fuel Type</th>
+                    <th>Body Type</th>
+                    <th>Create Date</th>
+                     
+                  </tr>
+                </thead>
+                <tbody *ngIf="dataAr?.length != 0">
+                  <tr *ngFor="let row of dataAr">
+                    <td>{{row.SrNo}}.</td>
+                    <!-- <td>
+                      <a href="javascript:void(0);" (click)="Edit(row.id)"><span class="label label-primary">Edit</span></a> &nbsp;
+                      <a href="javascript:void(0);" (click)="Delete(row.id)"><span class="label label-danger">Delete</span></a>
+                    </td> -->
+                   
+                    <td>{{row.vehicleType}}</td>
+                    <td>{{row.make}}</td>
+                    <td>{{row.model}}</td>
+                    <td>{{row.variant}}</td>
+                    <td>{{row.fuelType}}</td>
+                    <td>{{row.bodyType}}</td>
+                    
+                    <td>{{row.add_stamp}}</td>
+                     
+                  </tr>       
+                </tbody>
+
+                <tbody *ngIf="dataAr?.length == 0">
+                  <tr>
+                    <td colspan="8" align="center">No data available !</td>
+                  </tr>
+                <tbody>
+
+                  
+              </table>
+             
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>     
+</div>
+<!-- /page content -->

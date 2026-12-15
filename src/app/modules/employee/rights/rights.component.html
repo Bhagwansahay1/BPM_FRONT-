@@ -1,0 +1,409 @@
+<!-- <div class="x_content">
+    <div class="box-tools pull-right">
+        <button type="button" (click)="CloseModel()" class="btn btn-box-tool">
+            Close <i style="color: red" class="fa fa-remove"></i>
+        </button>
+    </div>
+    <div class="row" style="padding: 10px">
+        <div *ngFor="let row of dataAr; let i = index" class="col-md-12 col-sm-12 col-xs-12">
+
+            <input (change)="changeSelection($event, i, 'main')" id="main_{{ i }}" type="checkbox"
+                [(ngModel)]="row.isChecked" name="main[{{ i }}]" value="{{ row.id }}" />
+            <label for="main_{{ i }}">&nbsp; {{ row.name }}</label>
+
+            <div id="submenuDiv_{{ i }}" *ngIf="row.total_submenu > 0 && row.isChecked == true" class="row"
+                style="margin-left: 10px; font-size: 12px">
+                <div *ngFor="let submenu of row.sub_menu; let j = index" class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+
+                        <div class="col-md-2 col-sm-2 col-xs-12">
+                            <input (change)="changeSelection($event, i, j)" type="checkbox"
+                                [(ngModel)]="submenu.isChecked" value="{{ submenu.id }}" id="submenu_{{ i }}_{{ j }}"
+                                name="main[sub][{{ i }}][{{ j }}]" />
+                            <label for="submenu_{{ i }}_{{ j }}">&nbsp; {{ submenu.name }}</label>
+                        </div>
+
+                        <div *ngIf="submenu.is_admin_view == '1' && submenu.isChecked"
+                            class="col-md-3 col-sm-3 col-xs-12">
+                            <input id="is_view_submenu_{{ i }}_{{ j }}" type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, 'All')" [value]="1"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 1">&nbsp; All
+                                &nbsp;&nbsp;</label>
+                            <input id="is_view_submenu_{{ i }}_{{ j }}_team" type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, 'Team')" [value]="2"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}_team" (click)="submenu.is_view = 2">&nbsp;
+                                Hierarchy/Team &nbsp;&nbsp;</label>
+                            <input id="is_view_submenu_{{ i }}_{{ j }}_self" type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, 'Self')" [value]="3"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}_self" (click)="submenu.is_view = 3">&nbsp; Self
+                            </label>
+                        </div>
+
+                        <div *ngIf="submenu.is_admin_export == '1' && submenu.isChecked"
+                            class="col-md-5=2 col-sm-2 col-xs-12">
+                            <input id="is_export{{ i }}_{{ j }}" [(ngModel)]="submenu.is_export"
+                                (change)="changeSelectionViewAndExport($event, i, j, 'Export')"
+                                name="main[is_export][{{ i }}][{{ j }}]" type="checkbox" />
+                            <label for="is_export{{ i }}_{{ j }}">&nbsp; Excel Export </label>
+                        </div>
+
+                        <div *ngIf="submenu.action_label != ''" class="col-md-5=2 col-sm-2 col-xs-12">
+                            <input id="is_action{{ i }}_{{ j }}" [(ngModel)]="submenu.is_action"
+                                name="main[is_action][{{ i }}][{{ j }}]" type="checkbox" /><label
+                                for="is_action{{ i }}_{{ j }}">&nbsp; {{ submenu.action_label }}
+                            </label>
+                        </div>
+                        
+                    </div>
+                    <div class="row"
+                        *ngIf="submenu.is_export == '1' && submenu.isChecked && submenu.excel_columns.length > 0">
+                        <hr />
+                        <h6 style="margin-left: 10px">
+                            Excel Columns &nbsp;&nbsp;
+                            <input type="checkbox" (change)="changeAll_Selection($event, i, j)"
+                                id="selectAll_{{ i }}_{{ j }}" />
+                            <label for="selectAll_{{ i }}_{{ j }}">&nbsp; Select All</label>
+                        </h6>
+                        <div *ngFor="let ex of submenu.excel_columns; let k = index" class="col-md-2 col-sm-2 col-xs-2">
+                            <input type="checkbox" (change)="changeExcelCol_Selection($event, i, j, k)"
+                                [(ngModel)]="ex.is_default" name="main[sub][excel_columns][{{ i }}][{{ j }}][{{ k }}]"
+                                id="submenu_col_{{ i }}_{{ j }}_{{ k }}" />
+                            <label for="submenu_col_{{ i }}_{{ j }}_{{ k }}">&nbsp; {{ ex.label }}</label>
+                        </div>
+                        <hr />
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-sm-12 col-xs-12" style="padding: 10px">
+            <button (click)="submit()" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</div> -->
+
+
+<div class="x_content">
+    <div class="box-tools pull-right">
+        <button type="button" (click)="CloseModel()" class="btn btn-box-tool">
+            Close <i style="color: red" class="fa fa-remove"></i>
+        </button>
+    </div>
+    <div class="row" style="padding: 10px">
+        <h3 *ngIf="dataAr?.length > 0">BPM Menus</h3>
+        <div *ngFor="let row of dataAr; let i = index" class="col-md-12 col-sm-12 col-xs-12 mb-4">
+            <input (change)="changeSelection($event, i, '', '')" id="main_{{ i }}" type="checkbox"
+                [(ngModel)]="row.isChecked" name="main[{{ i }}]" value="{{ row.id }}" />
+            <label for="main_{{ i }}">&nbsp; {{ row.name }}</label>
+
+            <div id="submenuDiv_{{ i }}" *ngIf="row.total_submenu > 0 && row.isChecked" class="row"
+                style="margin-left: 10px; font-size: 12px">
+                <div *ngFor="let submenu of row.sub_menu; let j = index" class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <!-- Submenu Checkbox -->
+                        <div class="col-md-2 col-sm-2 col-xs-12">
+                            <input (change)="changeSelection($event, i, j, '')" type="checkbox"
+                                [(ngModel)]="submenu.isChecked" [value]="submenu.id" id="submenu_{{ i }}_{{ j }}"
+                                name="main[sub][{{ i }}][{{ j }}]" />
+                            <label for="submenu_{{ i }}_{{ j }}">&nbsp; {{ submenu.name }}</label>
+                        </div>
+
+                        <!-- View (no third level) -->
+                        <div *ngIf="submenu.is_admin_view == '1' && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-3 col-sm-3 col-xs-12">
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, null, 'All')" [value]="1"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 1">&nbsp; All
+                                &nbsp;&nbsp;</label>
+
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, null, 'Team')" [value]="2"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 2">&nbsp;
+                                Hierarchy/Team &nbsp;&nbsp;</label>
+
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExport($event, i, j, null, 'Self')" [value]="3"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 3">&nbsp;
+                                Self</label>
+                        </div>
+
+                        <!-- Export (no third level) -->
+                        <div *ngIf="submenu.is_admin_export == '1' && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_export"
+                                (change)="changeSelectionViewAndExport($event, i, j, null, 'Export')"
+                                name="main[is_export][{{ i }}][{{ j }}]" type="checkbox"
+                                id="is_export{{ i }}_{{ j }}" />
+                            <label for="is_export{{ i }}_{{ j }}">&nbsp; Excel Export</label>
+                        </div>
+
+                        <!-- Action (no third level) -->
+                        <div *ngIf="submenu.action_label && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_action" name="main[is_action][{{ i }}][{{ j }}]"
+                                type="checkbox" id="is_action{{ i }}_{{ j }}" />
+                            <label for="is_action{{ i }}_{{ j }}">&nbsp; {{ submenu.action_label }}</label>
+                        </div>
+
+                        <!-- Rights (no third level || For Channel Partner) -->
+                        <div *ngIf="submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_rights_manager"
+                                name="main[is_rights_manager][{{ i }}][{{ j }}]" type="checkbox"
+                                id="is_rights_manager{{ i }}_{{ j }}" />
+                            <label for="is_rights_manager{{ i }}_{{ j }}">&nbsp; Rights Management</label>
+                        </div>
+
+                        <!-- Other Actions -->
+                        <div *ngIf="submenu.is_other_action && submenu?.other_action_data"
+                            class="col-md-3 col-sm-3 col-xs-12">
+                            <ng-container *ngFor="let otherActionData of submenu?.other_action_data">
+                                <input [(ngModel)]="otherActionData.status"
+                                    name="main[is_other_action][{{ i }}][{{ j }}]" type="checkbox"
+                                    id="is_other_action{{ i }}_{{ j }}" />
+                                <label for="is_other_action{{ i }}_{{ j }}">&nbsp; {{ otherActionData.name }}</label>
+                            </ng-container>
+                        </div>
+                    </div>
+
+                    <!-- Excel columns -->
+                    <div class="row"
+                        *ngIf="submenu.is_export == '1' && submenu.isChecked && submenu.excel_columns?.length > 0 && submenu.total_third_level == 0">
+                        <hr />
+                        <h6 style="margin-left: 10px">
+                            Excel Columns &nbsp;&nbsp;
+                            <input type="checkbox" (change)="changeAll_Selection($event, i, j)"
+                                id="selectAll_{{ i }}_{{ j }}" />
+                            <label for="selectAll_{{ i }}_{{ j }}">&nbsp; Select All</label>
+                        </h6>
+                        <div *ngFor="let ex of submenu.excel_columns; let k = index" class="col-md-2 col-sm-2 col-xs-2">
+                            <input type="checkbox" (change)="changeExcelCol_Selection($event, i, j, k)"
+                                [(ngModel)]="ex.is_default" name="main[sub][excel_columns][{{ i }}][{{ j }}][{{ k }}]"
+                                id="submenu_col_{{ i }}_{{ j }}_{{ k }}" />
+                            <label for="submenu_col_{{ i }}_{{ j }}_{{ k }}">&nbsp; {{ ex.label }}</label>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <!-- Third Level -->
+                    <div class="row" *ngIf="submenu.total_third_level > 0 && submenu.isChecked"
+                        style="margin-left: 20px;">
+                        <div *ngFor="let third of submenu.third_level; let k = index"
+                            class="col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.isChecked"
+                                        (change)="changeSelection($event, i, j, k)"
+                                        [id]="'thirdlevel_' + i + '_' + j + '_' + k"
+                                        [name]="'main[third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'thirdlevel_' + i + '_' + j + '_' + k">&nbsp; {{ third.name }}</label>
+                                </div>
+
+                                <div *ngIf="third.is_admin_view == 1 && third.isChecked"
+                                    class="col-md-3 col-sm-3 col-xs-12">
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExport($event, i, j, k, 'AllThird')" [value]="1"
+                                        [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 1">&nbsp; All &nbsp;&nbsp;</label>
+
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExport($event, i, j, k, 'TeamThird')"
+                                        [value]="2" [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 2">&nbsp; Hierarchy/Team &nbsp;&nbsp;</label>
+
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExport($event, i, j, k, 'SelfThird')"
+                                        [value]="3" [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 3">&nbsp; Self</label>
+                                </div>
+
+                                <div *ngIf="third.is_admin_export == 1 && third.isChecked"
+                                    class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.is_export"
+                                        (change)="changeSelectionViewAndExport($event, i, j, k, 'ExportThird')"
+                                        [id]="'is_export_third_' + i + '_' + j + '_' + k"
+                                        [name]="'main[is_export_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'is_export_third_' + i + '_' + j + '_' + k">&nbsp; Excel
+                                        Export</label>
+                                </div>
+
+                                <div *ngIf="third.action_label && third.isChecked" class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.is_action"
+                                        [id]="'is_action_third_' + i + '_' + j + '_' + k"
+                                        [name]="'main[is_action_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'is_action_third_' + i + '_' + j + '_' + k">&nbsp; {{
+                                        third.action_label }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <h3 *ngIf="crmDataArr?.length > 0">CRM Menus</h3>
+        <div *ngFor="let row of crmDataArr; let i = index" class="col-md-12 col-sm-12 col-xs-12">
+            <input (change)="changeSelectionCRM($event, i, '', '')" id="main_{{ i }}" type="checkbox"
+                [(ngModel)]="row.isChecked" name="main[{{ i }}]" value="{{ row.id }}" />
+            <label for="main_{{ i }}">&nbsp; {{ row.name }}</label>
+
+            <div id="submenuDiv_{{ i }}" *ngIf="row.total_submenu > 0 && row.isChecked" class="row"
+                style="margin-left: 10px; font-size: 12px">
+                <div *ngFor="let submenu of row.sub_menu; let j = index" class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <!-- Submenu Checkbox -->
+                        <div class="col-md-2 col-sm-2 col-xs-12">
+                            <input (change)="changeSelectionCRM($event, i, j, '')" type="checkbox"
+                                [(ngModel)]="submenu.isChecked" [value]="submenu.id" id="submenu_{{ i }}_{{ j }}"
+                                name="main[sub][{{ i }}][{{ j }}]" />
+                            <label for="submenu_{{ i }}_{{ j }}">&nbsp; {{ submenu.name }}</label>
+                        </div>
+
+                        <!-- View (no third level) -->
+                        <div *ngIf="submenu.is_admin_view == '1' && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-3 col-sm-3 col-xs-12">
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExportCRM($event, i, j, null, 'All')" [value]="1"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 1">&nbsp; All
+                                &nbsp;&nbsp;</label>
+
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExportCRM($event, i, j, null, 'Team')" [value]="2"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 2">&nbsp;
+                                Hierarchy/Team &nbsp;&nbsp;</label>
+
+                            <input type="radio" [(ngModel)]="submenu.is_view"
+                                (change)="changeSelectionViewAndExportCRM($event, i, j, null, 'Self')" [value]="3"
+                                name="main[is_view][{{ i }}][{{ j }}]" />
+                            <label for="is_view_submenu_{{ i }}_{{ j }}" (click)="submenu.is_view = 3">&nbsp;
+                                Self</label>
+                        </div>
+
+                        <!-- Export (no third level) -->
+                        <div *ngIf="submenu.is_admin_export == '1' && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_export"
+                                (change)="changeSelectionViewAndExportCRM($event, i, j, null, 'Export')"
+                                name="main[is_export][{{ i }}][{{ j }}]" type="checkbox"
+                                id="is_export{{ i }}_{{ j }}" />
+                            <label for="is_export{{ i }}_{{ j }}">&nbsp; Excel Export</label>
+                        </div>
+
+                        <!-- Action (no third level) -->
+                        <div *ngIf="submenu.action_label && submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_action" name="main[is_action][{{ i }}][{{ j }}]"
+                                type="checkbox" id="is_action{{ i }}_{{ j }}" />
+                            <label for="is_action{{ i }}_{{ j }}">&nbsp; {{ submenu.action_label }}</label>
+                        </div>
+
+                        <!-- Rights (no third level || For Channel Partner) -->
+                        <div *ngIf="submenu.isChecked && submenu.total_third_level == 0"
+                            class="col-md-2 col-sm-2 col-xs-12">
+                            <input [(ngModel)]="submenu.is_rights_manager"
+                                name="main[is_rights_manager][{{ i }}][{{ j }}]" type="checkbox"
+                                id="is_rights_manager{{ i }}_{{ j }}" />
+                            <label for="is_rights_manager{{ i }}_{{ j }}">&nbsp; Rights Management</label>
+                        </div>
+
+                        <!-- Other Actions -->
+                        <div *ngIf="submenu.is_other_action && submenu?.other_action_data"
+                            class="col-md-3 col-sm-3 col-xs-12">
+                            <ng-container *ngFor="let otherActionData of submenu?.other_action_data">
+                                <input [(ngModel)]="otherActionData.status"
+                                    name="main[is_other_action][{{ i }}][{{ j }}]" type="checkbox"
+                                    id="is_other_action{{ i }}_{{ j }}" />
+                                <label for="is_other_action{{ i }}_{{ j }}">&nbsp; {{ otherActionData.name }}</label>
+                            </ng-container>
+                        </div>
+                    </div>
+
+                    <!-- Excel columns -->
+                    <div class="row"
+                        *ngIf="submenu.is_export == '1' && submenu.isChecked && submenu.excel_columns?.length > 0 && submenu.total_third_level == 0">
+                        <hr />
+                        <h6 style="margin-left: 10px">
+                            Excel Columns &nbsp;&nbsp;
+                            <input type="checkbox" (change)="changeAll_SelectionCRM($event, i, j)"
+                                id="selectAll_{{ i }}_{{ j }}" />
+                            <label for="selectAll_{{ i }}_{{ j }}">&nbsp; Select All</label>
+                        </h6>
+                        <div *ngFor="let ex of submenu.excel_columns; let k = index" class="col-md-2 col-sm-2 col-xs-2">
+                            <input type="checkbox" (change)="changeExcelCol_SelectionCRM($event, i, j, k)"
+                                [(ngModel)]="ex.is_default" name="main[sub][excel_columns][{{ i }}][{{ j }}][{{ k }}]"
+                                id="submenu_col_{{ i }}_{{ j }}_{{ k }}" />
+                            <label for="submenu_col_{{ i }}_{{ j }}_{{ k }}">&nbsp; {{ ex.label }}</label>
+                        </div>
+                        <hr />
+                    </div>
+
+                    <!-- Third Level -->
+                    <div class="row" *ngIf="submenu.total_third_level > 0 && submenu.isChecked"
+                        style="margin-left: 20px;">
+                        <div *ngFor="let third of submenu.third_level; let k = index"
+                            class="col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.isChecked"
+                                        (change)="changeSelectionCRM($event, i, j, k)"
+                                        [id]="'thirdlevel_' + i + '_' + j + '_' + k"
+                                        [name]="'main[third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'thirdlevel_' + i + '_' + j + '_' + k">&nbsp; {{ third.name }}</label>
+                                </div>
+
+                                <div *ngIf="third.is_admin_view == 1 && third.isChecked"
+                                    class="col-md-3 col-sm-3 col-xs-12">
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExportCRM($event, i, j, k, 'AllThird')" [value]="1"
+                                        [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 1">&nbsp; All &nbsp;&nbsp;</label>
+
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExportCRM($event, i, j, k, 'TeamThird')"
+                                        [value]="2" [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 2">&nbsp; Hierarchy/Team &nbsp;&nbsp;</label>
+
+                                    <input type="radio" [(ngModel)]="third.is_view"
+                                        (change)="changeSelectionViewAndExportCRM($event, i, j, k, 'SelfThird')"
+                                        [value]="3" [name]="'main[is_view_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label (click)="third.is_view = 3">&nbsp; Self</label>
+                                </div>
+
+                                <div *ngIf="third.is_admin_export == 1 && third.isChecked"
+                                    class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.is_export"
+                                        (change)="changeSelectionViewAndExportCRM($event, i, j, k, 'ExportThird')"
+                                        [id]="'is_export_third_' + i + '_' + j + '_' + k"
+                                        [name]="'main[is_export_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'is_export_third_' + i + '_' + j + '_' + k">&nbsp; Excel
+                                        Export</label>
+                                </div>
+
+                                <div *ngIf="third.action_label && third.isChecked" class="col-md-2 col-sm-2 col-xs-12">
+                                    <input type="checkbox" [(ngModel)]="third.is_action"
+                                        [id]="'is_action_third_' + i + '_' + j + '_' + k"
+                                        [name]="'main[is_action_third][' + i + '][' + j + '][' + k + ']'" />
+                                    <label [for]="'is_action_third_' + i + '_' + j + '_' + k">&nbsp; {{
+                                        third.action_label }}</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 col-sm-12 col-xs-12" style="padding: 10px">
+            <button (click)="submit()" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</div>

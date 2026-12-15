@@ -1,0 +1,21 @@
+.wizard_horizontal ul.wizard_steps {
+    width: 90% !important;
+}
+
+.registration_no{
+    width: 25%;
+    float: left;
+}
+
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}

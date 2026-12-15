@@ -1,0 +1,40 @@
+<div class="x_content">
+  <div class="box-tools pull-right">
+    <!-- <button class="btn btn-danger" (click)="CloseModel()">Cancel</button> -->
+    <button type="button" (click)="CloseModel()" class="btn btn-box-tool">
+      Close <i style="color: red" class="fa fa-remove"></i>
+    </button>
+  </div>
+
+  <div *ngIf="type == 'status'" style="padding: 20px">
+    <table class="table">
+      <thead>
+        <tr>
+          <th colspan="4">Update Status</th>
+        </tr>
+        <tr>
+          <th colspan="4">
+            <!-- <select [(ngModel)]="emp_Status" class="form-control">
+              <option *ngIf="emp_Status==1" value="2">Accept</option>
+              <option *ngIf="emp_Status==1 || emp_Status==2" value="3">Reject</option>
+              <option *ngIf="emp_Status==3" value="9">Revise</option>
+            </select> -->
+
+            <mat-select (selectionChange)="setStatus($event.value)" class="form-control">
+              <mat-option *ngIf="emp_Status==1" value="2">Accept</mat-option>
+              <mat-option *ngIf="emp_Status!=3" value="3">Reject</mat-option>
+              <mat-option *ngIf="emp_Status==3" value="9">Revise</mat-option>
+            </mat-select>
+          </th>
+        </tr>
+        <tr>
+          <th colspan="4">
+            <button (click)="UpdateStatus()" class="btn btn-primary" type="button">
+              Submit
+            </button>
+          </th>
+        </tr>
+      </thead>
+    </table>
+  </div>
+</div>

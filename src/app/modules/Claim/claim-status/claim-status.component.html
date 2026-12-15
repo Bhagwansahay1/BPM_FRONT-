@@ -1,0 +1,267 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <h4 style="font-size: 20px !important; color: #000">
+        Claim Action
+      </h4>
+      <!-- <div class="x_title"> -->
+
+      <!-- <div class="title_right col-md-10" style="text-align: right"> -->
+      <button (click)="goBack()" class="btn btn-info" type="button">
+        Back <i class="fa fa-reply"></i>
+      </button>
+      <!-- </div> -->
+      <!-- </div> -->
+    </div>
+    <!-- <div class="x_panel">
+      <div class="row">
+        <h2><span style="color: #000">Claim Detail</span></h2>
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Field Name</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="row?.length != 0">
+              <tr *ngFor="let item of row">
+                <td>{{ item.key }}</td>
+                <td>{{ item.value }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div> -->
+
+
+    <div class="x_panel" *ngFor="let section of getGroupKeys(groupedFields)">
+      <h4 class="text-primary mt-3 mb-2">{{ section }}</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped fixed-table">
+          <thead>
+            <tr>
+              <th>Field Name</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let field of groupedFields[section]">
+              <td>{{ field.label }}</td>
+              <td>{{ field.value }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- <div class="x_panel">
+      <div class="row">
+        <h2><span style="color: #000">All Documents</span></h2>
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Document Name</th>
+                <th>View Document</th>
+              </tr>
+            </thead>
+
+            <tbody *ngIf="documentsData; else noDocs">
+              <tr *ngFor="let row of documentsData">
+                <td>{{ row.key }}</td>
+                <td>
+                  <a href="javascript:void(0)" (click)="openDecryptedLink(row.value)" style="font-size: 16px">
+                    Click to view
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+
+          <ng-template #noDocs>
+            <tbody>
+              <tr>
+                <td colspan="2" class="text-center text-muted">No documents found.</td>
+              </tr>
+            </tbody>
+          </ng-template>
+        </div>
+      </div>
+    </div> -->
+    <!-- KYC Documents -->
+    <div class="x_panel" *ngIf="kycDocuments.length">
+      <h4 class="text-primary">KYC Documents</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped fixed-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of kycDocuments">
+              <td>{{ item.key }}</td>
+              <td>
+                <a href="javascript:void(0)" target="_blank" (click)="openDecryptedLink(item.value)">View</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Claim / Vehicle Documents -->
+    <div class="x_panel" *ngIf="claimDocuments.length">
+      <h4 class="text-primary">Claim / Vehicle Documents</h4>
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover table-striped fixed-table">
+          <thead>
+            <tr>
+              <th>Document</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of claimDocuments">
+              <td>{{ item.key }}</td>
+              <td>
+                <a href="javascript:void(0)" target="_blank" (click)="openDecryptedLink(item.value)">View</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+
+
+    <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+
+      <div class="x_panel">
+        <div class="row">
+
+          <ng-container *ngFor="let item of visibleFields; let i = index">
+
+            <div class="form-group col-md-4">
+              <label class="font-weight-bold">
+                {{ item.label }}
+                <span class="text-danger" *ngIf="item.isMandatory">*</span>
+              </label>
+
+              <ng-container [ngSwitch]="item.inputType">
+                <!-- Dropdown -->
+                <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                  (selectionChange)="getSelectedOption($event, item.keyName)">
+                  <mat-option style="background-color: #fff">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                      (ngModelChange)="getOptionChange($event, item.keyName)"></ngx-mat-select-search>
+                  </mat-option>
+                  <ng-container *ngIf="item.keyName == 'status'">
+                    <mat-option *ngFor="let option of claimStatusData | search: searchTxt" [value]="option.name">
+                      <div>
+                        {{ option.name }}
+                      </div>
+                    </mat-option>
+                  </ng-container>
+                  <ng-container *ngIf="item.keyName == 'settlement_type'">
+                    <mat-option *ngFor="let option of settlementTypeData | search: searchTxt" [value]="option.name">
+                      <div>
+                        {{ option.name }}
+                      </div>
+                    </mat-option>
+                  </ng-container>
+
+                  <ng-container *ngIf="item.keyName == 'settled_in'">
+                    <mat-option *ngFor="let option of settledInData | search: searchTxt" [value]="option.name">
+                      <div>
+                        {{ option.name }}
+                      </div>
+                    </mat-option>
+                  </ng-container>
+                </mat-select>
+
+                <!-- Date -->
+                <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                  (input)="sanitizeInput($event, item.keyName, item.regex)" />
+
+                <!-- Date Time -->
+                <input *ngSwitchCase="'datetime-local'" type="datetime-local" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                  (input)="sanitizeInput($event, item.keyName, item.regex)" />
+
+                <input *ngSwitchCase="'file'" class="form-control-file" [formControlName]="item.keyName" type="file"
+                  (change)="UploadDocss($event, item.keyName, 'regular')" />
+
+                <!-- Input Text Field -->
+                <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName"
+                  [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                  [readonly]="item.isDisabled" [maxlength]="item.max" [minlength]="item.min" />
+                <div class="ValidationError"
+                  *ngIf="formControls[item.keyName]?.errors?.['pattern'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                  Invalid input pattern
+                </div>
+                <div class="ValidationError"
+                  *ngIf="formControls[item.keyName]?.errors?.['required'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                  Field is required
+                </div>
+
+              </ng-container>
+
+            </div>
+          </ng-container>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+          <button type="button" class="btn btn-danger" (click)="goBack()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+    </form>
+
+
+    <!-- Remarks -->
+    <div *ngIf="remarkList && remarkList?.length != 0" class="x_panel">
+      <div class="row">
+        <div class="x_content table-responsive">
+          <table class="table table-hover table-bordered table-striped">
+            <thead>
+              <tr>
+                <th>Remark By</th>
+                <th>Remark</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="remarkList?.length != 0">
+              <tr *ngFor="let row of remarkList">
+                <td>{{ row.userName }}</td>
+                <td>{{ row.remark }}</td>
+                <td>{{ row.date }}</td>
+              </tr>
+            </tbody>
+
+            <tbody *ngIf="remarkList?.length == 0">
+              <tr>
+                <td colspan="9" align="center">No Remark Available !</td>
+              </tr>
+            </tbody>
+
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

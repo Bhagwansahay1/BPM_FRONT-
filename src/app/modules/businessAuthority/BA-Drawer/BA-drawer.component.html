@@ -1,0 +1,73 @@
+<div class="drawer-container" [ngClass]="{'open': isDrawerOpen}">
+    <div class="drawer-overlay" (click)="close()"></div>
+    
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <h2>{{ isEdit ? 'Edit' : 'Add' }} BA Rule</h2>
+        <button type="button" class="close-btn" (click)="close()">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="drawer-body">
+        <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+          <div class="form-container">
+            <!-- Form fields -->
+            <ng-container *ngFor="let item of fieldArr">
+              <div class="form-group">
+                <label>{{ item.label }}<span *ngIf="item.isMandatory" class="astrik">*</span></label>
+  
+                <ng-container [ngSwitch]="item.inputType">
+                  <mat-select *ngSwitchCase="'dropDown'" [multiple]="item.multiSelect" class="form-control"
+                    formControlName="{{ item.keyName }}" (selectionChange)="setVehicleType($event,item.keyName)">
+                    <mat-option style="background-color: #fff;">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let option of item.options | search : searchTxt" [value]="option">
+                      {{option.name}}
+                    </mat-option>
+                  </mat-select>
+                </ng-container>
+  
+                <div *ngIf="formControls[item.keyName]?.invalid && (formControls[item.keyName]?.touched || isSubmitted_I)"
+                  class="ValidationError">
+                  <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['minlength']">Minimum {{ item.min }} characters
+                    required</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['maxlength']">Maximum {{ item.max }} characters
+                    allowed</span>
+                  <span *ngIf="formControls[item.keyName]?.errors?.['pattern']">Invalid {{ item.label }}</span>
+                </div>
+              </div>
+            </ng-container>
+            
+            <!-- Date Range -->
+            <div class="form-group">
+              <label class="control-label">Date Range<span class="astrik">*</span></label>
+              <mat-date-range-input class="form-control" [rangePicker]="picker">
+                <input formControlName="start_date" matStartDate placeholder="Start date">
+                <input formControlName="end_date" matEndDate placeholder="End date">
+              </mat-date-range-input>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-date-range-picker #picker></mat-date-range-picker>
+  
+              <div *ngIf="(formControls['start_date']?.invalid && (formControls['start_date']?.touched || isSubmitted_I)) || 
+                          (formControls['end_date']?.invalid && (formControls['end_date']?.touched || isSubmitted_I))"
+                  class="ValidationError">
+                <div *ngIf="formControls['start_date']?.errors?.['required'] || formControls['end_date']?.errors?.['required']">
+                  Date range is required
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div class="drawer-footer">
+            <button type="button" class="btn btn-secondary" (click)="close()">Cancel</button>
+            <button type="submit" class="btn btn-primary">{{ isEdit ? 'Update' : 'Submit' }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

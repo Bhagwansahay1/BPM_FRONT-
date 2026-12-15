@@ -1,0 +1,124 @@
+<div class="x_content">
+
+    <div class="box-tools pull-right">
+      <!-- <button class="btn btn-danger" (click)="CloseModel()">Cancel</button> -->
+      <button type="button" (click)="CloseModel()" class="btn btn-box-tool">Close <i style="color: red;" class="fa fa-remove"></i></button>
+  </div>
+
+
+
+  <table class="table">
+    
+    <thead>
+        
+        <tr>
+          <th>
+            <span *ngIf="row.type=='2'">POSP Id</span>
+            <span *ngIf="row.type=='4'">Id</span>
+          </th>
+          <th>Name</th>
+          <th>Date Of Birth</th>
+          <th>Gender </th>
+          <th>Mobile No</th>
+        </tr>
+        <tr>
+          <td>{{row.username}}</td>
+          <td>{{row.name}}</td>
+          <td>{{row.dob}}</td>
+          <td>{{row.gender}}</td>
+          <td>{{row.mobile_no}}</td>
+        </tr>
+         
+      
+      
+        <tr>
+          <th>Qualification</th>
+          <th>Email</th>
+          <th>Aadhar No.</th>
+          <th>Pan No.</th>
+          <th></th>
+        </tr>
+       
+        <tr>
+          <td>{{row.qualification}}</td>
+          <td>{{row.email}}</td>
+          <td>{{row.aadhar_no}}</td>
+          <td>{{row.pancard_no}}</td>
+          <td></td>
+        </tr>
+       
+        <tr>
+          <th colspan="4">Communication Address</th>
+          <th>Pincode</th>
+        </tr>
+     
+        <tr>
+          <td colspan="4">{{row.address_line_1}}, {{row.address_line_2}}, {{row.address_line_3}}</td>
+          <td>{{row.pincode}}</td>
+        </tr>
+      
+  
+     
+        <tr>
+          <td colspan="5">
+            <b>Relationship Manager : 
+                <a (click)="Update_RM(row.id,row.reporting_id)" href="javascript:void(0)" title="Update Relationship Manager"><i class="fa fa-edit"></i></a>
+            </b> 
+
+            {{row.rmName}}
+        </td>
+        </tr>
+        
+  
+       
+  
+        <tr>
+          <th>Bank Name / Branch  </th>
+          <!-- <th>Branch Name</th> -->
+          <th>Account Type </th>
+          <th>Account Holder Name </th>
+          <th>Account No.</th>
+          <th>IFSC Code</th>
+        </tr>
+
+        <tr *ngFor="let b of row['bankDetails']; let i=index;">
+            <td>{{b['bankName']}} ({{b['branchName']}})</td>
+            <!-- <td>{{b['branch_name']}}</td> -->
+            <td>{{b['accountType']}}</td>
+            <td>{{b['accountHolderName']}}</td>
+            <td>{{b['accountNo']}}</td>
+            <td>{{b['ifscCode']}}</td>
+        </tr>
+        
+  
+        <tr>
+          <th colspan="5">Documents</th>
+        </tr>
+  
+        <tr>
+          <th>Sr.No  </th>
+          <th>Document Name</th>
+          <th>View Document</th>
+          <th>Upload By</th>
+          <th>Update Date/Time</th>
+        </tr>
+        <tr *ngFor="let doc of row['documents']; let i=index;">
+          <td>{{i+1}}.</td>
+          <td>{{doc.doc_name}}</td>
+          <td><a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a></td>
+          <td>{{doc.uploadBy}}</td>
+          <td>{{doc.update_stamp}}</td>
+        </tr>
+    
+        <tr *ngIf="row['documents']?.length == 0">
+          <td colspan="5" align="center">No documents available !</td>
+        </tr> 
+      </thead>
+  
+  
+    </table>
+
+
+  
+
+  </div>

@@ -1,0 +1,365 @@
+<div class="drawer-container" [ngClass]="{ open: isDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ isEdit ? 'Edit' : 'New' }} claim
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body p-3">
+      <div class="drawer-body p-3">
+        <form *ngIf="formReady" [formGroup]="form_I" (ngSubmit)="submitForm1()">
+          <div class="form-container">
+
+            <div *ngIf="formType == 'add'">
+              <!-- Search Value Input for Policy Number -->
+              <div class="form-group">
+                <label class="font-weight-bold">
+                  Search Policy<span class="text-danger">*</span>
+                </label>
+                <input #searchPolicy type="text" class="form-control rounded-pill p-2 shadow-sm" formControlName="searchValue"
+                  placeholder="Search by Policy No, Customer Name & Reg No" (keydown.enter)="onEnterKey($event)" />
+
+                <div *ngIf="
+                  formControls['searchValue']?.invalid &&
+                  (formControls['searchValue']?.touched || isSubmitted_I)
+                " class="text-danger small mt-1">
+                  <span *ngIf="formControls['searchValue']?.errors?.['required']">This field is required</span>
+                  <span *ngIf="formControls['searchValue']?.errors?.['pattern']">Invalid format</span>
+                </div>
+              </div>
+
+              <!-- Search Button -->
+              <div class="mt-3" *ngIf="formControls['searchValue']?.value && !showSubmitButton">
+                <button type="button" (click)="searchClick()" class="btn btn-primary btn-sm">
+                  <i class="fa fa-search"></i> Search
+                </button>
+              </div>
+
+              <!-- Policy Selection Dropdown -->
+              <div class="form-group mt-3" *ngIf="policyData?.length > 0">
+                <label class="font-weight-bold">Choose a Policy <span class="text-danger">*</span></label>
+                <mat-select class="form-control" formControlName="selectedPolicy"
+                  (selectionChange)="SelectPolicy($event)">
+                  <mat-option *ngFor="let policy of policyData" [value]="policy">
+                    {{ policy.policy_no }} - {{ policy.customer_name }} - ({{
+                    policy.mmvData?.make
+                    }}
+                    / {{ policy.mmvData?.model }} / {{ policy.mmvData?.variant }}) (Partner: {{policy?.agentName}})
+                  </mat-option>
+                </mat-select>
+                <ng-container *ngIf="isPreviousClaims">
+                  <span class="text-danger text-bold">There is already a claim raised for this policy (Claim ID: {{policyDetails?.claims[0]?.id}})</span>
+                </ng-container>
+              </div>
+            </div>
+
+
+            <!--  CURRENT Fields -->
+
+
+
+            <!-- <div *ngIf="claimfields" class="row">
+              <ng-container *ngFor="let item of visibleFields; let i = index">
+                <div *ngIf="item.inputType !== 'file'" class="form-group col-md-6">
+                  <label class="font-weight-bold">
+                    {{ item.label }}
+                    <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                  </label>
+
+                  <ng-container [ngSwitch]="item.inputType">
+
+                    <mat-select *ngSwitchCase="'dropDown'" class="form-control" [formControlName]="item.keyName"
+                      (selectionChange)="getSelectedOption($event, item.keyName)">
+
+                      <mat-option>
+                        <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                          placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                          (ngModelChange)="getOptionChange($event, item.keyName)">
+                        </ngx-mat-select-search>
+                      </mat-option>
+
+                      <ng-container *ngIf="item.keyName == 'pincode'">
+                        <mat-option *ngFor="let option of pinCodeArr | search: searchTxt"
+                          [value]="option.Pin_Code.toString()">
+                          {{ option.Pin_Code }}
+                        </mat-option>
+                      </ng-container>
+
+                      <ng-container *ngIf="item.keyName == 'workshop_pincode'">
+                        <mat-option *ngFor="let option of workshopPincodeArr | search: searchTxt"
+                          [value]="option.Pin_Code.toString()">
+                          {{ option.Pin_Code }}
+                        </mat-option>
+                      </ng-container>
+
+                      <ng-container *ngIf="item.keyName == 'type_of_loss'">
+                        <mat-option *ngFor="let option of lossTypes | search: searchTxt" [value]="option.name">
+                          {{ option.name }}
+                        </mat-option>
+                      </ng-container>
+
+                    </mat-select>
+                    <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm"
+                      [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                      (input)="sanitizeInput($event, item.keyName)" />
+
+                    <input *ngSwitchCase="'datetime-local'" type="datetime-local"
+                      class="form-control rounded p-2 shadow-sm" [formControlName]="item.keyName"
+                      [placeholder]="item.label" [readonly]="item.isDisabled"
+                      (input)="sanitizeInput($event, item.keyName)" />
+
+                    <input *ngSwitchCase="'file'" class="form-control-file" [formControlName]="item.keyName" type="file"
+                      (change)="UploadDocss($event, item.keyName, 'regular')" />
+
+                    <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                      [formControlName]="item.keyName"
+                      [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                      [readonly]="item.isDisabled" [maxlength]="item.max" [minlength]="item.min" />
+                    <div class="ValidationError"
+                      *ngIf="formControls[item.keyName]?.errors?.['pattern'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                      Invalid input pattern
+                    </div>
+                    <div class="ValidationError"
+                      *ngIf="formControls[item.keyName]?.errors?.['required'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                      Field is required
+                    </div>
+
+                  </ng-container>
+
+                </div>
+              </ng-container>
+            </div> -->
+
+
+            <div *ngIf="claimfields" class="row">
+
+              <!-- Loop over predefined subdivision order -->
+              <ng-container *ngFor="let section of orderedSubdivisions">
+
+                <!-- Only show heading if section has visible (non-file) fields -->
+                <ng-container *ngIf="hasVisibleFields(section)">
+
+                  <!-- Section Heading -->
+                  <div class="col-xl-12 col-md-12 col-sm-12 mt-3 mb-2">
+                    <h4 class="text-primary">{{ section || 'General' }}</h4>
+                  </div>
+
+                  <!-- Loop through fields that belong to this subdivision -->
+                  <ng-container *ngFor="let item of visibleFields">
+                    <div *ngIf="item.subDivision === section && item.inputType !== 'file'" class="form-group"
+                      [ngClass]="item.inputType === 'textarea' ? 'col-md-12 col-sm-12 col-xl-12' : 'col-md-6'">
+
+
+                      <label class="font-weight-bold">
+                        {{ item.label }}
+                        <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                      </label>
+
+                      <ng-container [ngSwitch]="item.inputType">
+
+                        <!-- DropDown -->
+                        <mat-select *ngSwitchCase="'dropDown'" class="form-control" [formControlName]="item.keyName"
+                          (selectionChange)="getSelectedOption($event, item.keyName)">
+                          <mat-option>
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                              placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                              (ngModelChange)="getOptionChange($event, item.keyName)">
+                            </ngx-mat-select-search>
+                          </mat-option>
+
+                          <ng-container *ngIf="item.keyName == 'pincode'">
+                            <mat-option *ngFor="let option of pinCodeArr | search: searchTxt"
+                              [value]="option.Pin_Code.toString()">
+                              {{ option.Pin_Code }}
+                            </mat-option>
+                          </ng-container>
+
+                          <ng-container *ngIf="item.keyName == 'workshop_pincode'">
+                            <mat-option *ngFor="let option of workshopPincodeArr | search: searchTxt"
+                              [value]="option.Pin_Code.toString()">
+                              {{ option.Pin_Code }}
+                            </mat-option>
+                          </ng-container>
+
+                          <ng-container *ngIf="item.keyName == 'type_of_loss'">
+                            <mat-option *ngFor="let option of lossTypes | search: searchTxt" [value]="option.name">
+                              {{ option.name }}
+                            </mat-option>
+                          </ng-container>
+                        </mat-select>
+
+                        <!-- Date -->
+                        <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm"
+                          [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                          (input)="sanitizeInput($event, item.keyName)" />
+
+                        <!-- Datetime -->
+                        <input *ngSwitchCase="'datetime-local'" type="datetime-local" [max]="maxDate"
+                          class="form-control rounded p-2 shadow-sm" [formControlName]="item.keyName"
+                          [placeholder]="item.label" [readonly]="item.isDisabled"
+                          (input)="sanitizeInput($event, item.keyName)" />
+
+                        <!-- Text Area -->
+                        <textarea *ngSwitchCase="'textarea'"
+                          class="form-control rounded p-2 shadow-sm col-md-12 col-xl-12 col-sm-12 large-textarea"
+                          [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                          (input)="sanitizeInput($event, item.keyName)"></textarea>
+
+                        <!-- Default text input -->
+                        <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                          [formControlName]="item.keyName"
+                          [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                          [readonly]="item.isDisabled" [maxlength]="item.max" [minlength]="item.min" />
+
+                        <!-- Validation -->
+                        <div class="ValidationError"
+                          *ngIf="formControls[item.keyName]?.errors?.['pattern'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                          Invalid input pattern
+                        </div>
+                        <div class="ValidationError"
+                          *ngIf="formControls[item.keyName]?.errors?.['required'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                          Field is required
+                        </div>
+
+                      </ng-container>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+
+
+
+            <!-- Documents Addition / Edit -->
+            <div *ngIf="claimfields" class="row">
+
+              <table *ngIf="formType == 'add'" class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Field Name</th>
+                    <th>Upload File</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- First loop for 'fieldArr' items -->
+                  <ng-container *ngFor="let item of fieldArr">
+                    <tr *ngIf="item.inputType === 'file'">
+                      <td>
+                        <label class="font-weight-bold">
+                          {{ item.label }}
+                          <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                        </label>
+                      </td>
+                      <td>
+                        <ng-container [ngSwitch]="item.inputType">
+                          <input *ngSwitchCase="'file'" type="file" class="form-control-file"
+                            [formControlName]="item.keyName" (change)="UploadDocss($event, item.keyName, 'regular')" />
+                        </ng-container>
+                      </td>
+                    </tr>
+                  </ng-container>
+
+                  <!-- Second loop for 'allOtherDocs' items -->
+                  <ng-container *ngFor="let otherItem of allOtherDocs">
+                    <tr>
+                      <td>
+                        <label class="font-weight-bold">
+                          {{ otherItem }}
+                        </label>
+                      </td>
+                      <td>
+                        <input type="file" class="form-control-file" [formControlName]="otherItem.key"
+                          (change)="UploadDocss($event, otherItem, 'other')" />
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+
+
+              <table *ngIf="formType != 'add'" class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Field Name</th>
+                    <th>Action</th>
+                    <th>Upload File</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- First loop for 'fieldArr' items -->
+                  <ng-container *ngFor="let item of fieldArr">
+                    <tr *ngIf="item.inputType === 'file'">
+                      <td>
+                        <label class="font-weight-bold">
+                          {{ item.label }}
+                          <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                        </label>
+                      </td>
+                      <td>
+                        <a *ngIf="item.existingFileBase64" href="javascript:void(0)"
+                          (click)="openDecryptedLink(item.existingFileBase64)" style="font-size: 16px">
+                          Download
+                        </a>
+                      </td>
+                      <td>
+                        <ng-container [ngSwitch]="item.inputType">
+                          <input *ngSwitchCase="'file'" type="file" class="form-control-file"
+                            [formControlName]="item.keyName" (change)="UploadDocss($event, item.keyName, 'regular')" />
+                        </ng-container>
+                      </td>
+                    </tr>
+                  </ng-container>
+
+                  <!-- Second loop for 'allOtherDocs' items -->
+                  <ng-container *ngFor="let otherItem of allOtherDocs">
+                    <tr>
+                      <td>
+                        <label class="font-weight-bold">
+                          {{ otherItem }}
+                        </label>
+                      </td>
+                      <td></td>
+                      <td>
+                        <input type="file" class="form-control-file" [formControlName]="otherItem.key"
+                          (change)="UploadDocss($event, otherItem, 'other')" />
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+
+              <div class="row"> <ng-container *ngIf="claimfields">
+                  <div class="mt-3">
+                    <button type="button" (click)="addDocField()" class="btn btn-success btn-sm">
+                      <i class="fa fa-plus"></i> Add
+                    </button>
+                    <button type="button" (click)="removeDocField()" class="btn btn-danger btn-sm">
+                      <i class="fa fa-minus"></i> Remove
+                    </button>
+                  </div>
+                </ng-container></div>
+            </div>
+          </div>
+
+          <!-- Drawer Footer Buttons -->
+          <div *ngIf="claimfields" class="drawer-footer mt-4 d-flex justify-content-end">
+            <button type="button" class="btn btn-secondary btn-sm mx-2" (click)="close()">
+              <i class="fa fa-times"></i> Cancel
+            </button>
+            <button type="submit" class="btn btn-primary btn-sm">
+              <i class="fa fa-check"></i> {{ isEdit ? 'Update' : 'Submit' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+
+    </div>
+  </div>
+</div>

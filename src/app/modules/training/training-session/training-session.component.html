@@ -1,0 +1,45 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2>Training {{row.module_name}}</h2>
+            <div class="title_right" style="text-align: center;">
+              <button type="button" class="btn btn-box-tool">
+                Total Time 3:00 Hrs <i style="color:#000;" class="fa fa-clock-o"></i>
+              </button>
+              <button type="button" class="btn btn-box-tool">
+                Total Spend Time {{ display }} <i style="color:#000;" class="fa fa-clock-o"></i>
+              </button>
+            </div>
+            <div class="clearfix"></div>
+          </div>
+          <div class="x_content">
+            <div class="row">
+              <div class="col-sm-12" style="overflow-y: scroll;">
+                <div [innerHTML]="contentHtmlStr | safeHtml"></div>
+              </div>
+              <div *ngIf="TraningStatus=='Pending'" class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                <hr>
+                <!-- <button type="button" class="btn btn-danger">Previous</button> -->
+                <button *ngIf="module_id==1 || module_id==2 || module_id==3 || module_id==4" (click)="NextModule()"
+                  type="button" class="btn btn-primary">Next Module</button>
+              </div>
+              <div *ngIf="TraningStatus=='Complete'" class="col-md-12 col-sm-12 col-xs-12" style="text-align: center;">
+                <hr>
+                <button (click)="ReviewModule(1)" type="button" class="btn btn-primary">Module 1</button>
+                <button (click)="ReviewModule(2)" type="button" class="btn btn-primary">Module 2</button>
+                <button (click)="ReviewModule(3)" type="button" class="btn btn-primary">Module 3</button>
+                <button (click)="ReviewModule(4)" type="button" class="btn btn-primary">Module 4</button>
+                <button (click)="ReviewModule(5)" type="button" class="btn btn-primary">Module 5</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

@@ -1,0 +1,297 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2>Online Quotiation</h2>
+
+            <div class="title_right" style="text-align: right;">
+              <div class="col-md-11 col-sm-11 col-xs-12">
+
+                <!-- <button *ngIf="activeLob=='Motor'" routerLink="/business-login/sr/{{activeLob}}/0" class="btn btn-info" type="button">Add New <i class="fa fa-plus"></i></button>
+                    <button *ngIf="activeLob!='Motor'" routerLink="/business-login/other-sr/{{activeLob}}/0" class="btn btn-info" type="button">Add New <i class="fa fa-plus"></i></button>
+ -->
+
+                <button (click)="IsFilterOpen()" class="btn btn-info" type="button">
+                  Filter's <i *ngIf="IsOpen==0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen==1" class="fa fa-minus"></i>
+                </button>
+
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <form *ngIf="IsOpen==1" [formGroup]="searchForm" (ngSubmit)="search()">
+            <div class="row">
+
+
+
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id">Employee
+                  </label>
+                  <mat-select class="form-control" formControlName="rm_id">
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'rm_id')">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of rmArr | search : searchTxt" [value]="r.id">
+                      {{ r.name + ' ( ' + r.username + ' )' }}
+                    </mat-option>
+                  </mat-select>
+
+                  <!-- <div *ngIf="isSubmitted_I && formControls['rm_id'].errors" class="ValidationError">
+                            <div *ngIf="formControls['rm_id'].errors['required']">RM is required.</div>
+                        </div> -->
+
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id">Partner <!--<!--<span class="required">*</span>-->
+                  </label>
+                  <mat-select class="form-control" formControlName="agent_id">
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'agent_id')">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of agentsArr | search : searchTxt" [value]="r.id">
+                      {{ r.name + ' ( ' + r.username + ' )' }}
+                    </mat-option>
+                  </mat-select>
+                  <!-- <div *ngIf="isSubmitted_I && formControls['agent_id'].errors" class="ValidationError">
+                            <div *ngIf="formControls['agent_id'].errors['required']">Partner is required.</div>
+                        </div> -->
+                </div>
+              </div>
+
+              <!-- <div class="col-sm-4">
+                <label class="control-label" for="label_id">Insurer</label>
+                <mat-select class="form-control" formControlName="ins_id">
+                  <mat-option>
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['insurer'] | search : searchTxt" [value]="r.insurerId">
+                    {{ r.insurerName }}
+                  </mat-option>
+                </mat-select>
+              </div> -->
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Product Type</label>
+                <mat-select class="form-control"
+                  formControlName="product">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'product')">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['products'] | search : searchTxt" [value]="r.id">
+                    {{ r.name }}
+                  </mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="row">
+
+
+
+              
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Plan/Policy Type</label>
+                <mat-select  class="form-control"
+                  formControlName="policy_type">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'policy_type')">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['policy_type'] | search : searchTxt" [value]="r.id">
+                    {{ r.name }}
+                  </mat-option>
+                </mat-select>
+              </div>
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Business Type</label>
+
+                <mat-select class="form-control" formControlName="business_type" (input)="sanitizeInput($event, 'business_type')">
+                  <mat-option value="new">New</mat-option>
+                  <mat-option value="rollover">Rollover</mat-option>
+                  <mat-option value="used">Used</mat-option>
+                  <mat-option value="renewal">Renewal</mat-option>
+                  <mat-option value="breakInWithin90Days">Break-In Within 90 Days</mat-option>
+                  <mat-option value="breakInBefore90Days">Break-In Before 90 Days</mat-option>
+
+                </mat-select>
+
+              </div>
+
+              <!-- <div class="col-md-4 col-sm-4 col-xs-12">
+                        <div class="form-group">
+                            
+                            <label class="control-label" for="sub_product">Tenure/Category</label> 
+
+                            <mat-select class="form-control" formControlName="tenure_category" >
+                                <mat-option> 
+                                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                                    </ngx-mat-select-search>
+                                </mat-option>
+                               <mat-option *ngFor="let r of filterAr['tenure_category'] | search : searchTxt" [value]="r.id">
+                               {{ r.name }}
+                               </mat-option>
+                             </mat-select>
+                            
+                        </div>
+                    </div> -->
+
+                    <div class="col-sm-4">
+                      <label class="control-label" for="label_id">Case Status</label>
+      
+                      <mat-select class="form-control" formControlName="case_status" (input)="sanitizeInput($event, 'case_status')">
+      
+                        <mat-option value="Quotes Requested">Quotes Requested</mat-option>
+                        <mat-option value="Quotes In Process">Quotes In Process</mat-option>
+                        <mat-option value="Quotes Generated">Quotes Generated</mat-option>
+                        <mat-option value="Proposal Requested">Proposal Requested</mat-option>
+                        <mat-option value="Proposal Premium Mismatch">Proposal Premium Mismatch</mat-option>
+                        <mat-option value="Proposal Successful">Proposal Successful</mat-option>
+                        <mat-option value="Proposal Failure">Proposal Failure</mat-option>
+                        <mat-option value="Payment Initiated">Payment Initiated</mat-option>
+                        <mat-option value="Payment Success">Payment Success</mat-option>
+                        <mat-option value="Payment Pending">Payment Pending</mat-option>
+                        <mat-option value="Payment Failed">Payment Failed</mat-option>
+                        <mat-option value="Policy Document Requested">Policy Document Requested</mat-option>
+                        <mat-option value="Policy Document Success">Policy Document Success</mat-option>
+                        <mat-option value="Policy Document Pending">Policy Document Pending</mat-option>
+                        <mat-option value="Policy Document Fail">Policy Document Fail</mat-option>
+      
+                      </mat-select>
+      
+                    </div>
+
+            </div>
+
+            <div class="row" style="margin-top: 10px;">
+
+
+             
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Date or Date-Range</label>
+
+                <mat-date-range-input class="form-control" [rangePicker]="picker" [max]="maxDate">
+                  <input formControlName="start_date" matStartDate placeholder="Start date" (input)="onDateInput($event, 'start_date')">
+                  <input formControlName="end_date" matEndDate placeholder="End date" (input)="onDateInput($event, 'end_date')">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+
+                <div *ngIf="isSubmitted && formControls['start_date'].errors" class="ValidationError">
+                  <div *ngIf="formControls['start_date'].errors['required']">Date or Date-Range is required.</div>
+                </div>
+
+              </div>
+
+              <div class="col-sm-4" style="margin-top: 30px;">
+
+                <input type="submit" value="Search" class="btn btn-primary">
+
+                <input *ngIf="Is_Export==1" type="button" (click)="ExcelExport()" value="Export" class="btn btn-info">
+
+                <input type="button" (click)="ClearSearch()" value="Reset" class="btn btn-danger">
+
+              </div>
+
+              <!-- <hr style="width: 100%;"> -->
+            </div>
+          </form>
+
+          <div class="x_content table-responsive">
+
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No.</th>
+                  <th>Case Url</th>
+
+                  <th>Customer Name</th>
+                  <th>Customer Email</th>
+                  <th>Customer Mobile</th>
+
+                  <th *ngIf="activeLob=='Motor'">Make</th>
+                  <th *ngIf="activeLob=='Motor'">Model</th>
+                  <th *ngIf="activeLob=='Motor'">Variant</th>
+
+                  <th *ngIf="activeLob=='Motor'">Product</th>
+                  <th *ngIf="activeLob=='Motor'">Policy Type</th>
+                  <th *ngIf="activeLob=='Motor'">Vehicle No.</th>
+                  <th *ngIf="activeLob=='Motor'">Vehicle Type</th>
+
+                  <th>KYC Status</th>
+
+                  <th>Date/Time</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{row.SrNo}}.</td>
+                  <td>
+
+                    <a target="_blank" href="{{row.caseUrl}}"><span class="label label-info">click now</span></a>
+                  </td>
+
+
+                  <td>{{row.customerName}}</td>
+                  <td>{{row.customerEmail}}</td>
+                  <td>{{row.customerMobile}}</td>
+
+                  <td *ngIf="activeLob=='Motor'">{{row.make}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.model}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.variant}}</td>
+
+                  <td *ngIf="activeLob=='Motor'">{{row.productType}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.policyType}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.registrationNumber}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.vehicleType}}</td>
+
+                  <td>{{row.kycStatus}}</td>
+
+                  <td>{{row.createdAt}}</td>
+
+
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="13" align="center">No data available !</td>
+                </tr>
+              <tbody>
+
+
+            </table>
+
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

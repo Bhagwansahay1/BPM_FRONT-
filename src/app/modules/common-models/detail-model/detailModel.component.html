@@ -1,0 +1,143 @@
+<div class="drawer-container" [ngClass]="{ open: isDetailDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div
+      class="drawer-header d-flex justify-content-between align-items-center"
+    >
+      <h2 class="text-primary font-weight-bold">
+        {{detailsHeading}}
+      </h2>
+      <button
+        type="button"
+        class="close-btn btn btn-light border"
+        (click)="close()"
+      >
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    <div class="drawer-body p-3">
+      <div id="wizard" class="form_wizard wizard_horizontal">
+    
+        <div class="x_panel">
+          <div class="row">
+            <!-- <h2><span style="color: #000">{{detailsHeading}}</span></h2> -->
+            <div class="x_content table-responsive">
+              <table class="table table-hover table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <ng-container *ngFor="let header of tableHedars">
+                      <th>{{ header }}</th>
+                    </ng-container>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let row of detailsData">
+                    <td *ngFor="let header of tableHedars">
+                      {{ row[header] }}
+                    </td>
+                  </tr>
+                </tbody>
+    
+                <!-- <tbody *ngIf="row['remark'].length == 0">
+                  <tr>
+                    <td colspan="9" align="center">No Remark Available !</td>
+                  </tr>
+                </tbody> -->
+              </table>
+            </div>
+          </div>
+        </div>
+    
+        <div class="x_panel">
+          <div class="row">
+            <h2><span style="color: #000">All Documents</span></h2>
+            <div class="x_content table-responsive">
+              <table class="table table-hover table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Document Name</th>
+                    <th>View Document</th>
+                  </tr>
+                </thead>
+                <tbody >
+                  <tr *ngFor="let row of detailDocumentData">
+                    <td>
+                      {{ row.key }}
+                    </td>
+                    <td>
+                      <a
+                        href="javascript:void(0)"
+                        (click)="openDecryptedLink(row.value)"
+                        style="font-size: 16px"
+                      >
+                        Click to view
+                      </a>
+                    </td>
+                  </tr>
+                </tbody>
+    
+                <!-- <tbody *ngIf="row['remark'].length == 0">
+                  <tr>
+                    <td colspan="9" align="center">No Remark Available !</td>
+                  </tr>
+                </tbody> -->
+              </table>
+            </div>
+          </div>
+        </div>
+    
+        <!-- <div class="row" style="margin-top: 20px; text-align: center">
+          <button
+            *ngIf="row.status == 'Pending Payment'"
+            (click)="openDecryptedLink(row.payment_link)"
+            href="javascript:void(0);"
+            class="btn btn-success btn-lg"
+            type="button"
+          >
+            Pay Now
+          </button>
+          <button
+            *ngIf="row.status == 'Pending Payment'"
+            (click)="copyClickBoard(row.payment_link)"
+            href="javascript:void(0);"
+            class="btn btn-info btn-lg"
+            type="button"
+          >
+            Copy Payment Link
+          </button>
+        </div> -->
+    
+        <!-- <div *ngIf="row['remark'] && row['remark'].length != 0" class="x_panel">
+          <div class="row">
+            <h2><span style="color: #000">All Remarks</span></h2>
+            <div class="x_content table-responsive">
+              <table class="table table-hover table-bordered table-striped">
+                <thead>
+                  <tr>
+                    <th>Remark By</th>
+                    <th>Remark</th>
+                    <th>Date & Time</th>
+                  </tr>
+                </thead>
+                <tbody *ngIf="row['remark'].length != 0">
+                  <tr *ngFor="let row of row['remark']">
+                    <td>{{ row.remarkBy }}.</td>
+                    <td>{{ row.remark }}.</td>
+                    <td>{{ row.date }}.</td>
+                  </tr>
+                </tbody>
+    
+                <tbody *ngIf="row['remark'].length == 0">
+                  <tr>
+                    <td colspan="9" align="center">No Remark Available !</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+/* Blur effect when drawer is open */
+.drawer-blur {
+  filter: blur(1px);
+  opacity: 0.8;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.content-blur {
+  filter: blur(0.5px);
+  opacity: 0.9;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* Ensure drawers remain unblurred and interactive */
+Add-PayIn-Rule,
+payInDetailModel {
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Prevent blur from affecting buttons inside blurred content */
+.drawer-blur button {
+  pointer-events: auto;
+}
+
+.content-blur button {
+  pointer-events: auto;
+}

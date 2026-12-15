@@ -1,0 +1,113 @@
+<div class="col-md-3 left_col collapsed">
+  <div class="left_col scroll-view collapsed">
+    <div class="navbar nav_title" style="border: 0;">
+      <a routerLink="/dashboard" class="site_title">
+        <img [src]="logo" />
+      </a>
+    </div>
+
+    <div class="clearfix"></div>
+
+    <!-- menu profile quick info -->
+    <div class="profile clearfix">
+      <div class="profile_pic">
+        <img src="assets/images/img.jpg" alt="..." class="img-circle profile_img">
+      </div>
+      <div class="profile_info">
+        <span>Welcome,</span>
+        <h2>{{username}}</h2>
+      </div>
+      <div class="clearfix"></div>
+    </div>
+    <!-- /menu profile quick info -->
+
+    <br />
+
+    <!-- sidebar menu -->
+    <div class="scrollable-menu">
+      <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+        <div class="menu_section">
+          <h3>General</h3>
+          <!-- <ul class="nav side-menu">
+
+          <li *ngFor="let row of Menus; let i=index;">
+            <a *ngIf="row.total_submenu == '0'" [routerLink]="row.route">
+              <i [class]="row.icon"></i> {{row.name}}
+            </a>
+            <a *ngIf="row.total_submenu>0" id="main_{{row.id}}" (click)="anchorClicked($event)">
+              <i [class]="row.icon"></i> {{row.name}} <span class="fa fa-chevron-down"></span>
+            </a>
+
+
+            <ul *ngIf="row.total_submenu>0" class="nav child_menu">
+              <li *ngFor="let submenu of row.sub_menu;">
+                <a *ngIf="submenu.total_sub_sub_menu == '0'" [routerLink]="row?.name == 'Endorsement' ? submenu?.route + url_type : submenu?.route">{{submenu.name}}</a>
+                <a *ngIf="submenu.total_sub_sub_menu>0" id="sub_{{submenu.id}}" (click)="subAnchorClicked($event)">{{submenu.name}} <span class="fa fa-chevron-down"></span></a>
+
+                <ul *ngIf="submenu.total_sub_sub_menu>0" class="nav sub_menu">
+                  <li *ngFor="let subSubMenu of submenu.sub_sub_menu">
+                    <a [routerLink]="subSubMenu.route">{{subSubMenu.route}}</a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+            
+          </li>
+
+        </ul> -->
+          <ul class="nav side-menu">
+            <li *ngFor="let row of Menus">
+              <a *ngIf="row?.total_submenu == '0'" [routerLink]="row?.route">
+                <i [class]="row?.icon"></i> {{ row.name }}
+              </a>
+              <a *ngIf="row?.total_submenu > 0 && row?.name != 'Tele-caller lead Management'"
+                (click)="anchorClicked($event)">
+                <i [class]="row?.icon"></i> {{ row.name }} <span class="fa fa-chevron-down"></span>
+              </a>
+              <!-- <ul *ngIf="row?.total_submenu > 0" class="nav child_menu">
+                <li *ngFor="let submenu of row.sub_menu">
+                  <a *ngIf="submenu?.total_sub_sub_menu == 0 && submenu?.route != '/renewal/all-leads'"
+                    [routerLink]="(row?.name == 'Endorsement' || row?.name == 'Claim' || row?.name == 'Renewal') ? submenu?.route + url_type : submenu?.route">
+                    {{ submenu.name }}
+                  </a>
+                  <a *ngIf="submenu?.total_sub_sub_menu > 0" (click)="subAnchorClicked($event)">
+                    {{ submenu.name }} <span class="fa fa-chevron-down"></span>
+                  </a>
+                  <ul *ngIf="submenu?.total_sub_sub_menu > 0" class="nav sub_menu">
+                    <li *ngFor="let subSubMenu of submenu?.sub_sub_menu">
+                      <a [routerLink]="subSubMenu?.route">{{ subSubMenu?.name }}</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul> -->
+              <ul *ngIf="row?.total_submenu > 0" class="nav child_menu">
+                <ng-container *ngFor="let submenu of row.sub_menu">
+                  <li *ngIf="submenu?.route != '/renewal/all-leads'">
+                    <!-- Simple submenu (no sub-submenu) -->
+                    <a *ngIf="submenu?.total_sub_sub_menu == 0" [routerLink]="(row?.name == 'Endorsement' || row?.name == 'Claim' || row?.name == 'Renewal') 
+          ? submenu?.route + url_type 
+          : submenu?.route">
+                      {{ submenu.name }}
+                    </a>
+
+                    <!-- Submenu with children -->
+                    <a *ngIf="submenu?.total_sub_sub_menu > 0" (click)="subAnchorClicked($event)">
+                      {{ submenu.name }} <span class="fa fa-chevron-down"></span>
+                    </a>
+
+                    <ul *ngIf="submenu?.total_sub_sub_menu > 0" class="nav sub_menu">
+                      <li *ngFor="let subSubMenu of submenu?.sub_sub_menu">
+                        <a [routerLink]="subSubMenu?.route">{{ subSubMenu?.name }}</a>
+                      </li>
+                    </ul>
+                  </li>
+                </ng-container>
+              </ul>
+
+
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>

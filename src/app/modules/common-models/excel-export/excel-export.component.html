@@ -1,0 +1,90 @@
+<div class="x_content">
+    <div class="box-tools pull-right">
+        <button type="button" (click)="CloseModel()" class="btn btn-box-tool">Close <i style="color: red;"
+                class="fa fa-remove"></i></button>
+    </div>
+
+
+    <div class="row" style="padding: 20px;">
+        <h2>Prepare Customize Excel Report</h2>
+        <hr>
+
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xs-12">
+
+            <input (change)="changeAll_Selection($event)" id="selectAll" type="checkbox">
+            <label for="selectAll">&nbsp; Select All</label>
+
+        </div>
+
+        <div *ngFor="let row of dataAr['columns']; let i=index;" class="col-sm-2">
+
+            <input (change)="changeSelection($event,i)" id="main_{{i}}" type="checkbox" [(ngModel)]="row.is_default"
+                name="main[{{i}}]">
+            <label for="main_{{i}}">&nbsp; {{row.label}}</label>
+
+        </div>
+        <div class="col-sm-12">
+            <button *ngIf="btnStatus=='Yes'" (click)="PrepareType('export')" class="btn btn-primary">Export</button>
+
+            <button *ngIf="btnStatus=='No'" (click)="PrepareType('download')" class="btn btn-warning">Download</button>
+            <button *ngIf="btnStatus=='No'" (click)="PrepareType('create-mis')" class="btn btn-success">Create
+                Report</button>
+            <button *ngIf="btnStatus=='No'" (click)="PrepareType('cancel')" class="btn btn-danger">Cancel</button>
+        </div>
+        <hr>
+
+        <div class="col-sm-12">
+            <h2>My created reports</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sr.No.</th>
+                        <th>Report Name</th>
+                        <th>Date/Time</th>
+                        <th>Action</th>
+                    </tr>
+                    <tr *ngFor="let row of dataAr['my_created_reports']; let i=index;">
+                        <td>{{i+1}}.</td>
+                        <td><a href="javascript:void(0);" (click)="downloadReport(row)"
+                                title="click to download">{{row.file_name}}</a></td>
+                        <td>{{row.createdAt}}</td>
+                        <td>
+                            <a href="javascript:void(0);" (click)="Trash(row.id)"><i class="fa fa-trash"></i> </a>
+                        </td>
+                    </tr>
+                    <tr *ngIf="dataAr['my_created_reports']?.length==0">
+                        <td colspan="3" style="text-align: center;">No created reports</td>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+        <hr>
+        <div class="col-sm-12">
+            <h2>Recent downloads</h2>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Sr.No.</th>
+                        <th>Report Name</th>
+                        <th>Date/Time</th>
+                    </tr>
+                    <tr *ngFor="let row of dataAr['recent_downloads']; let i=index;">
+                        <td>{{i+1}}.</td>
+                        <td><a href="javascript:void(0);" (click)="openDecryptedLink(row.file_link)"
+                                title="click to download">{{row.file_name}}</a></td>
+                        <td>{{row.createdAt}}</td>
+                    </tr>
+                    <tr *ngIf="dataAr['recent_downloads']?.length==0">
+                        <td colspan="3" style="text-align: center;">No recent downloads</td>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+
+
+    </div>
+
+
+
+</div>

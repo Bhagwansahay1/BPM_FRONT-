@@ -1,0 +1,100 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Start Exam</h2>
+ 
+                <div class="clearfix"></div>
+              </div>
+
+         
+              
+              <div class="x_content">
+
+                <div class="row">
+
+
+                    <div *ngIf="TraningStatus=='Pending'" class="col-md-12 col-sm-12 col-xs-12" style="text-align: center;">
+                        <h2>Please complete your Traning remining hours.</h2>
+                    </div>
+
+                    <div *ngIf="TraningStatus=='Complete'" class="col-md-12 col-sm-12 col-xs-12">
+
+                        <p><strong>Congratulations!</strong></p>
+
+                        <p>You have successfully completed the 15-hour IRDAI POSP training program. Now it&#39;s time to test your knowledge and skills with the final exam.</p>
+
+                        <p><strong>Exam Instructions:</strong></p>
+
+                        <ol>
+                            <li>Duration: The exam will be 60 minutes long.</li>
+                            <li>Format: The exam consists of multiple-choice questions.</li>
+                            <li>Passing Score: You need to score at least 36% to pass the exam.</li>
+                            <li>Attempts: You have five attempts to pass the exam.</li>
+                        </ol>
+
+                        <p><strong>Before You Start</strong></p>
+
+                        <ol>
+                            <li>Prepare:</li>
+                            <li>Review the course materials and make sure you understand the key concepts.</li>
+                            <li>Environment</li>
+                            <li>Ensure you are in a quiet place with a stable internet connection.</li>
+                            <li>Time Management:</li>
+                            <li>Keep track of the time and pace yourself throughout the exam.</li>
+                        </ol>
+
+                        <p><strong>Taking the Exam</strong></p>
+
+                        <ol>
+                            <li>Read each question carefully.</li>
+                            <li>Choose the best answer from the options provided.</li>
+                            <li>You can flag questions to review them later before submitting.</li>
+                        </ol>
+
+                        <p><strong>After the Exam</strong></p>
+
+                        <ol>
+                            <li>Results: Your results will be displayed immediately after you submit the exam.</li>
+                            <li>Certification: If you pass, you will receive your IRDAI POSP certification via email.</li>
+                        </ol>
+
+                        <p><strong>Ready to Begin?</strong></p>
+
+                        <p>Click the button <strong>&ldquo;Start Exam&rdquo;</strong> below to start the exam.</p>
+
+                       
+                        <p>Good luck, and we wish you success in your exam and future endeavours as a certified POSP!</p>
+ 
+                        
+                    </div>
+
+                    <div *ngIf="TraningStatus=='Complete'" style="text-align: center;">
+
+                        <button type="button" (click)="statNow()" class="btn btn-primary">Start Exam</button>
+
+                    </div>
+                    
+
+                     
+
+                </div>
+                
+  
+              </div>
+
+              
+
+
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  

@@ -1,0 +1,49 @@
+ 
+
+
+<div class="x_content">
+    <div *ngIf="type=='Details'" class="box-tools pull-right">
+      <button type="button" (click)="CloseModel()" class="btn btn-box-tool">Close <i style="color: red;" class="fa fa-remove"></i></button>
+    </div>
+
+
+    <div class="row" style="padding: 20px;">
+        
+        <div *ngIf="type=='Update'" class="col-sm-12">
+            <h2>{{dataAr.name}}</h2>
+            
+            <editor
+                apiKey="e8e7zm0uimi1aeg17gqnj39bburkzxdx1sqbjx5k96vxdw2g"
+                cloudChannel="7"
+                [disabled]="false"
+                id=""
+                [init]="{selector: 'textarea',height: 500}"
+                initialValue=""
+                [inline]="false"
+                plugins=""
+                tagName="div"
+                toolbar=""
+                [(ngModel)]="contentHtmlStr"
+            ></editor>
+
+        </div>
+
+        <div *ngIf="type=='Details'" class="col-sm-12">
+            <h2>{{dataAr.name}}</h2>
+                
+            <div [innerHTML]="contentHtmlStr | safeHtml"></div>
+
+        </div>
+
+      
+
+    </div>
+
+        <mat-dialog-actions align="end">
+            <button *ngIf="type=='Update'" type="button" class="btn btn-primary" (click)="submit()">Submit</button>
+            <button *ngIf="type=='Update'" type="button" class="btn btn-danger" (click)="CloseModel()">Cancel</button>
+        </mat-dialog-actions>
+
+
+
+</div>

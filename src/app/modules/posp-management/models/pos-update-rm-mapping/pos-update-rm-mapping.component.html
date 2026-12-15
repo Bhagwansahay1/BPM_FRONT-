@@ -1,0 +1,35 @@
+<div class="x_content" style="padding: 20px;">
+
+    <div class="row">
+
+        <form [formGroup]="searchForm" (ngSubmit)="submitForm()">
+
+            <div class="col-sm-12">
+                <label class="control-label" for="label_id">Select Relationship Manager</label>
+                    <mat-select formControlName="selected_rm_id" class="form-control">
+                    <mat-option> 
+                        <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                        </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of rm_ar | search : searchTxt" [value]="r.id">
+                    {{ r.name }}
+                    </mat-option>
+                </mat-select> 
+
+                <div *ngIf="isSubmitted && formControls['selected_rm_id'].errors" class="ValidationError">
+                    <div *ngIf="formControls['selected_rm_id'].errors['required']">Please choose the Relationship Manager.</div>
+                </div>
+            </div>
+
+            <div class="col-sm-12" style="margin-top: 30px; text-align: right; ">
+
+            <input type="submit" value="Submit" class="btn btn-primary">
+            <input type="button" (click)="CloseModel()" value="Cancel" class="btn btn-danger">
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

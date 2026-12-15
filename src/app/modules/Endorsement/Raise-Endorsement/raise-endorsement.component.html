@@ -1,0 +1,225 @@
+<div class="drawer-container" [ngClass]="{ open: isDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ isEdit ? 'Edit' : 'Raise' }} Endorsement
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body p-3">
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+        <div class="form-container">
+          <!-- Policy Search & Selection (Hide if Editing) -->
+          <div *ngIf="!isEdit">
+            <!-- Search Value Input for Policy Number -->
+            <div class="form-group">
+              <label class="font-weight-bold">
+                Search Policy<span class="text-danger">*</span>
+              </label>
+              <input type="text" class="form-control rounded-pill p-2 shadow-sm" formControlName="searchValue"
+                placeholder="Search by Policy No, Customer Name & Reg No" (keydown.enter)="onEnterKey($event)" />
+              <!-- <input
+                type="text"
+                class="form-control rounded-pill p-2 shadow-sm"
+                formControlName="searchValue"
+                placeholder="Search by Policy No, Customer Name & Reg No"
+              /> -->
+              <div *ngIf="
+                  formControls['searchValue']?.invalid &&
+                  (formControls['searchValue']?.touched || isSubmitted_I)
+                " class="text-danger small mt-1">
+                <span *ngIf="formControls['searchValue']?.errors?.['required']">This field is required</span>
+                <span *ngIf="formControls['searchValue']?.errors?.['pattern']">Invalid format</span>
+              </div>
+            </div>
+
+            <!-- Search Button -->
+            <div class="mt-3" *ngIf="formControls['searchValue']?.value && !showSubmitButton">
+              <button type="button" (click)="searchClick()" class="btn btn-primary btn-sm">
+                <i class="fa fa-search"></i> Search
+              </button>
+            </div>
+
+            <!-- Policy Selection Dropdown -->
+            <div class="form-group mt-3" *ngIf="policyData?.length > 0">
+              <label class="font-weight-bold">Choose a Policy <span class="text-danger">*</span></label>
+              <mat-select class="form-control" formControlName="selectedPolicy" (selectionChange)="nextStep()">
+                <mat-option *ngFor="let policy of policyData" [value]="policy.id">
+                  {{ policy.policy_no }} - {{ policy.customer_name }} - ({{
+                  policy.mmvData?.make
+                  }}
+                  / {{ policy.mmvData?.model }} / {{ policy.mmvData?.variant }})
+                </mat-option>
+              </mat-select>
+            </div>
+
+            <!-- Next Button -->
+            <!-- <div class="mt-2" *ngIf="formControls['selectedPolicy']?.value">
+              <button
+                type="button"
+                (click)="nextStep()"
+                class="btn btn-primary btn-sm"
+              >
+                <i class="fa fa-arrow-right"></i> Next
+              </button>
+            </div> -->
+          </div>
+
+          <!-- Policy Endorsement Dropdown -->
+          <div class="form-group mt-3" *ngIf="endorsementType?.length > 0">
+            <label class="font-weight-bold">
+              Choose an Endorsement Type <span class="text-danger">*</span>
+            </label>
+            <mat-select class="form-control" formControlName="selectedEndorse" (selectionChange)="getFormFields()">
+              <mat-option *ngFor="let endorse of endorsementType" [value]="endorse.id">
+                {{ endorse.type }}
+              </mat-option>
+            </mat-select>
+          </div>
+
+          <!-- 🔼 CURRENT Fields -->
+          <h4 *ngIf="matchedFieldsCurrent.length">Current Details</h4>
+          <ng-container *ngFor="let item of matchedFieldsCurrent">
+            <div *ngIf="item.keyName !== 'remark'" class="form-group">
+              <label class="font-weight-bold">
+                {{ item.label }}
+                <span class="text-danger" *ngIf="item.isMandatory">*</span>
+              </label>
+
+              <ng-container [ngSwitch]="item.inputType">
+                <!-- Dropdown -->
+                <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                  (selectionChange)="getOptionChange($event, item.keyName)">
+                  <mat-option style="background-color: #fff">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                      (ngModelChange)="searchBank($event, item.keyName)"></ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let option of item.option | search: searchTxt" [value]="option">
+                    {{ option.name }}
+                  </mat-option>
+                </mat-select>
+
+                <!-- Date of Birth Field -->
+                <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled" />
+                <!-- Input Field -->
+                <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" />
+              </ng-container>
+            </div>
+          </ng-container>
+
+          <!-- 🔽 NEW Fields -->
+          <h4 *ngIf="matchedFieldsNew.length" class="mt-4">New Details</h4>
+          <ng-container *ngFor="let item of matchedFieldsNew">
+            <div *ngIf="item.keyName !== 'remark'" class="form-group">
+              <label class="font-weight-bold">
+                {{ item.label }}
+                <span class="text-danger" *ngIf="item.isMandatory">*</span>
+              </label>
+
+              <ng-container [ngSwitch]="item.inputType">
+                <!-- Dropdown -->
+                <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                  (selectionChange)="getOptionChange($event, item.keyName)">
+                  <mat-option style="background-color: #fff">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                      (ngModelChange)="searchBank($event, item.keyName)"></ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let option of item.option | search: searchTxt" [value]="option">
+                    {{ option.name }}
+                  </mat-option>
+                </mat-select>
+                <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled" />
+
+                <!-- Input Field -->
+                <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" />
+              </ng-container>
+            </div>
+          </ng-container>
+
+          <ng-container *ngFor="let item of matchedFields">
+            <div *ngIf="item.keyName === 'remark'" class="form-group">
+              <label class="font-weight-bold">
+                {{ item.label }}
+                <span class="text-danger" *ngIf="item.isMandatory">*</span>
+              </label>
+
+              <ng-container [ngSwitch]="item.inputType">
+                <!-- Dropdown -->
+                <!-- Input Field -->
+                <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                  [formControlName]="item.keyName" [placeholder]="item.label" />
+              </ng-container>
+            </div>
+          </ng-container>
+
+          <ng-container *ngFor="let item of matchedFieldsdoc">
+            <div class="form-group">
+              <label class="font-weight-bold">{{ item.label }}
+                <span *ngIf="!isEdit && item.isMandatory" class="text-danger">*</span></label>
+              <input class="form-control-file" [formControlName]="item.keyName" type="file"
+                (change)="UploadDocss($event, item.keyName, 'regular')" />
+            </div>
+          </ng-container>
+
+          <!-- For Edit -->
+          <!-- <ng-container *ngIf="isEdit">
+            <ng-container *ngFor="let item of documentsData">
+              <div class="form-group">
+                <label class="font-weight-bold">{{ item.label }}
+                  <span *ngIf="item.isMandatory" class="text-danger">*</span></label>
+                <button type="button" (onclick)="openDecryptedLink(item.value)">Click to View</button>
+                <input class="form-control-file" [formControlName]="item.keyName" type="file"
+                  (change)="UploadDocss($event, item.keyName, 'regular')" />
+              </div>
+            </ng-container>
+          </ng-container> -->
+
+          <!-- Other Document Uploads -->
+          <div class="row">
+            <div *ngFor="let item of allOtherDocs" class="col-md-4 col-sm-6 col-xs-12">
+              <div class="form-group">
+                <label class="font-weight-bold">{{ item }}
+                  <span *ngIf="item.isMandatory" class="text-danger">*</span></label>
+                <input type="file" id="{{ item }}" formControlName="{{ item }}" class="form-control-file"
+                  (change)="UploadDocss($event, item.keyName, 'other')" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Add/Remove Document Buttons -->
+          <ng-container *ngIf="endorsementFields.length > 0">
+            <div class="mt-3">
+              <button type="button" (click)="addDocField()" class="btn btn-success btn-sm">
+                <i class="fa fa-plus"></i> Add
+              </button>
+              <button type="button" (click)="removeDocField()" class="btn btn-danger btn-sm">
+                <i class="fa fa-minus"></i> Remove
+              </button>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- Drawer Footer Buttons -->
+        <div *ngIf="endorsementFields.length > 0" class="drawer-footer mt-4 d-flex justify-content-end">
+          <button type="button" class="btn btn-secondary btn-sm mx-2" (click)="close()">
+            <i class="fa fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fa fa-check"></i> {{ isEdit ? 'Update' : 'Submit' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

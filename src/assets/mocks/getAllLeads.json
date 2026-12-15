@@ -1,0 +1,449 @@
+{
+  "status": "success",
+  "data": {
+    "status": true,
+    "data": {
+      "leads": [
+        {
+          "id": 2,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 3,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 4,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 5,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 6,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 7,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 8,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-29T00:00:00.000Z",
+          "product": "TW",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-30T00:00:00.000Z",
+          "updated_at": "2025-08-30T00:00:00.000Z"
+        },
+        {
+          "id": 1,
+          "sr_master_id": 24075,
+          "cp_id": 1,
+          "rm_id": 2181,
+          "policy_no": "1413003125P102915567",
+          "expiry_date": "2025-10-28T00:00:00.000Z",
+          "product": "Motor",
+          "vehicle_type": "Normal",
+          "insurer_id": 30,
+          "policy_doc": null,
+          "class": "",
+          "make": "1",
+          "model": "",
+          "variant": "",
+          "reg_no": "NEW",
+          "customer_name": "MR ANIL KUMAR MEENA",
+          "customer_mobile_no": "7297844144",
+          "customer_email": null,
+          "status": "UPCOMING",
+          "follow_up_date": null,
+          "remarks": null,
+          "crm_sync": false,
+          "renewal_source": null,
+          "updated_by": null,
+          "updated_source": "BPM",
+          "created_at": "2025-08-29T11:20:55.000Z",
+          "updated_at": "2025-08-29T11:20:55.000Z"
+        }
+      ],
+      "count": 8,
+      "table": {
+        "headers": [
+          {
+            "label": "S No",
+            "key": "s_no"
+          },
+          {
+            "label": "Action",
+            "key": "action"
+          },
+          {
+            "label": "Lead ID",
+            "key": "lead_id"
+          },
+          {
+            "label": "Customer Name",
+            "key": "customer_name"
+          },
+          {
+            "label": "Policy Number",
+            "key": "policy_number"
+          },
+          {
+            "label": "Premium Amount",
+            "key": "premium_amount"
+          },
+          {
+            "label": "Renewal Date",
+            "key": "renewal_date"
+          },
+          {
+            "label": "Status",
+            "key": "status"
+          },
+          {
+            "label": "Created By",
+            "key": "created_by_name"
+          },
+          {
+            "label": "Created At",
+            "key": "created_at"
+          }
+        ],
+        "data": [
+          {
+            "s_no": 1,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 2
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 2,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 2,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 3
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 3,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 3,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 4
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 4,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 4,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 5
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 5,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 5,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 6
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 6,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 6,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 7
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 7,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 7,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 8
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 8,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          },
+          {
+            "s_no": 8,
+            "action": {
+              "type": "button",
+              "label": "View",
+              "payload": {
+                "id": 1
+              },
+              "canUpdate": false,
+              "canEdit": false
+            },
+            "lead_id": 1,
+            "customer_name": "MR ANIL KUMAR MEENA",
+            "policy_number": "-",
+            "premium_amount": "-",
+            "renewal_date": "-",
+            "status": "UPCOMING",
+            "created_by_name": "-",
+            "created_at": "-"
+          }
+        ]
+      }
+    }
+  }
+}

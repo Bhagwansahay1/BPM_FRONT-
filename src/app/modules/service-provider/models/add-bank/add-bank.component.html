@@ -1,0 +1,329 @@
+<div class="x_content" style="padding: 20px">
+  <div *ngIf="defultView == 'list'" class="box-tools pull-right">
+    <button type="button" (click)="navigate('form')" class="btn btn-box-tool">
+      Add New <i style="color: rgb(0, 153, 255)" class="fa fa-plus"></i>
+    </button>
+    <button type="button" (click)="CloseModel()" class="btn btn-box-tool">
+      Close <i style="color: red" class="fa fa-remove"></i>
+    </button>
+  </div>
+
+  <div class="row" *ngIf="defultView == 'form'">
+    <form [formGroup]="searchForm" (ngSubmit)="submitForm()">
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="account_type">Account Type <span class="astrik">*</span>
+          </label>
+          <select id="account_type" class="form-control" formControlName="account_type" name="account_type">
+            <option value="" selected disabled>--select--</option>
+            <option value="Saving">Saving</option>
+            <option value="Current">Current</option>
+          </select>
+          <div *ngIf="isSubmitted && formControls['account_type'].errors" class="ValidationError">
+            <div *ngIf="formControls['account_type'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="bank_id">Select Bank <span class="astrik">*</span>
+          </label>
+          <mat-select class="form-control" formControlName="bank_id" [(value)]="selectedBankId"
+            (selectionChange)="onBankChange($event)">
+            <mat-option>
+              <ngx-mat-select-search [(ngModel)]="searchTxt" (ngModelChange)="searchBank($event)"
+                [ngModelOptions]="{ standalone: true }" placeholderLabel="Search"
+                noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'financer')">
+              </ngx-mat-select-search>
+            </mat-option>
+            <mat-option *ngFor="let r of banksAr | search: searchTxt" [value]="r.financerId">
+              {{ r.financer }}
+            </mat-option>
+          </mat-select>
+          <div *ngIf="isSubmitted && formControls['bank_id'].errors" class="ValidationError">
+            <div *ngIf="formControls['bank_id'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="branch_name">Branch Name <span class="astrik">*</span>
+          </label>
+          <input type="text" id="branch_name" class="form-control" formControlName="branch_name" name="branch_name"
+            (input)="sanitizeInput($event, 'branch_name')" />
+          <div *ngIf="isSubmitted && formControls['branch_name'].errors" class="ValidationError">
+            <div *ngIf="formControls['branch_name'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="account_holder_name">Account Holder Name <span class="astrik">*</span>
+          </label>
+          <input type="text" id="account_holder_name" class="form-control" formControlName="account_holder_name"
+            name="account_holder_name" (input)="sanitizeInput($event, 'account_holder_name')" />
+          <div *ngIf="isSubmitted && formControls['account_holder_name'].errors" class="ValidationError">
+            <div *ngIf="formControls['account_holder_name'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="account_no">Account No.
+            <span class="astrik">*</span>
+          </label>
+          <input type="text" id="account_no" class="form-control" formControlName="account_no" name="account_no"
+            (input)="sanitizeInput($event, 'account_no')" />
+          <div *ngIf="isSubmitted && formControls['account_no'].errors" class="ValidationError">
+            <div *ngIf="formControls['account_no'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="confirm_account_no">Confirm Account No.
+            <span class="astrik">*</span>
+          </label>
+          <input type="text" id="confirm_account_no" class="form-control" formControlName="confirm_account_no"
+            name="confirm_account_no" (input)="sanitizeInput($event, 'confirm_account_no')" />
+          <div *ngIf="isSubmitted && formControls['confirm_account_no'].errors" class="ValidationError">
+            <div *ngIf="formControls['confirm_account_no'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="ifsc_code">IFSC Code <span class="astrik">*</span>
+          </label>
+          <input type="text" id="ifsc_code" class="form-control" formControlName="ifsc_code" name="ifsc_code"
+            (input)="sanitizeInput($event, 'ifsc_code')" />
+          <div *ngIf="isSubmitted && formControls['ifsc_code'].errors" class="ValidationError">
+            <div *ngIf="formControls['ifsc_code'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="pan_no">PAN Number<span class="astrik">*</span>
+          </label>
+          <input type="text" id="pan_no" class="form-control" formControlName="pan_no" name="pan_no"
+            (input)="sanitizeInput($event, 'pan_no')" />
+          <div *ngIf="isSubmitted && formControls['pan_no'].errors" class="ValidationError">
+            <div *ngIf="formControls['pan_no'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cheque/Passbook/Bank Statement -->
+      <div *ngIf="isEdit == false" class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="passbook_bank_Statement">Cheque/Passbook/Bank Statement
+          </label>
+          <input type="file" id="passbook_bank_Statement" class="form-control" formControlName="passbook_bank_Statement"
+            name="passbook_bank_Statement" (change)="UploadDocss($event,'passbook_bank_Statement')" />
+          <div *ngIf="isSubmitted && formControls['passbook_bank_Statement']['errors']" class="ValidationError">
+            <div *ngIf="formControls['passbook_bank_Statement']['errors']['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAN Card/Form 60 -->
+      <div *ngIf="isEdit == false" class="col-sm-6 col-xs-12">
+        <div class="form-group">
+          <label for="pan_or_form">PAN Card/Form 60
+          </label>
+          <input type="file" id="pan_or_form" class="form-control" formControlName="pan_or_form" name="pan_or_form"
+            (change)="UploadDocss($event,'pan_or_form')" />
+          <div *ngIf="isSubmitted && formControls['pan_or_form'].errors" class="ValidationError">
+            <div *ngIf="formControls['pan_or_form'].errors['required']">
+              this field is required.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="isEdit == true" class="col-sm-12 col-xs-12">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+
+            <tr>
+              <th>Sr.No</th>
+              <th>Document Name</th>
+              <th>View Document</th>
+              <th>Edit Document</th>
+            </tr>
+            <tr *ngFor="let doc of docOnEdit; let i = index">
+              <td>{{ i + 1 }}.</td>
+              <td>{{ doc.doc_name }}</td>
+              <td>
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a>
+              </td>
+              <td>
+                <input type="file" id="doc.doc_name" class="form-control"
+                  formControlName="doc.doc_name" name="doc.doc_name"
+                  (change)="UploadDocss($event, doc.doc_name)" />
+              </td>
+            </tr>
+            <tr *ngFor="let doc of otherDocsOnEdit; let i = index">
+              <td>{{ i + 1 }}.</td>
+              <td>Other Doc {{ i + 1 }}</td>
+              <td>
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc)">Click to view</a>
+              </td>
+            </tr>
+
+
+            <tr *ngIf="docOnEdit?.length == 0">
+              <td colspan="5" align="center">No documents available !</td>
+            </tr>
+          </thead>
+        </table>
+      </div>
+
+      <!-- Other Docs -->
+      <div class="row">
+        <!-- Other Documents added fields -->
+        <div *ngFor="let item of docFields" class="col-md-6 col-sm-12 col-xs-12">
+          <div class="form-group">
+            <label>{{ item.label + " " + item.id }}
+            </label>
+            <input type="{{ item.type }}" id="{{ item.keyName }}" formControlName="{{ item.keyName }}"
+              placeholder="{{ item.label }}" class="form-control" (change)="
+                item.type === 'file' && UploadDocss($event, item.keyName)
+              " />
+            <div *ngIf="
+                formControls[item.keyName]?.invalid &&
+                formControls[item.keyName]?.touched
+              " class="ValidationError">
+              <span *ngIf="formControls[item.keyName]?.errors?.['required']">{{ item.label }} is required</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12" style="margin-top: 30px; text-align: right">
+        <button type="button" (click)="addDocField()" class="btn btn-success">
+          <i class="fa fa-plus"></i>
+        </button>
+        <button type="button" (click)="removeDocField()" class="btn btn-danger">
+          <i class="fa fa-minus"></i>
+        </button>
+        <input type="submit" value="Submit" class="btn btn-primary" />
+
+        <input type="button" (click)="navigate('list')" value="Back to list" class="btn btn-info" />
+
+        <input type="button" (click)="CloseModel()" value="Cancel" class="btn btn-danger" />
+      </div>
+    </form>
+  </div>
+
+
+
+  <!-- List View -->
+  <div class="row" *ngIf="defultView == 'list'">
+    <div class="col-sm-12 col-xs-12">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Bank Name</th>
+            <th>Branch Name</th>
+            <th>Account Type</th>
+            <th>Account Holder Name</th>
+            <th>Account No.</th>
+            <th>IFSC Code</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let b of banksDetailsAr; let i = index">
+            <td>{{ b['bank'] }}</td>
+            <td>{{ b['branchName'] }}</td>
+            <td>{{ b['accountType'] }}</td>
+            <td>{{ b['accountHolderName'] }}</td>
+            <td>{{ b['accountNo'] }}</td>
+            <td>{{ b['ifscCode'] }}</td>
+            <td>
+              <!-- Show delete button only if more than one entry exists -->
+              <a title="" href="javascript:void(0)" (click)="Details(b)">
+                <i style="color: blue" class="fa fa-eye"></i>
+              </a>
+            </td>
+            <td>
+              <a title="" href="javascript:void()" (click)="Edit(b)"><i style="color: blue" class="fa fa-edit"></i></a>
+            </td>
+          </tr>
+          <tr *ngIf="banksDetailsAr?.length == 0">
+            <td colspan="6" align="center">No bank details available !</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- Documents Details View -->
+  <div *ngIf="defultView == 'document'" style="padding: 20px">
+    <table class="table table-bordered table-striped">
+      <thead>
+        <tr>
+
+        <tr>
+          <th>Sr.No</th>
+          <th>Document Name</th>
+          <th>View Document</th>
+        </tr>
+        <tr *ngFor="let doc of documentAr; let i = index">
+          <td>{{ i + 1 }}.</td>
+          <td>{{ doc.doc_name }}</td>
+          <td>
+            <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a>
+          </td>
+        </tr>
+        <tr *ngFor="let doc of otherDocArr; let i = index">
+          <td>{{ i + 1 }}.</td>
+          <td>Other Doc {{ i + 1 }}</td>
+          <td>
+            <a href="javascript:void(0)" (click)="openDecryptedLink(doc)">Click to view</a>
+          </td>
+        </tr>
+
+        <tr *ngIf="documentAr?.length == 0">
+          <td colspan="5" align="center">No documents available !</td>
+        </tr>
+      </thead>
+    </table>
+    <div class="col-sm-12" style="margin-top: 30px; text-align: right">
+
+      <input type="button" (click)="navigate('list')" value="Back to list" class="btn btn-info" />
+
+      <input type="button" (click)="CloseModel()" value="Close" class="btn btn-danger" />
+    </div>
+  </div>
+</div>

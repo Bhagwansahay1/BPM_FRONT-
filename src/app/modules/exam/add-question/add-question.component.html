@@ -1,0 +1,165 @@
+ 
+
+
+<div class="x_content">
+    <div *ngIf="type=='Details'" class="box-tools pull-right">
+      <button type="button" (click)="CloseModel()" class="btn btn-box-tool">Close <i style="color: red;" class="fa fa-remove"></i></button>
+    </div>
+
+    <form [formGroup]="form_I" (ngSubmit)="submitForm()" class="">
+        <div class="row" style="padding: 10px;">
+            
+            <div class="col-sm-12">
+                
+                <div class="form-group">
+                    <label for="question">Question <span class="astrik">*</span> </label>
+                    <textarea id="question" class="form-control" formControlName="question" name="question"></textarea>
+                    <div *ngIf="isSubmitted_I && formControls['question'].errors" class="ValidationError">
+                        <div *ngIf="formControls['question'].errors['required']">Question is required.</div> 
+                    </div>
+                </div>
+             
+            </div>
+
+            <div class="col-sm-12">
+
+                <table class="table table-bordered">
+                    <thead>
+                      <tr>
+                        <th>Options</th>
+                        <th>Correct Answer</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+
+
+                      <tr>
+                        <td>
+
+                            <div class="form-group">
+                                <label for="option_1">Option (A) <span class="astrik">*</span> </label>
+                                <textarea rows="10" id="option_1" class="form-control" formControlName="option_1" name="option_1"></textarea>
+                                <div *ngIf="isSubmitted_I && formControls['option_1'].errors" class="ValidationError">
+                                    <div *ngIf="formControls['option_1'].errors['required']">option 1 is required.</div> 
+                                </div>
+                            </div>
+
+                        </td>
+                        <td>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" id="radio1" formControlName="answer" name="answer" value="1"> (A)
+                                <label class="form-check-label" for="radio1"></label>
+                              </div>
+
+                              <div *ngIf="isSubmitted_I && formControls['answer'].errors" class="ValidationError">
+                                <div *ngIf="formControls['answer'].errors['required']">answer is required.</div> 
+                             </div>
+                        </td>
+                         
+                      </tr>
+
+                      <tr>
+                        <td>
+
+                            <div class="form-group">
+                                <label for="option_2">Option (B) <span class="astrik">*</span> </label>
+                                <textarea rows="10" id="option_2" class="form-control" formControlName="option_2" name="option_2"></textarea>
+                                <div *ngIf="isSubmitted_I && formControls['option_2'].errors" class="ValidationError">
+                                    <div *ngIf="formControls['option_2'].errors['required']">option 2 is required.</div> 
+                                </div>
+                                
+                            </div>
+
+                        </td>
+                        <td>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" id="radio2" formControlName="answer" name="answer"value="2"> (B)
+                                <label class="form-check-label" for="radio2"></label>
+                              </div>
+                              <div *ngIf="isSubmitted_I && formControls['answer'].errors" class="ValidationError">
+                                <div *ngIf="formControls['answer'].errors['required']">answer is required.</div> 
+                             </div>
+                        </td>
+                         
+                      </tr>
+
+                      <tr>
+                        <td>
+
+                            <div class="form-group">
+                                <label for="option_3">Option (C) <span class="astrik">*</span> </label>
+                                <textarea rows="10" id="option_3" class="form-control" formControlName="option_3" name="option_3"></textarea>
+                                <div *ngIf="isSubmitted_I && formControls['option_3'].errors" class="ValidationError">
+                                    <div *ngIf="formControls['option_3'].errors['required']">option 3 is required.</div> 
+                                </div>
+                            </div>
+
+                        </td>
+                        <td>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" id="radio2" formControlName="answer" name="answer" value="3"> (C)
+                                <label class="form-check-label" for="radio2"></label>
+                              </div>
+
+                              <div *ngIf="isSubmitted_I && formControls['answer'].errors" class="ValidationError">
+                                <div *ngIf="formControls['answer'].errors['required']">answer is required.</div> 
+                             </div>
+
+                        </td>
+                         
+                      </tr>
+
+                      <tr>
+                        <td>
+
+                            <div class="form-group">
+                                <label for="option_4">Option (C) <span class="astrik">*</span> </label>
+                                <textarea rows="10" id="option_4" class="form-control" formControlName="option_4" name="option_4"></textarea>
+                                <div *ngIf="isSubmitted_I && formControls['option_4'].errors" class="ValidationError">
+                                    <div *ngIf="formControls['option_4'].errors['required']">option 4 is required.</div> 
+                                </div>
+                            </div>
+
+                        </td>
+                        <td>
+                            <div class="form-check">
+                                <input type="radio" class="form-check-input" id="radio4" formControlName="answer" name="answer" value="4"> (D)
+                                <label class="form-check-label" for="radio4"></label>
+                              </div>
+
+
+                              <div *ngIf="isSubmitted_I && formControls['answer'].errors" class="ValidationError">
+                                <div *ngIf="formControls['answer'].errors['required']">answer is required.</div> 
+                            </div>
+
+                        </td>
+                         
+                      </tr>
+
+
+                      
+                    </tbody>
+                  </table>
+
+            </div>
+
+           
+
+            
+
+            
+
+        
+
+        </div>
+
+        <mat-dialog-actions align="end">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" class="btn btn-danger" (click)="CloseModel()">Cancel</button>
+        </mat-dialog-actions>
+
+    </form>
+
+
+
+</div>

@@ -1,0 +1,52 @@
+/* Don't add scroll to .left_col directly */
+body.nav-sm .left_col {
+  width: 60px;
+  overflow: visible !important;
+  position: relative;
+  z-index: 1000;
+  background-color: #2a3f54;
+}
+
+/* The new scrollable wrapper */
+body.nav-sm .left_col .scrollable-menu {
+  height: calc(100vh - 140px); /* Adjust if needed based on logo/profile height */
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+}
+
+/* Sidebar menu item positioning */
+body.nav-sm .nav.side-menu li {
+  position: relative;
+}
+
+/* Flyout submenu */
+body.nav-sm .nav.side-menu li ul.child_menu {
+  position: absolute;
+  left: 60px;
+  top: 0;
+  display: none;
+  z-index: 9999;
+  background: #2a3f54;
+  min-width: 180px;
+  padding: 10px 0;
+  border-left: 1px solid #1a2733;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+body.nav-sm .nav.side-menu li:hover > ul.child_menu {
+  display: block !important;
+}
+
+/* Flyout of flyouts (optional) */
+body.nav-sm .nav.side-menu li ul.child_menu li ul.sub_menu {
+  position: absolute;
+  top: 0;
+  left: 180px;
+  display: none;
+  background: #2a3f54;
+}
+
+body.nav-sm .nav.side-menu li ul.child_menu li:hover > ul.sub_menu {
+  display: block !important;
+}

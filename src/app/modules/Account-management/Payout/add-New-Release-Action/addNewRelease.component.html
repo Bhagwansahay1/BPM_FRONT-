@@ -1,0 +1,159 @@
+<div class="drawer-container" [ngClass]="{ open: isDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ isEdit ? 'Edit' : 'New' }} Payout
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body p-3">
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+        <div class="form-container">
+          <!--  CURRENT Fields -->
+          <h4 *ngIf="fieldArr.length">Account Details</h4>
+          <div class="row">
+            <ng-container *ngFor="let item of visibleFields; let i = index">
+              <div *ngIf="item.inputType !== 'file'" class="form-group col-md-6">
+                <label class="font-weight-bold">
+                  {{ item.label }}
+                  <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                </label>
+
+                <ng-container [ngSwitch]="item.inputType">
+                  <!-- Dropdown -->
+                  <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                    (selectionChange)="getOptionChange($event, item.keyName)">
+                    <mat-option style="background-color: #fff">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                        (ngModelChange)="searchBank($event, item.keyName)"></ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let option of item.option | search: searchTxt" [value]="option">
+                      <ng-container *ngIf="item.keyName === 'cp_bank'; else defaultOption">
+                        <div>
+                          <div>{{ option.name }}</div>
+                          <div class="text-muted small">A/C: {{ option.accountNo }}</div>
+                          <div class="text-muted small">PAN: {{ option.pan_no }}</div>
+                        </div>
+                      </ng-container>
+                      <ng-template #defaultOption>
+                        {{ option.name }}
+                      </ng-template>
+                    </mat-option>
+                  </mat-select>
+
+                  <input *ngSwitchCase="'dateDuration'" class="form-control rounded p-2 shadow-sm" ngxDaterangepickerMd
+                    [startKey]="'startDate'" [endKey]="'endDate'" [formControlName]="item.keyName"
+                    placeholder="Select Date Range" [showClearButton]="true" [autoApply]="true"
+                    [linkedCalendars]="false" [locale]="{ format: 'DD/MM/YYYY' }"
+                    (input)="sanitizeInput($event, item.keyName)" [isInvalidDate]="isInvalidDate" />
+                  <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm" [max]="maxDate"
+                    [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                    (input)="sanitizeInput($event, item.keyName)" />
+
+                  <input *ngSwitchCase="'file'" class="form-control-file" [formControlName]="item.keyName" type="file"
+                    (change)="UploadDocss($event, item.keyName, 'regular')" />
+
+                  <!-- Input Field -->
+                  <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                    [formControlName]="item.keyName"
+                    [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                    [readonly]="item.isDisabled" (input)="onPayOutChange($event, item.keyName)" />
+                  <div *ngIf="form_I.get('yourFieldName')?.errors?.['invalidPattern']">
+                    Invalid input pattern.
+                  </div>
+                </ng-container>
+
+              </div>
+            </ng-container>
+            <ng-container *ngFor="let item of remarkField; let i = index">
+              <div *ngIf="item.inputType !== 'file'" class="form-group col-md-6">
+                <label class="font-weight-bold">
+                  {{ item.label }}
+                  <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                </label>
+
+                <ng-container [ngSwitch]="item.inputType">
+                  <!-- Dropdown -->
+                  <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                    (selectionChange)="getOptionChange($event, item.keyName)">
+                    <mat-option style="background-color: #fff">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                        (ngModelChange)="searchBank($event, item.keyName)"></ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let option of item.option | search: searchTxt" [value]="option">
+                      <ng-container *ngIf="item.keyName === 'cp_bank'; else defaultOption">
+                        <div>
+                          <div>{{ option.name }}</div>
+                          <div class="text-muted small">A/C: {{ option.accountNo }}</div>
+                          <div class="text-muted small">PAN: {{ option.pan_no }}</div>
+                        </div>
+                      </ng-container>
+                      <ng-template #defaultOption>
+                        {{ option.name }}
+                      </ng-template>
+                    </mat-option>
+                  </mat-select>
+
+                  <input *ngSwitchCase="'dateDuration'" class="form-control rounded p-2 shadow-sm" ngxDaterangepickerMd
+                    [startKey]="'startDate'" [endKey]="'endDate'" [formControlName]="item.keyName"
+                    placeholder="Select Date Range" [showClearButton]="true" [autoApply]="true"
+                    [linkedCalendars]="false" [locale]="{ format: 'DD/MM/YYYY' }"
+                    (input)="sanitizeInput($event, item.keyName)" [isInvalidDate]="isInvalidDate" />
+
+                  <input *ngSwitchCase="'date'" type="date" class="form-control rounded p-2 shadow-sm" [max]="maxDate"
+                    [formControlName]="item.keyName" [placeholder]="item.label" [readonly]="item.isDisabled"
+                    (input)="sanitizeInput($event, item.keyName)" />
+
+                  <input *ngSwitchCase="'file'" class="form-control-file" [formControlName]="item.keyName" type="file"
+                    (change)="UploadDocss($event, item.keyName, 'regular')" />
+
+                  <!-- Input Field -->
+                  <input *ngSwitchDefault type="text" class="form-control rounded p-2 shadow-sm"
+                    [formControlName]="item.keyName"
+                    [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                    [readonly]="item.isDisabled" (input)="onPayOutChange($event, item.keyName)" />
+                  <div *ngIf="form_I.get('yourFieldName')?.errors?.['invalidPattern']">
+                    Invalid input pattern.
+                  </div>
+                </ng-container>
+
+              </div>
+            </ng-container>
+          </div>
+          <div class="row">
+            <ng-container *ngFor="let item of fieldArr">
+              <div *ngIf="item.inputType == 'file'" class="form-group col-md-6">
+                <label class="font-weight-bold">
+                  {{ item.label }}
+                  <span class="text-danger" *ngIf="item.isMandatory">*</span>
+                </label>
+
+                <ng-container [ngSwitch]="item.inputType">
+                  <input *ngSwitchCase="'file'" class="form-control-file" [formControlName]="item.keyName" type="file"
+                    (change)="UploadDocss($event, item.keyName, 'regular')" />
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <!-- Drawer Footer Buttons -->
+        <div class="drawer-footer mt-4 d-flex justify-content-end">
+          <button type="button" class="btn btn-secondary btn-sm mx-2" (click)="close()">
+            <i class="fa fa-times"></i> Cancel
+          </button>
+          <button type="submit" class="btn btn-primary btn-sm">
+            <i class="fa fa-check"></i> {{ isEdit ? 'Update' : 'Submit' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

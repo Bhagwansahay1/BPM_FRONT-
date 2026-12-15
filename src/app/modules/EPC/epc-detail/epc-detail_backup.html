@@ -1,0 +1,92 @@
+<div class="right_col" role="main">
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <div class="x_panel">
+      <div class="x_title">
+        <h2>Easy Policy Creation</h2>
+
+        <div class="title_right" style="text-align: right">
+          <div class="col-md-11 col-sm-11 col-xs-12">
+            <button routerLink="/epc/leads" class="btn btn-info" type="button">
+              Back <i class="fa fa-reply"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="clearfix"></div>
+      </div>
+      <div style="padding: 20px">
+        <table class="table">
+          <thead>
+            <tr>
+              <th colspan="5">Customer Details</th>
+            </tr>
+            <tr>
+              <th>Customer Name</th>
+              <th>Customer Mobile Number</th>
+              <th>Customer Email ID</th>
+            </tr>
+            <tr>
+              <td>{{ row.customer_name }}</td>
+              <td>{{ row.customer_mobile_number }}</td>
+              <td>{{ row.customer_email }}</td>
+            </tr>
+
+            <tr>
+              <th colspan="5">Vehicle Details</th>
+            </tr>
+
+            <tr>
+              <!-- <th>Sr.No</th> -->
+              <th>Document Name</th>
+              <th>View Document</th>
+              <th></th>
+              <th></th>
+            </tr>
+            <tr *ngFor="let doc of updateOtherDocs">
+              <td *ngIf="doc.doc_name == 'invoice'">{{ doc.doc_name }}</td>
+              <td>
+                <a
+                  *ngIf="doc.doc_name == 'invoice'"
+                  href="javascript:void(0)"
+                  (click)="openDecryptedLink(doc.doc_link)"
+                  >Click to view</a
+                >
+              </td>
+              <td></td>
+              <td></td>
+            </tr>
+
+            <tr>
+              <th colspan="5">KYC Details</th>
+            </tr>
+
+            <tr>
+              <!-- <th>Sr.No</th> -->
+              <th>Document Name</th>
+              <th>View Document</th>
+              <th></th>
+              <th></th>
+            </tr>
+            <tr *ngFor="let doc of updateOtherDocs">
+              <td *ngIf="doc.doc_name != 'invoice'">{{ doc.doc_name }}</td>
+              <td>
+                <a
+                  *ngIf="doc.doc_name != 'invoice'"
+                  href="javascript:void(0)"
+                  (click)="openDecryptedLink(doc.doc_link)"
+                  >Click to view</a
+                >
+              </td>
+              <td></td>
+              <td></td>
+            </tr>
+
+            <tr *ngIf="row.documents?.length == 0">
+              <td colspan="5" align="center">No documents available !</td>
+            </tr>
+          </thead>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

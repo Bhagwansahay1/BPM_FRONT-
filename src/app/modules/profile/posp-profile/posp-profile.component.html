@@ -1,0 +1,239 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+
+    
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2>POSP Profile</h2>
+             
+            <div class="clearfix"></div>
+          </div>
+          <div class="x_content">
+            <div class="col-md-3 col-sm-3 col-xs-12 profile_left">
+              <div class="profile_img">
+                <div id="crop-avatar">
+                  <!-- Current avatar -->
+                  <img class="img-responsive avatar-view" src="{{row.documents['photo']}}" alt="Avatar" title="Change the avatar">
+                </div>
+              </div>
+              <h4>{{row.name}}</h4>
+
+              <ul class="list-unstyled user_data">
+
+                <li>
+                  <i class="fa fa-user user-profile-icon"></i> {{row.username}}
+                </li>
+
+                <li><i class="fa fa-map-marker user-profile-icon"></i> {{row.address_line_1}}
+                </li>
+
+                <li *ngIf="row.qualification!='' && row.qualification!=null">
+                  <i class="fa fa-briefcase user-profile-icon"></i> {{row.qualification}}
+                </li>
+
+                <li class="m-top-xs">
+                  <i class="fa fa-envelope user-profile-icon"></i>
+                  <a href="mailto:{{row.email}}" title="Click to compose mail"> {{row.email}}</a>
+                </li>
+              </ul>
+
+              <a (click)="DownloadCertificate()" class="btn btn-success">
+                <i class="fa fa-download m-right-xs"></i> Download Certificate
+              </a>
+              <br />
+
+            
+
+            </div>
+            <div class="col-md-9 col-sm-9 col-xs-12">
+
+               
+
+              <div class="" role="tabpanel" data-example-id="togglable-tabs">
+                <ul id="myTab" class="nav nav-tabs bar_tabs" role="tablist">
+                  
+                  <li role="presentation" class=""><a href="#tab_content2" role="tab" id="profile-tab" data-toggle="tab" aria-expanded="false">Personal Details</a>
+                  </li>
+                  <li role="presentation" class=""><a href="#tab_content3" role="tab" id="profile-tab2" data-toggle="tab" aria-expanded="false">Bank Details</a>
+                  </li>
+
+                  <li role="presentation" class=""><a href="#tab_content4" role="tab" id="profile-tab3" data-toggle="tab" aria-expanded="false">Documents</a>
+                  </li>
+
+                </ul>
+                <div id="myTabContent" class="tab-content">
+                
+                  <div role="tabpanel" class="tab-pane fade active in" id="tab_content2" aria-labelledby="profile-tab">
+
+                    <!-- start user projects -->
+                    <table class="data table table-striped no-margin">
+                      <thead>
+                        <tr>
+                          <th>Name</th>
+                          <th>{{row.name}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Email</th>
+                          <th>{{row.email}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Mobile No.</th>
+                          <th>{{row.mobile_no}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Date Of Birth</th>
+                          <th>{{row.dob}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Gender</th>
+                          <th>{{row.gender}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        
+
+                        <tr>
+                          <th>Address Line 1</th>
+                          <th>{{row.address_line_1}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+
+                        <tr>
+                          <th>Address Line 2</th>
+                          <th>{{row.address_line_2}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+
+
+                        <tr>
+                          <th>Address Line 3</th>
+                          <th>{{row.address_line_3}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+
+                      </thead>
+                      
+                    </table>
+                    <!-- end user projects -->
+
+                  </div>
+                  <div role="tabpanel" class="tab-pane fade" id="tab_content3" aria-labelledby="profile-tab">
+                    
+                    <table class="data table table-striped no-margin">
+                      <thead>
+                        <tr>
+                          <th>Bank Name</th>
+                          <th>{{row['bank']['branch_name']}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Branch Name</th>
+                          <th></th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Account Type</th>
+                          <th>{{row['bank']['account_type']}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Account No.</th>
+                          <th>{{row['bank']['account_no']}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>IFSC Code</th>
+                          <th>{{row['bank']['ifsc_code']}}</th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+
+                      </thead>
+                      
+                    </table>
+
+                  </div>
+
+                  <div role="tabpanel" class="tab-pane fade" id="tab_content4" aria-labelledby="profile-tab">
+                    
+                    <table class="data table table-striped no-margin">
+                      <thead>
+                        <tr>
+                          <th>Pancard No</th>
+                          <th>{{row.pancard_no}}</th>
+                          <th><a href="{{row.documents['pan_image']}}" target="_blank">View</a></th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Aadhar card No</th>
+                          <th>{{row.aadhar_no}}</th>
+                          <th><a href="{{row.documents['aadhar_front']}}" target="_blank">View</a></th>
+                          <th><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <tr>
+                          <th>Photo</th>
+                          <th><a href="{{row.documents['photo']}}" target="_blank">View</a></th>
+                          <th colspan="2"><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        <!-- <tr>
+                          <th>Signature</th>
+                          <th><a href="{{row.documents['photo']}}" target="_blank">View</a></th>
+                          <th colspan="2"><i class="fa fa-edit"></i></th>
+                        </tr> -->
+
+
+                        <tr>
+                          <th>10th/12th/Graduation</th>
+                          <th><a href="{{row.documents['marksheet']}}" target="_blank">View</a></th>
+                          <th colspan="2"><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                       
+                        <tr>
+                          <th>Cheque Copy</th>
+                          <th><a href="{{row.documents['Cheque']}}" target="_blank">View</a></th>
+                          <th colspan="2"><i class="fa fa-edit"></i></th>
+                        </tr>
+
+                        
+
+
+                      </thead>
+                      
+                    </table>
+
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

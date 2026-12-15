@@ -1,0 +1,55 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Exam Result</h2>
+ 
+                <div class="clearfix"></div>
+              </div>
+
+         
+              
+              <div class="x_content">
+
+                <div class="row">
+
+                    <div *ngIf="exam_status=='Failed'" class="col-md-12 col-sm-12 col-xs-12" style="text-align: center;">
+                        We're regret to inform you that you didn't pass the POSP Exam. 
+                        Please review your results and check out our helpful resources. 
+                        <br>You can try again by clicking <b><a routerLink="/exam/start">Re-Attempt</a></b>.
+                    </div>
+
+
+                    <div *ngIf="exam_status=='Pass'" class="col-md-12 col-sm-12 col-xs-12" style="text-align: center;">
+                        <p>We are thrilled to inform you that you have successfully passed the POSP Exam! 
+                            Your hard work and dedication have paid off. Here are your details:</p>
+                        
+                            <p>POSP Certificate Number: {{certificate_no}}</p>
+
+                            <p>You can download your official certificate by clicking <b><a href="javascript:void()" (click)="DownloadCertificate()">Download Certificate</a></b>.
+                                <br> 
+                                Keep this certificate safe as it is a testament to your accomplishment and will be essential for your professional journey.</p>
+                    </div>
+                    
+                     
+
+                </div>
+                
+  
+              </div>
+
+              
+
+
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  

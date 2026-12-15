@@ -1,0 +1,427 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="urlPath == 'all-leads'">All Leads</h2>
+            <!-- <h2 *ngIf="urlPath == 'pending-doc'">
+              Document Pending
+            </h2>
+            <h2 *ngIf="urlPath == 'raised-to-insurer'">
+              Raised with Insurer
+            </h2>
+            <h2 *ngIf="urlPath == 'rejected'">
+              Rejected Endorsement
+            </h2>
+            <h2 *ngIf="urlPath == 'endorsed'">Endorsement Done</h2>
+            <h2 *ngIf="urlPath == 'pending-payment'">
+              Pending Payment
+            </h2> -->
+
+            <div class="title_right" style="text-align: right">
+              <div
+                class="col-md-11 col-sm-11 col-xs-12"
+                class="example-sidenav-content"
+              >
+                <lyte-button
+                  class="ignite-btn-add header-btn"
+                  lt-prop-appearance="primary"
+                  data-zcqa="listviewInquiriesCreateBtn"
+                  click="lyte-button => check(event) ; zt-view-header => openCreateModalForMod(oCurrentModMeta)"
+                  mousedown="lyte-button => check(event)"
+                  final-style
+                  final-class="lyte-button lytePrimaryBtn"
+                  lyte-rendered
+                >
+                <!-- <button
+                (click)="AddNew()"
+                class="btn btn-info"
+                type="button"
+              >
+                Add New <i class="fa fa-plus"></i>
+              </button> -->
+                </lyte-button>
+
+                <button
+                  (click)="IsFilterOpen()"
+                  class="btn btn-info"
+                  type="button"
+                >
+                  Filter's <i *ngIf="IsOpen == 0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen == 1" class="fa fa-minus"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+                    <form
+            *ngIf="IsOpen == 1"
+            [formGroup]="searchForm"
+            (ngSubmit)="search()"
+          >
+            <div class="row">
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id">Employee </label>
+                  <mat-select
+                    (selectionChange)="getAgents($event)"
+                    [multiple]="true"
+                    class="form-control"
+                    formControlName="rm_id"
+                  >
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search
+                        [(ngModel)]="searchTxt"
+                        [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search"
+                        noEntriesFoundLabel="No matching data found"
+                      >
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option
+                      *ngFor="let r of filterAr['rm'] | search: searchTxt"
+                      [value]="r.id"
+                    >
+                      {{ r.name + ' ' + '(' + r.username + ')' }}
+                    </mat-option>
+                  </mat-select>
+
+                  <!-- <div *ngIf="isSubmitted_I && formControls['rm_id'].errors" class="ValidationError">
+                          <div *ngIf="formControls['rm_id'].errors['required']">RM is required.</div>
+                      </div> -->
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id"
+                    >Partner
+                    <!--<span class="required">*</span>-->
+                  </label>
+                  <mat-select
+                    class="form-control"
+                    formControlName="dealer_id"
+                    [multiple]="true"
+                  >
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search
+                        [(ngModel)]="searchTxt"
+                        [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search"
+                        noEntriesFoundLabel="No matching data found"
+                      >
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option
+                      *ngFor="let r of filterAr['agents'] | search: searchTxt"
+                      [value]="r.id"
+                    >
+                      {{ r.name + ' ' + '(' + r.username + ')' }}
+                    </mat-option>
+                  </mat-select>
+                  <!-- <div *ngIf="isSubmitted_I && formControls['agent_id'].errors" class="ValidationError">
+                          <div *ngIf="formControls['agent_id'].errors['required']">Partner is required.</div>
+                      </div> -->
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <label class="control-label" for="label_id">Status</label>
+                <select
+                  class="form-control"
+                  formControlName="status"
+                  name="status"
+                >
+                  <option disabled="" selected value="">---Select---</option>
+                  <option
+                    *ngFor="let item of filterAr"
+                    [value]="item"
+                  >
+                    {{ item }}
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 10px">
+              
+
+              <div class="col-sm-3">
+                <label class="control-label" for="label_id"
+                  >Date or Date-Range</label
+                >
+
+                <mat-date-range-input
+                  class="form-control"
+                  [rangePicker]="picker"
+                  [max]="maxDate"
+                >
+                  <input
+                    formControlName="start_date"
+                    matStartDate
+                    placeholder="Start date"
+                    (input)="onDateInput($event, 'start_date')"
+                  />
+                  <input
+                    formControlName="end_date"
+                    matEndDate
+                    placeholder="End date"
+                    (input)="onDateInput($event, 'end_date')"
+                  />
+                </mat-date-range-input>
+                <mat-datepicker-toggle
+                  matIconSuffix
+                  [for]="picker"
+                ></mat-datepicker-toggle>
+                <mat-date-range-picker
+                  #picker
+                  [max]="maxDate"
+                ></mat-date-range-picker>
+
+                <div
+                  *ngIf="isSubmitted && formControls['start_date'].errors"
+                  class="ValidationError"
+                >
+                  <div *ngIf="formControls['start_date'].errors['required']">
+                    Date or Date-Range is required.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-3" style="margin-top: 30px">
+                <input type="submit" value="Search" class="btn btn-primary" />
+
+                <input
+                  *ngIf="Is_Export == 1"
+                  type="button"
+                  (click)="ExcelExport()"
+                  value="Export"
+                  class="btn btn-info"
+                />
+
+                <input
+                  type="button"
+                  (click)="ClearSearch()"
+                  value="Reset"
+                  class="btn btn-danger"
+                />
+              </div>
+
+              <!-- <hr style="width: 100%;"> -->
+            </div>
+          </form>
+
+
+          <!-- Admin & Employee Table -->
+          <div
+            *ngIf="user_type == 3 || user_type == 1"
+            class="x_content table-responsive"
+          >
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Lead Id</th>
+                  <th>Policy Number</th>
+                  <th>Current Status</th>
+                  <th>Assigned To</th>
+                  <th>RM Name</th>
+                  <th>Dealer Name</th>
+                  <th>Product</th>
+                  <th>Endorsement Type</th>
+                  <th>Customer Name</th>
+                  <th>Raised By</th>
+                  <th>Last Modified By</th>
+                  <th>Rule Creation D&T</th>
+                  <th>Last Modified D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px">
+                    <!-- <a
+                      href="javascript:void(0);"
+                      (click)="Edit(row)" 
+                      ><span class="label label-primary">Edit</span></a
+                    > -->
+                    <a
+                      href="javascript:void(0);"
+                      routerLink="/endorsement/{{url_type}}/detail/{{ row.id }}"
+                      ><span class="label label-info">Details</span></a
+                    >
+                    <a
+                    *ngIf="!row.assigned_to && row.isQCManager"
+                    href="javascript:void(0);"
+                    (click)="Assign(row)"
+                    ><span class="label label-success">Assign</span></a
+                  >
+                  <a
+                    *ngIf="row.assigned_to && row.isQCManager"
+                    href="javascript:void(0);"
+                    (click)="UnAssign(row)"
+                    ><span class="label label-danger">Un-Assign</span></a
+                  >
+                    <!-- <a
+                    *ngIf="row.status == 'Pending Payment' || row.status == 'Payment Done'"
+                      href="javascript:void(0)"
+                      routerLink="/endorsement/{{url_type}}/action/{{ row.id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    > -->
+
+                    <!-- <a
+                    *ngIf="row.status == 'Pending Payment'"
+                    (click)="openDecryptedLink(row.payment_link)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Pay Now</span></a
+                    >
+                    <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.policy_number }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.emp_name }}</td>
+                  <td>{{ row.rm_cp_name }}</td>
+                  <td>{{ row.dealer_name }}</td>
+                  <td>{{ row.product }}</td>
+                  <td>{{ row.endorsement_type }}</td>
+                  <td>{{ row.customer_name }}</td>
+                  <td>{{ row.created_by_name }}</td>
+                  <td>{{ row.last_Modified_By }}</td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <!-- CP Table -->
+          <div
+            *ngIf="user_type == 4"
+            class="x_content table-responsive"
+          >
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No</th>
+                  <th>Action</th>
+                  <th>Lead Id</th>
+                  <th>Policy Number</th>
+                  <th>Current Status</th>
+                  <th>Assigned To</th>
+                  <th>RM Name</th>
+                  <th>Product</th>
+                  <th>Endorsement Type</th>
+                  <th>Customer Name</th>
+                  <th>Raised By</th>
+                  <th>Rule Creation D&T</th>
+                  <th>Last Modified D&T</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{ row.SrNo }}.</td>
+                  <td style="display: flex; gap: 10px">
+                    <!-- <a href="javascript:void(0);" (click)="Edit(row)"
+                      ><span class="label label-primary">Edit</span></a
+                    > -->
+                    <a
+                      href="javascript:void(0);"
+                      routerLink="/endorsement/{{url_type}}/detail/{{ row.id }}"
+                      ><span class="label label-info">Details</span></a
+                    >
+                    <a
+                    *ngIf="!row.assigned_to && row.isQCManager"
+                    href="javascript:void(0);"
+                    (click)="Assign(row)"
+                    ><span class="label label-success">Assign</span></a
+                  >
+                  <a
+                    *ngIf="row.assigned_to && row.isQCManager"
+                    href="javascript:void(0);"
+                    (click)="UnAssign(row)"
+                    ><span class="label label-danger">Un-Assign</span></a
+                  >
+                    <!-- <a
+                      *ngIf="row.status != 'Lead Assigned'"
+                      href="javascript:void(0);"
+                      (click)="AssignMe(row)"
+                      ><span class="label label-warning">Assign To Me</span></a
+                    >&nbsp;
+                    <span
+                      *ngIf="row.status === 'Lead Assigned'"
+                      class="label label-success"
+                      >Assigned</span
+                    >
+                    <a
+                    *ngIf="row.status === 'Lead Assigned'"
+                      href="javascript:void(0)"
+                      routerLink="/endorsement/{{url_type}}/action/{{ row.id }}"
+                    >
+                      <span class="label label-default">Action</span> </a
+                    > -->
+                    <!-- <a
+                      href="javascript:void(0);"
+                      routerLink="/epc/leads/detail/{{ row.lead_id }}"
+                      ><span class="label label-info">Details</span></a
+                    > -->
+                    <!-- <a
+                    *ngIf="row.status == 'Pending Payment'"
+                    (click)="openDecryptedLink(row.payment_link)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Pay Now</span></a
+                    >
+                    <a
+                    *ngIf="row.status == 'Policy Issued' && row.policy_doc != ''"
+                    (click)="openDecryptedLink(row.policy_doc)"
+                      href="javascript:void(0);"
+                      ><span class="label label-info">Policy Doc</span></a
+                    > -->
+                  </td>
+                  <td>{{ row.id }}</td>
+                  <td>{{ row.policy_number }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.emp_name }}</td>
+                  <td>{{ row.rm_cp_name }}</td>
+                  <td>{{ row.product }}</td>
+                  <td>{{ row.endorsement_type }}</td>
+                  <td>{{ row.customer_name }}</td>
+                  <td>{{ row.created_by_name }}</td>
+                  <td>{{ row.createdAt }}</td>
+                  <td>{{ row.updatedAt }}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

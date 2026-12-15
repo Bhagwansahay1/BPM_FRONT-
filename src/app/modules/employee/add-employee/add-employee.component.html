@@ -1,0 +1,974 @@
+<div class="x_content">
+  <div class="box-tools pull-right">
+    <!-- <button class="btn btn-danger" (click)="CloseModel()">Cancel</button> -->
+    <button type="button" (click)="CloseModel()" class="btn btn-box-tool">
+      Close <i style="color: red" class="fa fa-remove"></i>
+    </button>
+  </div>
+
+  <div *ngIf="type == 'add'" id="wizard" class="form_wizard wizard_horizontal">
+    <ul class="wizard_steps">
+      <li>
+        <a [ngClass]="stepDoneI == 1 ? 'done' : ''" href="javascript:void(0);">
+          <span class="step_no">1</span>
+          <span class="step_descr">
+            Step 1<br />
+            <small>Personal Details</small>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a [ngClass]="stepDoneII == 1 ? 'done' : ''" href="javascript:void(0);">
+          <span class="step_no">2</span>
+          <span class="step_descr">
+            Step 2<br />
+            <small>Mapping Details</small>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a [ngClass]="stepDoneIII == 1 ? 'done' : ''" href="javascript:void(0);">
+          <span class="step_no">3</span>
+          <span class="step_descr">
+            Step 3<br />
+            <small>Experience Details</small>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a [ngClass]="stepDoneIV == 1 ? 'done' : ''" href="javascript:void(0);">
+          <span class="step_no">4</span>
+          <span class="step_descr">
+            Step 4<br />
+            <small>Document Details</small>
+          </span>
+        </a>
+      </li>
+      <!-- <li>
+        <a href="javascript:void(0);">
+            <span class="step_no">5</span>
+            <span class="step_descr"> Step 5<br /> <small>Final Details</small> </span>
+        </a>
+        </li> -->
+    </ul>
+
+    <div *ngIf="stepI == 1" id="step-1">
+      <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+        <div class="row">
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="Employee_id">Employee Id <span class="astrik">*</span>
+              </label>
+              <input disabled type="text" value="{{ row.emp_id }}" id="Employee_id" class="form-control" />
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="name">Full Name <span class="astrik">*</span> </label>
+              <input type="text" id="name" class="form-control" formControlName="name" name="name"
+                (input)="sanitizeInput($event, 'name')" />
+              <div *ngIf="isSubmitted_I && formControls['name'].errors" class="ValidationError">
+                <div *ngFor="let error of getErrorMessages('name')">
+                  {{ error }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="dob">Date Of Birth <span class="astrik">*</span>
+              </label>
+              <input type="date" id="dob" class="form-control" formControlName="dob" name="dob" [max]="minDate"
+                (input)="sanitizeInput($event, 'dob')" />
+              <div *ngIf="formControls['dob'].errors && (formControls['dob'].touched || isSubmitted_I)"
+                class="ValidationError">
+                <div *ngIf="formControls['dob'].errors['required']">Date Of Birth is required.</div>
+                <div *ngIf="formControls['dob'].errors['invalidDate']">Invalid Date of Birth. Please select a valid
+                  date.</div>
+              </div>
+              <!-- <div *ngIf="isSubmitted_I && formControls['dob'].errors" class="ValidationError">
+                <div *ngIf="formControls['dob'].errors['required']">
+                  Date Of Birth is required.
+                </div>
+                <div *ngIf="formControls['dob'].errors['invalidDate']">Invalid Date of Birth. Please select a valid date.</div>
+              </div> -->
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label>Gender <span class="astrik">*</span></label>
+              <select formControlName="gender" name="gender" class="form-control">
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+              <div *ngIf="isSubmitted_I && formControls['gender'].errors" class="ValidationError">
+                <div *ngIf="formControls['gender'].errors['required']">
+                  gender is required.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="mobile_no">Mobile No <span class="astrik">*</span>
+              </label>
+              <input type="text" id="mobile_no" maxlength="10" Onlynumber class="form-control"
+                formControlName="mobile_no" name="mobile_no" (input)="sanitizeInput($event, 'mobile_no')" />
+              <div *ngIf="isSubmitted_I && formControls['mobile_no'].errors" class="ValidationError">
+                <div *ngIf="formControls['mobile_no'].errors['required']">
+                  Mobile No is required.
+                </div>
+                <div *ngIf="formControls['mobile_no'].errors['pattern']">
+                  Please enter vaild mobile no!
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="email">Email <span class="astrik">*</span> </label>
+              <input type="text" id="email" smallLetter class="form-control" formControlName="email" name="email"
+                maxlength="50" (input)="sanitizeInput($event, 'email')" />
+              <div *ngIf="isSubmitted_I && formControls['email'].errors" class="ValidationError">
+                <div *ngIf="formControls['email'].errors['required']">
+                  email is required.
+                </div>
+                <div *ngIf="formControls['email'].errors['pattern']">
+                  Please enter vaild email!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="aadhar_no">Aadhar No. <span class="astrik">*</span>
+              </label>
+              <input type="text" id="aadhar_no" maxlength="12" Onlynumber class="form-control"
+                formControlName="aadhar_no" name="aadhar_no" />
+              <div *ngIf="isSubmitted_I && formControls['aadhar_no'].errors" class="ValidationError">
+                <div *ngIf="formControls['aadhar_no'].errors['required']">
+                  Aadhar No. is required.
+                </div>
+                <div *ngIf="formControls['aadhar_no'].errors['pattern']">
+                  Please enter vaild Aadhar no.!
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="pan_no">Pan No. <span class="astrik">*</span> </label>
+              <input type="text" id="pan_no" Camalcase class="form-control" formControlName="pan_no" name="pan_no"
+                (input)="sanitizeInput($event, 'pan_no')" />
+              <div *ngIf="isSubmitted_I && formControls['pan_no'].errors" class="ValidationError">
+                <div *ngIf="formControls['pan_no'].errors['required']">
+                  Pan No. is required.
+                </div>
+                <div *ngIf="formControls['pan_no'].errors['pattern']">
+                  Please enter vaild Pan no.!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label>Blood Group <span class="astrik">*</span></label>
+              <select formControlName="blood_group" name="blood_group" class="form-control">
+                <option *ngFor="let row of bloodGroupAr" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_I && formControls['blood_group'].errors" class="ValidationError">
+                <div *ngIf="formControls['blood_group'].errors['required']">
+                  gender is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="emergency_contact_no">Emergency Contact No <span class="astrik">*</span>
+              </label>
+              <input type="text" maxlength="10" Onlynumber id="emergency_contact_no" class="form-control"
+                formControlName="emergency_contact_no" name="emergency_contact_no"
+                (input)="sanitizeInput($event, 'emergency_contact_no')" />
+              <div *ngIf="
+                  isSubmitted_I && formControls['emergency_contact_no'].errors
+                " class="ValidationError">
+                <div *ngIf="formControls['emergency_contact_no'].errors['required']">
+                  Emergency Contact No is required.
+                </div>
+                <div *ngIf="formControls['emergency_contact_no'].errors['pattern']">
+                  Please enter vaild Contact no.!
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="father_name">Father's Name <span class="astrik">*</span>
+              </label>
+              <input type="text" id="father_name" class="form-control" formControlName="father_name" name="father_name"
+                (input)="sanitizeInput($event, 'father_name')" />
+              <div *ngIf="isSubmitted_I && formControls['father_name'].errors" class="ValidationError">
+                <div *ngFor="let error of getErrorMessages('name')">
+                  {{ error }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="doj">Date Of Joining <span class="astrik">*</span>
+              </label>
+              <input type="date" id="doj" class="form-control" formControlName="doj" name="doj" [max]="maxDate" />
+              <div *ngIf="isSubmitted_I && formControls['doj'].errors" class="ValidationError">
+                <div *ngIf="formControls['doj'].errors['required']">
+                  Date Of Joining is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            <div class="form-group">
+              <label for="address">Address Line 1 <span class="astrik">*</span>
+              </label>
+              <input type="text" id="address" class="form-control" formControlName="address_line_1"
+                name="address_line_1" (input)="sanitizeInput($event, 'address_line_1')" />
+              <div *ngIf="isSubmitted_I && formControls['address_line_1'].errors" class="ValidationError">
+                <div *ngFor="let error of getErrorMessages('name')">
+                  {{ error }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-sm-6 col-xs-12">
+            <div class="form-group">
+              <label for="address_line_2">Address Line 2 <span class="astrik">*</span>
+              </label>
+              <input type="text" id="address_line_2" class="form-control" formControlName="address_line_2"
+                name="address_line_2" (input)="sanitizeInput($event, 'address_line_2')" />
+              <div *ngIf="isSubmitted_I && formControls['address_line_2'].errors" class="ValidationError">
+                <div *ngFor="let error of getErrorMessages('name')">
+                  {{ error }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="State">State <span class="astrik">*</span> </label>
+
+              <mat-select (selectionChange)="getDistrict($event.value)" class="form-control" formControlName="state_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search" (input)="sanitizeInput($event, 'state')"
+                    noEntriesFoundLabel="No matching data found">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let r of statesAr | search: searchTxt" [value]="r.stateId">
+                  {{ r.state }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_I && formControls['state_id'].errors" class="ValidationError">
+                <div *ngIf="formControls['state_id'].errors['required']">
+                  State is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="State">District <span class="astrik">*</span> </label>
+              <mat-select (selectionChange)="getCity($event.value)" class="form-control" formControlName="district_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search" (input)="sanitizeInput($event, 'District')"
+                    noEntriesFoundLabel="No matching data found"></ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let r of districtAr | search: searchTxt" [value]="r.districtId">
+                  {{ r.District }}
+                </mat-option>
+              </mat-select>
+              <div *ngIf="isSubmitted_I && formControls['district_id'].errors" class="ValidationError">
+                <div *ngIf="formControls['district_id'].errors['required']">
+                  district is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="State">City <span class="astrik">*</span> </label>
+              <mat-select (selectionChange)="getPincode($event.value)" class="form-control" formControlName="city_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search" (input)="sanitizeInput($event, 'City')"
+                    noEntriesFoundLabel="No matching data found"></ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let r of cityAr | search: searchTxt" [value]="r.cityId">
+                  {{ r.City }}
+                </mat-option>
+              </mat-select>
+              <div *ngIf="isSubmitted_I && formControls['city_id'].errors" class="ValidationError">
+                <div *ngIf="formControls['city_id'].errors['required']">
+                  city is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="pincode">Pincode <span class="astrik">*</span>
+              </label>
+              <!-- <input type="text" id="pincode" class="form-control" formControlName="pincode" name="pincode"  /> -->
+
+              <mat-select class="form-control" formControlName="pincode">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search" (input)="sanitizeInput($event,'Pin_Code')"
+                    noEntriesFoundLabel="No matching data found"></ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let r of pincodeAr | search: searchTxt" [value]="r.Pin_Code">
+                  {{ r.Pin_Code }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_I && formControls['pincode'].errors" class="ValidationError">
+                <div *ngIf="formControls['pincode'].errors['required']">
+                  pincode is required.
+                </div>
+                <div *ngIf="formControls['pincode'].errors['pattern']">
+                  Please enter vaild pincode!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+            <button type="submit" class="btn btn-primary">Next</button>
+            <!--<button class="btn btn-danger" (click)="CloseModel()">Cancel</button>-->
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="stepII == 1" id="step-2">
+      <form [formGroup]="form_II" (ngSubmit)="submitForm2()" class="">
+        <div class="row">
+
+          <!-- Designation -->
+          <!-- <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="designation_id">Designation <span class="astrik">*</span>
+              </label>
+              <select id="designation_id" class="form-control" formControlName="designation_id" name="designation_id">
+                <option value="" selected disabled>--select--</option>
+                <option *ngFor="let row of designationArr" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_II && fc_2['designation_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['designation_id'].errors['required']">
+                  Designation is required.
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="designation_id">Designation <span class="astrik">*</span> </label>
+
+              <mat-select class="form-control" formControlName="designation_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search"
+                    noEntriesFoundLabel="No matching data found">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let row of designationArr | search: searchTxt" [value]="row.id">
+                  {{ row.name }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_II && fc_2['designation_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['designation_id'].errors['required']">
+                  Designation is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Vertical -->
+          <!-- <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="vertical_id">Department Name <span class="astrik">*</span>
+              </label>
+              <select (change)="getEmployees($event)" id="vertical_id" class="form-control"
+                formControlName="vertical_id" name="vertical_id">
+                <option value="" selected disabled>--select--</option>
+                <option *ngFor="let row of verticalArr" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_II && fc_2['vertical_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['vertical_id'].errors['required']">
+                  Department Name is required.
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="vertical_id">Department <span class="astrik">*</span> </label>
+
+              <mat-select class="form-control" formControlName="vertical_id" (selectionChange)="getEmployees($event)">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search"
+                    noEntriesFoundLabel="No matching data found">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let row of verticalArr | search: searchTxt" [value]="row.id">
+                  {{ row.name }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_II && fc_2['vertical_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['vertical_id'].errors['required']">
+                  Department is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Reporting Manager -->
+          <!-- <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="rm_id">Reporting Manager <span class="astrik">*</span>
+              </label>
+              <select id="rm_id" class="form-control" formControlName="rm_id" name="rm_id">
+                <option value="" selected disabled>--select--</option>
+                <option value="0">NA</option>
+                <option *ngFor="let row of rm_users" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_II && fc_2['rm_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['rm_id'].errors['required']">
+                  Reporting Manager is required.
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="rm_id">Reporting Manager <span class="astrik">*</span> </label>
+
+              <mat-select class="form-control" formControlName="rm_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search"
+                    noEntriesFoundLabel="No matching data found">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let row of rm_users | search: searchTxt" [value]="row.id">
+                  {{ row.name }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_II && fc_2['rm_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['rm_id'].errors['required']">
+                  Reporting Manager is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Zone -->
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="zone_id">Zone <span class="astrik">*</span> </label>
+              <mat-select [multiple]="true" class="form-control" formControlName="zone_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                    placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                    (input)="sanitizeInput($event, 'zone_id')">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let r of zoneArr | search : searchTxt" value="{{ r.id }}">
+                  {{ r.zone }}
+                </mat-option>
+              </mat-select>
+              <div *ngIf="isSubmitted_II && fc_2['zone_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['zone_id'].errors['required']">
+                  Zone is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Branch -->
+          <!-- <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="branch_id">Branch <span class="astrik">*</span>
+              </label>
+              <select id="branch_id" class="form-control" formControlName="branch_id" name="branch_id">
+                <option value="" selected disabled>--select--</option>
+                <option value="0">None</option>
+                <option *ngFor="let row of branchAr" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_II && fc_2['branch_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['branch_id'].errors['required']">
+                  Branch is required.
+                </div>
+              </div>
+            </div>
+          </div> -->
+
+          <div class="col-md-3 col-sm-3 col-xs-12">
+            <div class="form-group">
+              <label for="branch_id">Branch <span class="astrik">*</span> </label>
+
+              <mat-select class="form-control" formControlName="branch_id">
+                <mat-option style="background-color: #fff;">
+                  <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                    placeholderLabel="Search"
+                    noEntriesFoundLabel="No matching data found">
+                  </ngx-mat-select-search>
+                </mat-option>
+                <mat-option *ngFor="let row of branchAr | search: searchTxt" [value]="row.id">
+                  {{ row.name }}
+                </mat-option>
+              </mat-select>
+
+              <div *ngIf="isSubmitted_II && fc_2['branch_id'].errors" class="ValidationError">
+                <div *ngIf="fc_2['branch_id'].errors['required']">
+                  Branch is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+            <button type="button" (click)="Previous(2)" class="btn btn-danger">
+              Previous
+            </button>
+            <button type="submit" class="btn btn-primary">Next</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="stepIII == 1" id="step-3">
+      <form [formGroup]="form_III" (ngSubmit)="submitForm3()" class="">
+        <div class="row">
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="experience">Select Type <span class="astrik">*</span>
+              </label>
+              <select (change)="experienceType($event)" id="experience" class="form-control"
+                formControlName="experience" name="experience">
+                <option value="" selected disabled>--select--</option>
+                <option value="Experience">Experience</option>
+                <option value="Fresher">Fresher</option>
+              </select>
+              <div *ngIf="isSubmitted_III && fc_3['experience'].errors" class="ValidationError">
+                <div *ngIf="fc_3['experience'].errors['required']">
+                  this field is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="form_III.value['experience'] == 'Experience'" class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="total_experience">Total Experience <span class="astrik">*</span>
+              </label>
+              <select id="total_experience" class="form-control" formControlName="total_experience"
+                name="total_experience">
+                <option value="" selected disabled>--select--</option>
+                <option *ngFor="let row of experienceAr" value="{{ row.id }}">
+                  {{ row.name }}
+                </option>
+              </select>
+              <div *ngIf="isSubmitted_III && fc_3['total_experience'].errors" class="ValidationError">
+                <div *ngIf="fc_3['total_experience'].errors['required']">
+                  this field is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="form_III.value['experience'] == 'Experience'" class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="org_name">Last Company Name <span class="astrik">*</span>
+              </label>
+              <input type="text" id="org_name" class="form-control" formControlName="org_name" name="org_name"
+                (input)="sanitizeInput($event, 'org_name')" />
+              <div *ngIf="isSubmitted_III && fc_3['org_name'].errors" class="ValidationError">
+                <div *ngIf="fc_3['org_name'].errors['required']">
+                  this field is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="form_III.value['experience'] == 'Experience'" class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="org_contact_no">Last Company Contact
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input type="text" id="org_contact_no" class="form-control" formControlName="org_contact_no"
+                name="org_contact_no" maxlength="10" (input)="sanitizeInput($event, 'org_contact_no')" />
+              <div *ngIf="isSubmitted_III && fc_3['org_contact_no'].errors" class="ValidationError">
+                <div *ngIf="fc_3['org_contact_no'].errors['required']">
+                  this field is required.
+                </div>
+                <div *ngIf="fc_3['org_contact_no'].errors['pattern']">
+                  Please enter vaild Contact no.!
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="form_III.value['experience'] == 'Experience'" class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="org_work_from">Last Company Working From <span class="astrik">*</span>
+              </label>
+              <input type="date" id="org_work_from" class="form-control" formControlName="org_work_from"
+                name="org_work_from" [max]="maxDate" (change)="onWorkFromDateChange()" />
+              <div *ngIf="isSubmitted_III && fc_3['org_work_from'].errors" class="ValidationError">
+                <div *ngIf="fc_3['org_work_from'].errors['required']">
+                  this field is required.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="form_III.value['experience'] == 'Experience'" class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="org_work_to">Last Company Working Till <span class="astrik">*</span>
+              </label>
+              <input type="date" id="org_work_to" class="form-control" formControlName="org_work_to" name="org_work_to"
+                [max]="maxDate" [min]="minWorkToDate" />
+              <div *ngIf="isSubmitted_III && fc_3['org_work_to'].errors" class="ValidationError">
+                <div *ngIf="fc_3['org_work_to'].errors['required']">
+                  this field is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+            <button type="button" (click)="Previous(3)" class="btn btn-danger">
+              Previous
+            </button>
+            <button type="submit" class="btn btn-primary">Next</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div *ngIf="stepIV == 1" id="step-3">
+      <form [formGroup]="form_IV" (ngSubmit)="submitForm4()" class="">
+        <div class="row">
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="photo">Photo
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'photo')" type="file" id="photo" class="form-control"
+                formControlName="photo" name="photo" />
+              <div *ngIf="isSubmitted_IV && fc_4['photo'].errors" class="ValidationError">
+                <div *ngIf="fc_4['photo'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="signature">Signature
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'signature')" type="file" id="signature" class="form-control"
+                formControlName="signature" name="signature" />
+              <div *ngIf="isSubmitted_IV && fc_4['signature'].errors" class="ValidationError">
+                <div *ngIf="fc_4['signature'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="aadhar_card">Aadhar card front
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'aadhar_card_front')" type="file" id="aadhar_card_front"
+                class="form-control" formControlName="aadhar_card_front" name="aadhar_card_front" />
+              <div *ngIf="isSubmitted_IV && fc_4['aadhar_card_front'].errors" class="ValidationError">
+                <div *ngIf="fc_4['aadhar_card_front'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="aadhar_card">Aadhar card back
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'aadhar_card_back')" type="file" id="aadhar_card_back"
+                class="form-control" formControlName="aadhar_card_back" name="aadhar_card_back" />
+              <div *ngIf="isSubmitted_IV && fc_4['aadhar_card_back'].errors" class="ValidationError">
+                <div *ngIf="fc_4['aadhar_card_back'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="pancard">Pancard
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'pancard')" type="file" id="pancard" class="form-control"
+                formControlName="pancard" name="pancard" />
+              <div *ngIf="isSubmitted_IV && fc_4['pancard'].errors" class="ValidationError">
+                <div *ngIf="fc_4['pancard'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="experience_letter">Experience letter
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'experience_letter')" type="file" id="experience_letter"
+                class="form-control" formControlName="experience_letter" name="experience_letter" />
+              <div *ngIf="isSubmitted_IV && fc_4['experience_letter'].errors" class="ValidationError">
+                <div *ngIf="fc_4['experience_letter'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="resume">Resume / CV
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'resume')" type="file" id="resume" class="form-control"
+                formControlName="resume" name="resume" />
+              <div *ngIf="isSubmitted_IV && fc_4['resume'].errors" class="ValidationError">
+                <div *ngIf="fc_4['resume'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-12 col-xs-12">
+            <div class="form-group">
+              <label for="other">Other
+                <!--<span class="astrik">*</span>-->
+              </label>
+              <input (change)="UploadDocss($event, 'other')" type="file" id="other" class="form-control"
+                formControlName="other" name="other" />
+              <div *ngIf="isSubmitted_IV && fc_4['other'].errors" class="ValidationError">
+                <div *ngIf="fc_4['other'].errors['required']">
+                  type is required.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right">
+            <button type="button" (click)="Previous(4)" class="btn btn-danger">
+              Previous
+            </button>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div *ngIf="type == 'details'" style="padding: 20px">
+    <table class="table">
+      <thead>
+        <tr>
+          <th colspan="5">Personal Details</th>
+        </tr>
+        <tr>
+          <th>Employee Id</th>
+          <th>Name</th>
+          <th>Date Of Birth</th>
+          <th>Gender</th>
+          <th>Mobile No</th>
+        </tr>
+        <tr>
+          <td>{{ row.username }}</td>
+          <td>{{ row.name }}</td>
+          <td>{{ row.dob }}</td>
+          <td>{{ row.gender }}</td>
+          <td>{{ row.mobile_no }}</td>
+        </tr>
+
+        <tr>
+          <th>Blood Group</th>
+          <th>Emergency Contact No</th>
+          <th>Email</th>
+          <th>Aadhar No.</th>
+          <th>Pan No.</th>
+        </tr>
+
+        <tr>
+          <td>{{ row.blood_group }}</td>
+          <td>{{ row.emergency_contact_no }}</td>
+          <td>{{ row.email }}</td>
+          <td>{{ row.aadhar_no }}</td>
+          <td>{{ row.pancard_no }}</td>
+        </tr>
+
+        <tr>
+          <th>Father's Name</th>
+          <th>Date Of Joining</th>
+          <th>Communication Address</th>
+          <th>Pincode</th>
+          <th></th>
+        </tr>
+
+        <tr>
+          <td>{{ row.father_name }}</td>
+          <td>{{ row.doj }}</td>
+          <td>{{ row.address_line_1 }}, {{ row.address_line_2 }}</td>
+          <td>{{ row.pincode }}</td>
+          <td></td>
+        </tr>
+
+        <tr>
+          <th colspan="5">Mapping Details</th>
+        </tr>
+        <tr>
+          <th>Designation</th>
+          <th>Vertical Name</th>
+          <th>Reporting Manager</th>
+          <th>Zone</th>
+          <th>Branch</th>
+        </tr>
+
+        <tr>
+          <td>{{ row.designation }}</td>
+          <td>{{ row.verticalName }}</td>
+          <td>{{ row.rmName }}</td>
+          <td>{{ row.zone }}</td>
+          <td>{{ row.branch }}</td>
+        </tr>
+
+        <tr *ngIf="row.experience_status == 'Experience'">
+          <th colspan="5">Experience Details</th>
+        </tr>
+
+        <tr *ngIf="row.experience_status == 'Experience'">
+          <th>Experience</th>
+          <th>Organization Name</th>
+          <th>Last Organization Contact</th>
+          <th>Last Company Working From</th>
+          <th>Last Company Working To</th>
+        </tr>
+        <tr *ngIf="row.experience_status == 'Experience'">
+          <td>{{ row.total_experience }} Year</td>
+          <td>{{ row.org_name }}</td>
+          <td>{{ row.last_org_contact_name }}</td>
+          <td>{{ row.last_org_start_date }}</td>
+          <td>{{ row.last_org_end_date }}</td>
+        </tr>
+        <!-- <tr *ngIf="row.experience_status=='Fresher'">
+        <td colspan="5">Fresher</td> 
+      </tr> -->
+
+        <tr>
+          <th colspan="5">Document Details</th>
+        </tr>
+
+        <tr>
+          <th>Sr.No</th>
+          <th>Document Name</th>
+          <th>View Document</th>
+          <th>Upload By</th>
+          <th>Update Date/Time</th>
+        </tr>
+        <tr *ngFor="let doc of row.documents; let i = index">
+          <td>{{ i + 1 }}.</td>
+          <td>{{ doc.doc_name }}</td>
+          <td>
+            <a href="javascript:void(0)" (click)="openDecryptedLink(doc.doc_link)">Click to view</a>
+          </td>
+          <td>{{ doc.uploadBy }}</td>
+          <td>{{ doc.update_stamp }}</td>
+        </tr>
+
+        <tr *ngIf="row.documents?.length == 0">
+          <td colspan="5" align="center">No documents available !</td>
+        </tr>
+      </thead>
+    </table>
+  </div>
+
+  <div *ngIf="type == 'status'" style="padding: 20px">
+    <table class="table">
+      <thead>
+        <tr>
+          <th colspan="4">Update Status</th>
+        </tr>
+        <tr>
+          <th colspan="4">
+            <select [(ngModel)]="emp_Status" class="form-control">
+              <option value="0">Pending</option>
+              <option value="1">Active</option>
+              <option value="2">In-Active</option>
+              <option value="3">Resigned</option>
+              <option value="4">Deleted</option>
+            </select>
+          </th>
+        </tr>
+        <tr>
+          <th colspan="4">
+            <button (click)="UpdateStatus()" class="btn btn-primary" type="button">
+              Submit
+            </button>
+          </th>
+        </tr>
+      </thead>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,443 @@
+<!-- page content -->
+<!-- <div class="right_col" role="main">
+  <div class="" *ngIf="loginType == '1'">
+    <div class="row main_row">
+      <div class="col-xl-3 col-sm-6 col-12 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row">
+              <div class="col">
+                <span class="h6 font-semibold text-muted text-sm d-block mb-2">Total Policies</span>
+                <span class="h3 font-bold mb-0 dark">{{
+                  dataAr['business']['nop']
+                  }}</span>
+              </div>
+              <div class="col-auto">
+                <div class="icon icon-shape bg-tertiary text-white text-lg rounded-circle"
+                  style="background-color: #337ab7">
+                  <i class="bi bi-credit-card"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2 mb-0 text-sm">
+              <span class="text-nowrap text-xs text-muted"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-sm-6 col-12 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row">
+              <div class="col">
+                <span class="h6 font-semibold text-muted text-sm d-block mb-2">Total Premium</span>
+                <span class="h3 font-bold mb-0 dark">{{
+                  dataAr['business']['premium']
+                  }}</span>
+              </div>
+              <div class="col-auto">
+                <div class="icon icon-shape bg-primary text-white text-lg rounded-circle">
+                  <i class="bi bi-people"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2 mb-0 text-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-sm-6 col-12 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row">
+              <div class="col">
+                <span class="h6 font-semibold text-muted text-sm d-block mb-2">Total POSP</span>
+                <span class="h3 font-bold mb-0 dark">{{
+                  dataAr['total_posp']
+                  }}</span>
+              </div>
+              <div class="col-auto">
+                <div class="icon icon-shape bg-info text-white text-lg rounded-circle"
+                  style="background-color: #033c73 !important">
+                  <i class="bi bi-clock-history"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2 mb-0 text-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-3 col-sm-6 col-12 mb-4">
+        <div class="card shadow border-0">
+          <div class="card-body">
+            <div class="row">
+              <div class="col">
+                <span class="h6 font-semibold text-muted text-sm d-block mb-2">Total Employee's</span>
+                <span class="h3 font-bold mb-0 dark">{{
+                  dataAr['total_emp']
+                  }}</span>
+              </div>
+              <div class="col-auto">
+                <div class="icon icon-shape bg-warning text-white text-lg rounded-circle"
+                  style="background-color: #dd5600 !important">
+                  <i class="bi bi-minecart-loaded"></i>
+                </div>
+              </div>
+            </div>
+            <div class="mt-2 mb-0 text-sm">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="" style="margin-top: 10px">
+    <div class="row mb-5 mt-5">
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="dashboard_card">
+          <div class="left_panel">
+            <ul>
+              <li>
+                <div class="policy_img">
+                  <img src="assets/images/total policy.png" class="img-fluid" />
+                </div>
+                <div class="policy_content">
+                  <span class="policy_text"> Total Policies </span>
+                  <span class="policy_amount">{{ dataAr['total_nop'] }}</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="right_panel">
+            <ul>
+              <li>
+                <span class="vehicle_text">Car</span>
+                <span class="vehicle_amount">{{ dataAr['pc']['nop'] }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text"> Two Wheeler </span>
+                <span class="vehicle_amount">{{ dataAr['tw']['nop'] }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text"> Commercial </span>
+                <span class="vehicle_amount">{{ dataAr['comm']['nop'] }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text">Other</span>
+                <span class="vehicle_amount">{{ dataAr['other']['nop'] }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="dashboard_card">
+          <div class="left_panel">
+            <ul>
+              <li>
+                <div class="policy_img">
+                  <img src="assets/images/ruppe.png" class="img-fluid" />
+                </div>
+                <div class="policy_content">
+                  <span class="policy_text"> Total Premium </span>
+                  <span class="policy_amount">{{
+                    dataAr['total_premium']
+                    }}</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="right_panel">
+            <ul>
+              <li>
+                <span class="vehicle_text">Car</span>
+                <span class="vehicle_amount">{{
+                  dataAr['pc']['premium']
+                  }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text"> Two Wheeler </span>
+                <span class="vehicle_amount">{{
+                  dataAr['tw']['premium']
+                  }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text"> Commercial </span>
+                <span class="vehicle_amount">{{
+                  dataAr['comm']['premium']
+                  }}</span>
+              </li>
+              <li>
+                <span class="vehicle_text">Other</span>
+                <span class="vehicle_amount">{{
+                  dataAr['other']['premium']
+                  }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="dashboard_card">
+          <div class="left_panel">
+            <ul>
+              <li>
+                <div class="policy_img">
+                  <img src="assets/images/renewal 2.png" class="img-fluid" />
+                </div>
+                <div class="policy_content">
+                  <span class="policy_text"> Total Renewals </span>
+                  <span class="policy_amount">0</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="right_panel">
+            <ul class="">
+              <li>
+                <span class="vehicle_text"> Motor Renewal </span>
+                <span class="vehicle_amount">0</span>
+              </li>
+
+              <li>
+                <span class="vehicle_text"> Motor Renewal APE </span>
+                <span class="vehicle_amount">0</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="">
+      <h2 class="policy_heading">Sell Insurance Policies</h2>
+    </div>
+    <div class="row mb-5 mt-5">
+      <div class="col-md-4 col-sm-4 col-6 mb-4 mb-lg-0">
+        <a href="{{ webUrl }}vehicleType=4w&posId={{ posId }}" target="_blank">
+          <div class="sell-product dashboard_card">
+            <img src="assets/images/car-2.png" class="img-fluid" />
+            <span class="product_name">Car</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4 col-sm-4 col-6 mb-4 mb-lg-0">
+        <a href="{{ webUrl }}vehicleType=2w&posId={{ posId }}" target="_blank">
+          <div class="sell-product dashboard_card">
+            <img src="assets/images/bike (1).png" class="img-fluid" />
+            <span class="product_name">Bike</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="" *ngIf="(loginType == '2' || loginType == '4') && status == '6'"></div>
+</div> -->
+<!-- /page content -->
+
+<!-- ********* NEW DASHBOARD *********** -->
+
+<!-- <div
+  *ngIf="host != 'bpm.expertcover.in' && host != 'bpm.expertcapital.in' && host != 'bpm.insurance24.in' && host != 'bpm.insurefast.in'"
+  class="right_col" roler='main'>
+  <div>
+
+    <div class="d-flex justify-content-between gap-2 row main_row">
+
+      <div class="quarter-width card" style="background-color: #d3e6ff;">
+        <div class="dashboard-btn">
+          <button (click)="getLeadCount('daily')">Daily</button>
+          <button (click)="getLeadCount('week')">
+            Weekly
+          </button>
+          <button (click)="getLeadCount('month')">Monthly</button>
+        </div>
+        <div class="dashboard-card-info">
+          <h6 class="mb-0">Leads</h6>
+          <p *ngIf="leadFilter == 'daily'" class="mb-0">{{ leadCount?.daily?.current || '0' }}<span [ngStyle]="{'color': leadCount?.daily?.differencePercentage < 0 ? 'red' : 'green'}">{{ leadCount?.daily?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="leadFilter == 'week'" class="mb-0">{{ leadCount?.week?.current || '0' }}<span [ngStyle]="{'color': leadCount?.week?.differencePercentage < 0 ? 'red' : 'green'}">{{ leadCount?.week?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="leadFilter == 'month'" class="mb-0">{{ leadCount?.month?.current || '0'}}<span [ngStyle]="{'color': leadCount?.month?.differencePercentage < 0 ? 'red' : 'green'}">{{ leadCount?.month?.differencePercentage || '0' }}%</span></p>
+          <a href="/my-cases/online-quotation">View Leads > </a>
+        </div>
+      </div>
+
+      <div class="quarter-width card" style="background-color: #fff1d6;">
+        <div class="dashboard-btn">
+          <button (click)="getCustomerCount('daily')">Daily</button>
+          <button (click)="getCustomerCount('week')">
+            Weekly
+          </button>
+          <button (click)="getCustomerCount('month')">Monthly</button>
+        </div>
+        <div class="dashboard-card-info">
+          <h6 class="mb-0">Customers</h6>
+          <p *ngIf="customerFilter == 'daily'" class="mb-0">{{ customerCount?.daily?.current || '0' }}<span [ngStyle]="{'color': customerCount?.daily?.differencePercentage < 0 ? 'red' : 'green'}">{{ customerCount?.daily?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="customerFilter == 'week'" class="mb-0">{{ customerCount?.week?.current || '0' }}<span [ngStyle]="{'color': customerCount?.week?.differencePercentage < 0 ? 'red' : 'green'}">{{ customerCount?.week?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="customerFilter == 'month'" class="mb-0">{{ customerCount?.month?.current || '0'}}<span [ngStyle]="{'color': customerCount?.month?.differencePercentage < 0 ? 'red' : 'green'}">{{ customerCount?.month?.differencePercentage || '0' }}%</span></p>
+          <a href="#">View Customers > </a>
+        </div>
+      </div>
+
+
+      <div class="quarter-width card" style="background-color: #dbffe4;">
+        <div class="dashboard-btn">
+          <button (click)="getBookedPolicyCount('daily')">Daily</button>
+          <button (click)="getBookedPolicyCount('week')">
+            Weekly
+          </button>
+          <button (click)="getBookedPolicyCount('month')">Monthly</button>
+        </div>
+        <div class="dashboard-card-info">
+          <h6 class="mb-0">Booked Policies</h6>
+          <p *ngIf="bookedLeadFilter == 'daily'" class="mb-0">{{ bookedLeadCount?.daily?.current || '0' }}<span [ngStyle]="{'color': bookedLeadCount?.daily?.differencePercentage < 0 ? 'red' : 'green'}">{{ bookedLeadCount?.daily?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="bookedLeadFilter == 'week'" class="mb-0">{{ bookedLeadCount?.week?.current || '0' }}<span [ngStyle]="{'color': bookedLeadCount?.week?.differencePercentage < 0 ? 'red' : 'green'}">{{ bookedLeadCount?.week?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="bookedLeadFilter == 'month'" class="mb-0">{{ bookedLeadCount?.month?.current || '0'}}<span [ngStyle]="{'color': bookedLeadCount?.month?.differencePercentage < 0 ? 'red' : 'green'}">{{ bookedLeadCount?.month?.differencePercentage || '0' }}%</span></p>
+          <a href="/my-cases/my-policies">View Policies > </a>
+        </div>
+      </div>
+
+
+      <div class="quarter-width card" style="background-color: #fed8db;">
+        <div class="dashboard-btn">
+          <button (click)="getSalesCount('daily')">Daily</button>
+          <button (click)="getSalesCount('week')">
+            Weekly
+          </button>
+          <button (click)="getSalesCount('month')">Monthly</button>
+        </div>
+        <div class="dashboard-card-info">
+          <h6 class="mb-0">Sales</h6>
+          <p *ngIf="salesFilter == 'daily'" class="mb-0">{{ salesCount?.daily?.current || '0' }}<span [ngStyle]="{'color': salesCount?.daily?.differencePercentage < 0 ? 'red' : 'green'}">{{ salesCount?.daily?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="salesFilter == 'week'" class="mb-0">{{ salesCount?.week?.current || '0' }}<span [ngStyle]="{'color': salesCount?.week?.differencePercentage < 0 ? 'red' : 'green'}">{{ salesCount?.week?.differencePercentage || '0' }}%</span></p>
+          <p *ngIf="salesFilter == 'month'" class="mb-0">{{ salesCount?.month?.current || '0'}}<span [ngStyle]="{'color': salesCount?.month?.differencePercentage < 0 ? 'red' : 'green'}">{{ salesCount?.month?.differencePercentage || '0' }}%</span></p>
+          <a href="/my-cases/my-policies">View Sales > </a>
+        </div>
+      </div>
+
+
+
+    </div>
+
+    <div class="dashboard">
+ 
+      <app-chart *ngIf="bar == true" [chartType]="'bar'" [chartData]="barChartData">
+      </app-chart>
+
+      <app-chart *ngIf="bar == true" [chartType]="'line'" [chartData]="lineChartData">
+      </app-chart>
+    </div>
+
+  </div>
+</div> -->
+
+<div
+  *ngIf="
+    host != 'bpm.expertcover.in' &&
+    host != 'bpm.expertcapital.in' &&
+    host != 'bpm.insurance24.in' &&
+    host != 'bpm.insurefast.in'
+  "
+  class="right_col dashboard_new"
+  roler="main"
+>
+  <div class="filter_div">
+    <div class="dash_title">Performance Report</div>
+    <div class="dash_date_filter">
+      <mat-form-field class="custom-date-range-field">
+        <mat-label class="cal_placeholder">Enter a date range</mat-label>
+        <mat-date-range-input [rangePicker]="rangePicker">
+          <input matStartDate placeholder="Start date" />
+          <input matEndDate placeholder="End date" />
+        </mat-date-range-input>
+        <!-- <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint> -->
+        <mat-datepicker-toggle
+          matIconSuffix
+          [for]="rangePicker"
+        ></mat-datepicker-toggle>
+        <mat-date-range-picker #rangePicker>
+          <mat-date-range-picker-actions align="end">
+            <button mat-button matDateRangePickerCancel>Cancel</button>
+            <button mat-raised-button matDateRangePickerApply color="primary">
+              Apply
+            </button>
+          </mat-date-range-picker-actions>
+        </mat-date-range-picker>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <!-- <div class="tabs_div">
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="tabs">
+      <mat-tab label="Motor">Content 1</mat-tab>
+      <mat-tab label="Health"></mat-tab>
+      <mat-tab label="Travel"></mat-tab>
+    </mat-tab-group>
+  </div> -->
+
+  <div class="count_boxes">
+    <div class="count_card">
+      <div class="count_text">
+        <span class="count_number">100</span>
+        <span class="count_label">Total Leads <span>+30%</span></span>
+      </div>
+      <div class="count_icon icon_green">
+        <mat-icon class="dash_icon">trending_up</mat-icon>
+      </div>
+    </div>
+
+    <div class="count_card">
+      <div class="count_text">
+        <span class="count_number">100</span>
+        <span class="count_label">Total Leads <span>+30%</span></span>
+      </div>
+      <div class="count_icon icon_red">
+        <mat-icon class="dash_icon">trending_down</mat-icon>
+      </div>
+    </div>
+
+    <div class="count_card">
+      <div class="count_text">
+        <span class="count_number">100</span>
+        <span class="count_label">Total Leads <span>+30%</span></span>
+      </div>
+      <div class="count_icon icon_blue">
+        <mat-icon class="dash_icon">trending_flat</mat-icon>
+      </div>
+    </div>
+
+    <div class="count_card">
+      <div class="count_text">
+        <span class="count_number">100</span>
+        <span class="count_label">Total Leads <span>+30%</span></span>
+      </div>
+      <div class="count_icon icon_blue">
+        <mat-icon class="dash_icon">trending_flat</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <div class="chartBoxes">
+    <div class="chartBox">
+      <div class="chartHeader">
+        <div class="chartHeaderMenu">
+          <!-- <button mat-button [matMenuTriggerFor]="menu">Menu</button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item>Item 1</button>
+            <button mat-menu-item>Item 2</button>
+          </mat-menu> -->
+          <span class="menuText">Cost</span><br />
+          <span class="menuSubText">INR 26000 Total Cost</span>
+        </div>
+        <div class="chatHeaderFilter">
+          <div class="filter"><mat-icon class="dash_icon">filter_alt</mat-icon></div>
+          <div class="filter"><mat-icon class="dash_icon">zoom_out_map</mat-icon></div>
+          <div class="filter"><mat-icon class="dash_icon">more_horiz</mat-icon></div>
+        </div>
+      </div>
+    </div>
+    <div class="chartBox"></div>
+  </div>
+</div>

@@ -1,0 +1,172 @@
+<renewalDetailModel [renewalID]="renewalID" [isDetailDrawerOpen]="isDetailDrawerOpen" [detailsData]="detailsData"
+  [tableHedars]="tableHedars" [detailsHeading]="detailsHeading" [detailDocumentData]="detailDocumentData"
+  redirectUrl="renewal/upcoming-renewals" (closeDrawer)="handleDetailDrawerClose($event)">
+</renewalDetailModel>
+
+<div class="right_col" role="main">
+  <div class="">
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="urlPath == 'upcoming-renewals'">Upcoming Renewals</h2>
+            <h2 *ngIf="urlPath == 'follow-renewals'">Follow UP</h2>
+            <h2 *ngIf="urlPath == 'not-interested'">Not Interested</h2>
+            <h2 *ngIf="urlPath == 'renewal-converted'">Renewal Converted</h2>
+            <div class="clearfix"></div>
+          </div>
+          <form *ngIf="IsOpen == 1" [formGroup]="searchForm" (ngSubmit)="search()">
+            <div class="row">
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id">RM Name </label>
+                  <mat-select (selectionChange)="getAgents($event)" [multiple]="true" class="form-control"
+                    formControlName="rm_id">
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of filterAr['rm'] | search: searchTxt" [value]="r.id">
+                      {{ r.name }}
+                    </mat-option>
+                  </mat-select>
+
+                  <!-- <div *ngIf="isSubmitted_I && formControls['rm_id'].errors" class="ValidationError">
+                            <div *ngIf="formControls['rm_id'].errors['required']">RM is required.</div>
+                        </div> -->
+                </div>
+              </div>
+
+              <div class="col-md-4 col-sm-4 col-xs-12">
+                <div class="form-group">
+                  <label class="control-label" for="label_id">CP Name
+                  </label>
+                  <mat-select class="form-control" formControlName="agent_id" [multiple]="true">
+                    <mat-option class="custom-select-panel">
+                      <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                        placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                      </ngx-mat-select-search>
+                    </mat-option>
+                    <mat-option *ngFor="let r of filterAr['agents'] | search: searchTxt" [value]="r">
+                      {{ r.name }}
+                    </mat-option>
+                  </mat-select>
+                </div>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 10px">
+              <div class="col-sm-3">
+                <label class="control-label" for="label_id">Date or Date-Range</label>
+
+                <mat-date-range-input class="form-control" [rangePicker]="picker" [max]="maxDate">
+                  <input formControlName="start_date" matStartDate placeholder="Start date"
+                    (input)="onDateInput($event, 'start_date')" />
+                  <input formControlName="end_date" matEndDate placeholder="End date"
+                    (input)="onDateInput($event, 'end_date')" />
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker [max]="maxDate"></mat-date-range-picker>
+
+                <div *ngIf="isSubmitted && formControls['start_date'].errors" class="ValidationError">
+                  <div *ngIf="formControls['start_date'].errors['required']">
+                    Date or Date-Range is required.
+                  </div>
+                </div>
+              </div>
+
+
+              <!-- status Filtr -->
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Status</label>
+                <mat-select [multiple]="true" class="form-control" formControlName="status">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['status'] | search: searchTxt" [value]="r">
+                    {{ r }}
+                  </mat-option>
+                </mat-select>
+              </div>
+
+
+              <div class="col-sm-3" style="margin-top: 30px">
+                <input type="submit" value="Search" class="btn btn-primary" />
+
+                <input *ngIf="Is_Export == 1" type="button" (click)="ExcelExport()" value="Export"
+                  class="btn btn-info" />
+
+                <input type="button" (click)="ClearSearch()" value="Reset" class="btn btn-danger" />
+              </div>
+
+              <!-- <hr style="width: 100%;"> -->
+            </div>
+          </form>
+
+          <!-- Reusable Table Template -->
+          <div class="x_content table-responsive">
+            <table *ngIf="dtOptions?.ajax && tableHeaders.length" datatable [dtOptions]="dtOptions"
+              class="table table-hover">
+              <thead *ngIf="tableHeaders.length != 0">
+                <tr>
+                  <th *ngFor="let header of tableHeaders">{{ header.label }}</th>
+                  <!-- <th>Action</th> -->
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.data?.length">
+                <tr *ngFor="let row of dataAr?.data" [ngStyle]="{'background': row.color, 'color': 'black'}">
+                  <td *ngFor="let header of dataAr?.headers">
+                    <ng-container [ngSwitch]="header.key">
+                      <!-- If the field is 'cta', render as a button -->
+                      <ng-container *ngSwitchCase="'action'">
+                        <button *ngIf="row[header.key]?.type === 'button'" class=""
+                          (click)="viewDetails(row[header.key].payload)">
+                          <!-- {{ row[header.key].label }} -->
+                          <i class="fa fa-eye"></i>
+                        </button>
+                        <!-- <button [disabled]="!row[header.key]?.canUpdate" [title]="!row[header.key]?.canUpdate 
+              ? (row.currentlyOperatedAt === 'CRM' 
+                  ? 'Continue with Telecaller' 
+                  : 'You cannot update this field') 
+              : ' '" (click)="Action(row[header.key].payload)">
+                          <i class="fa fa-wrench"></i>
+                        </button> -->
+                        <button [disabled]="!row[header.key]?.canUpdate" (click)="Action(row[header.key].payload)">
+                          <!-- {{ row[header.key].canUpdate.label }} -->
+                          <i class="fa fa-wrench"></i>
+                        </button>
+                        <button *ngIf="row[header.key]?.canEdit?.type === 'button'" class="btn btn-sm btn-warning"
+                          (click)="Edit(row)">
+                          <!-- {{ row[header.key].canEdit.label }} -->
+                          <i class="fa fa-pencil"></i>
+                        </button>
+                      </ng-container>
+                      <!-- Default: just display the value -->
+                      <ng-container *ngSwitchDefault>
+                        {{ row[header.key] || '-' }}
+                      </ng-container>
+                    </ng-container>
+                  </td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="9" align="center">No data available !</td>
+                </tr>
+              </tbody>
+
+              <tbody></tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

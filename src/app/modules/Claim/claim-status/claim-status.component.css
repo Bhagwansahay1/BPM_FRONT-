@@ -1,0 +1,20 @@
+.fixed-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.fixed-table th,
+.fixed-table td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.field-name-column {
+  width: 30%; /* Fixed width for Field Name */
+}
+
+.value-column {
+  width: 70%; /* Remaining for Value */
+}

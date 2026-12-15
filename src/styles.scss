@@ -1,0 +1,51 @@
+/* Apply a full border around the input field */
+.custom-date-range-field {
+  border: 1px solid #bdbdbd !important; /* Light gray border */
+  border-radius: 6px !important;
+  padding: 0px 2px !important;
+  background-color: white !important; 
+  display: flex;
+  align-items: center;
+}
+
+/* Ensure inner field has proper spacing */
+.custom-date-range-field .mat-form-field-wrapper {
+  padding-bottom: 0 !important;
+}
+
+/* Remove Material’s default underline */
+.custom-date-range-field .mat-form-field-underline {
+  display: none !important;
+}
+
+/* Style the calendar icon */
+.custom-date-range-field .mat-datepicker-toggle {
+  color: #3367d6 !important;
+}
+
+/* Ensure selected date styles */
+.mat-calendar-body-selected {
+  color: white !important;
+  background-color: #3367d6 !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper{
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.mdc-line-ripple{
+  display: none !important;
+}
+
+.mat-calendar-table-header-divider{
+  display: none !important;
+}
+
+.mat-mdc-tab-labels{
+  border-bottom: #bdbdbd solid 1px !important;
+}
+
+.md-drppicker{
+  display: flex;
+}

@@ -1,0 +1,229 @@
+<h2 mat-dialog-title *ngIf="id==0">Add New Make & Model</h2>
+<h2 mat-dialog-title *ngIf="id!=0">Edit Make & Model</h2>
+<mat-dialog-content class="mat-typography">
+   
+    <div class="x_content">
+        <form [formGroup]="addForm" (ngSubmit)="submitForm()" class="form-horizontal form-label-left">
+            
+
+            <div class="row">
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="product">Product <span class="required">*</span>
+                        </label>
+                        <mat-select (selectionChange)="getPolicyType($event.value)" class="form-control" formControlName="product">
+                            <mat-option> 
+                                <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                                </ngx-mat-select-search>
+                            </mat-option>
+                           <mat-option *ngFor="let r of filter['products'] | search : searchTxt" [value]="r.id">
+                           {{ r.name }}
+                           </mat-option>
+                         </mat-select>
+                        <div *ngIf="isSubmitted && formControls['product'].errors" class="ValidationError">
+                            <div *ngIf="formControls['product'].errors['required']">Product is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="policy_type">Policy Type <span class="required">*</span>
+                        </label>
+                        <mat-select (selectionChange)="getTenureCategory($event.value)" class="form-control" formControlName="policy_type">
+                            <mat-option> 
+                                <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                                </ngx-mat-select-search>
+                            </mat-option>
+                           <mat-option *ngFor="let r of filter['policy_type'] | search : searchTxt" [value]="r.id">
+                           {{ r.name }}
+                           </mat-option>
+                         </mat-select>
+                         
+                        <div *ngIf="isSubmitted && formControls['policy_type'].errors" class="ValidationError">
+                            <div *ngIf="formControls['policy_type'].errors['required']">Policy Type is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="tenure_category">Tenure Category <span class="required">*</span>
+                        </label>
+                        <mat-select (selectionChange)="getClass($event.value)" class="form-control" formControlName="tenure_category">
+                            <mat-option> 
+                                <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                                </ngx-mat-select-search>
+                            </mat-option>
+                           <mat-option *ngFor="let r of filter['tenure_category'] | search : searchTxt" [value]="r.id">
+                           {{ r.name }}
+                           </mat-option>
+                         </mat-select>
+                        
+                        <div *ngIf="isSubmitted && formControls['tenure_category'].errors" class="ValidationError">
+                            <div *ngIf="formControls['tenure_category'].errors['required']">Tenure Category is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="class">Vehicle Class <span class="required">*</span>
+                        </label>
+                        <mat-select class="form-control" formControlName="class">
+                            <mat-option> 
+                                <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}" placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                                </ngx-mat-select-search>
+                            </mat-option>
+                           <mat-option *ngFor="let r of filter['class'] | search : searchTxt" [value]="r.id">
+                           {{ r.name }}
+                           </mat-option>
+                         </mat-select>
+                        <div *ngIf="isSubmitted && formControls['class'].errors" class="ValidationError">
+                            <div *ngIf="formControls['class'].errors['required']">Vehicle Class is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+                
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="tp_premium">Make <span class="required">*</span>
+                        </label>
+                        <input type="text" formControlName="make" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['make'].errors" class="ValidationError">
+                            <div *ngIf="formControls['make'].errors['required']">make is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="per_passenger_cost">Model <span class="required">*</span>
+                        </label>
+                        <input type="text" formControlName="model" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['model'].errors" class="ValidationError">
+                            <div *ngIf="formControls['model'].errors['required']">Model is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row">
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="per_passenger_cost">Variant <span class="required">*</span>
+                        </label>
+                        <input type="text" formControlName="variant" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['variant'].errors" class="ValidationError">
+                            <div *ngIf="formControls['variant'].errors['required']">Variant is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="fuel_type">Fuel Type <span class="required">*</span>
+                        </label>
+                         
+                        <select formControlName="fuel_type" name="fuel_type" class="form-control col-md-7 col-xs-12">
+                            <option value="Petrol">Petrol</option>
+                            <option value="Diesel">Diesel</option>
+                            <option value="LPG">LPG</option>
+                            <option value="CNG">CNG</option>
+                            <option value="ELECTRIC">ELECTRIC/BATTERY</option>
+                        </select>
+
+                        <div *ngIf="isSubmitted && formControls['fuel_type'].errors" class="ValidationError">
+                            <div *ngIf="formControls['fuel_type'].errors['required']">Fuel Type is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="body_type">Body Type<span class="required">*</span>
+                        </label>
+                        <input type="text" formControlName="body_type" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['body_type'].errors" class="ValidationError">
+                            <div *ngIf="formControls['body_type'].errors['required']">Body Type is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="seating_capacity">Seating Capacity <span class="required">*</span>
+                        </label>
+                        <input type="number" formControlName="seating_capacity" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['seating_capacity'].errors" class="ValidationError">
+                            <div *ngIf="formControls['seating_capacity'].errors['required']">Seating Capacity is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+                        <label class="control-label" for="gvw_cc">GCV/CC <span class="required">*</span>
+                        </label>
+                        <input type="number" formControlName="gvw_cc" class="form-control col-md-7 col-xs-12">
+                        <div *ngIf="isSubmitted && formControls['gvw_cc'].errors" class="ValidationError">
+                            <div *ngIf="formControls['gvw_cc'].errors['required']">GCV/CC is required.</div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- <div class="row">
+
+
+                <div class="col-md-4 col-sm-4 col-xs-12">
+                    <div class="form-group">
+
+                        <label class="control-label" for="last-name">Status <span class="required">*</span>
+                        </label>
+
+                        
+                        <select formControlName="status" name="status" class="form-control col-md-7 col-xs-12">
+                            <option value="1">Active</option>
+                            <option value="2">In-Active</option>
+                        </select>
+                        
+                        <div *ngIf="isSubmitted && formControls['status'].errors" class="ValidationError">
+                            <div *ngIf="formControls['status'].errors['required']">Status is required.</div>
+                        </div>
+
+                    </div>
+
+                </div>        
+
+
+            </div> -->
+             
+ 
+           
+            <mat-dialog-actions align="center">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" class="btn btn-danger" (click)="CloseModel()">Cancel</button>
+              </mat-dialog-actions>
+
+          </form>
+    </div>
+
+</mat-dialog-content>
+

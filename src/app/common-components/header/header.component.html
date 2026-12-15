@@ -1,0 +1,89 @@
+<!-- top navigation -->
+<div class="top_nav">
+  <div class="nav_menu">
+    <nav>
+      <div class="nav toggle">
+        <a id="menu_toggle" (click)="toggleClicked($event)"><i class="fa fa-bars"></i></a>
+      </div>
+
+      <ul class="nav navbar-nav navbar-right">
+        <li class="">
+          <a href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+            <img src="assets/images/img.jpg" alt="" />{{ username }}
+            <span class="fa fa-angle-down"></span>
+          </a>
+          <ul class="dropdown-menu drops dropdown-usermenu pull-right">
+            <!-- <li><a routerLink="/profile"> Profile</a></li> -->
+
+            <li>
+              <a (click)="logoutBtn()" href="javascript:void(0);"><i class="fa fa-sign-out pull-right"></i> Log Out</a>
+            </li>
+          </ul>
+        </li>
+
+        <li *ngIf="
+            currentHost === 'bpm.insurance24.in' ||
+            currentHost === 'uatbpm.flaskitsolutions.com' ||
+            currentHost === 'localhost'
+          " role="presentation" class="dropdown">
+          <a href="javascript:;" class="dropdown-toggle info-number" data-toggle="dropdown" aria-expanded="false">
+            <i class="fa fa-bell-o"></i>
+            <span class="badge bg-green">{{ notificationData.length }}</span>
+          </a>
+          <ul id="menu1" class="dropdown-menu list-unstyled msg_list" role="menu">
+            <li *ngFor="let item of notificationData">
+              <a href="javascript:;" (click)="markRead(item)">
+                <span>
+                  <span><strong>Lead ID: {{ item.lead_id }}</strong></span>
+                </span>
+                <span class="message">
+                  {{ item.message }}
+                </span>
+              </a>
+            </li>
+            <li>
+              <div class="text-center" style="cursor: pointer;" (click)="goToAllNotifications()">
+                <a>
+                  <strong>See All Notifications</strong>
+                  <i class="fa fa-angle-right"></i>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </li>
+
+        <li *ngIf="
+            currentHost === 'bpm.insurance24.in' ||
+            currentHost === 'uatbpm.flaskitsolutions.com' ||
+            currentHost === 'localhost'
+          " class="LeadToggle">
+          <!-- <label *ngIf="loginType == 1 || loginType == 3" class="switch">
+            <input type="checkbox" (change)="leadToggle($event)" [checked]="leadToggleValue">
+            <span class="slider round"></span>
+          </label> -->
+
+          <a *ngIf="loginType == 1 || loginType == 3" href="javascript:;" class="user-profile dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+            <span>Work Mode </span>
+            <span *ngIf="mode == 'Online'" class="dot green"></span>
+            <span *ngIf="mode == 'Offline'" class="dot red"></span>
+            <span *ngIf="mode == 'On Lunch'" class="dot yellow"></span>
+            <span>{{ ' ' }}</span>
+            <span class="fa fa-angle-down"></span>
+          </a>
+          <ul *ngIf="loginType == 1 || loginType == 3" class="dropdown-menu drops dropdown-usermenu pull-right">
+            <li class="">
+              <a class="status" (click)="leadToggle(true, 'Online')"><span class="dot green"></span> Online</a>
+            </li>
+            <li class="">
+              <a class="status" (click)="leadToggle(false, 'Offline')"><span class="dot red"></span> Offline</a>
+            </li>
+            <li class="">
+              <a class="status" (click)="leadToggle(false, 'On Lunch')"><span class="dot yellow"></span> On Lunch</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<!-- /top navigation -->

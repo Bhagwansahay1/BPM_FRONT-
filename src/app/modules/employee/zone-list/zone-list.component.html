@@ -1,0 +1,57 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Zone</h2> 
+                <div class="clearfix"></div>
+              </div>
+  
+              
+              <div class="x_content">
+                 
+                <table datatable [dtOptions]="dtOptions" class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Sr.No.</th>
+                       
+                      <th>Name</th>
+                      <th>Status</th>
+                      <th>Create Date</th>
+                      <th>Last Update Date</th>     
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="dataAr?.length != 0">
+                    <tr *ngFor="let row of dataAr">
+                      <td>{{row.SrNo}}.</td>
+                      
+                      <td>{{row.zone}}</td>
+                      <td>
+                        <span *ngIf="row.status==1" class="label label-success">Active</span>
+                        <span *ngIf="row.status==2" class="label label-warning">In-Active</span>
+                      </td>
+                      <td>{{row.createdAt}}</td>
+                      <td>{{row.updatedAt}}</td>
+                    </tr>       
+                  </tbody>
+
+                  <tbody *ngIf="dataAr?.length == 0">
+                    <tr>
+                      <td colspan="5" align="center">No data available !</td>
+                    </tr>
+                  <tbody>
+
+                </table>
+  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  

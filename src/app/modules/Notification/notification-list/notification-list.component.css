@@ -1,0 +1,13 @@
+.highlight-row {
+    font-weight: bold; /* Optional: Make text bold */
+  }
+
+  .highlight-row:hover {
+    background-color: #cdcaca; /* Light red background */
+    font-weight: bold; /* Optional: Make text bold */
+    transform: scale(1.01);
+  }
+
+  tr {
+    cursor: pointer;
+  }

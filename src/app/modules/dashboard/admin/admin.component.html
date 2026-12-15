@@ -1,0 +1,1209 @@
+<div *ngIf="
+host != 'bpm.expertcover.in' &&
+host != 'bpm.expertcapital.in' &&
+host != 'bpm.insurance24.in' && host != 'localhost'
+" class="right_col dashboard_new">
+    <header>
+        <div class="header-left">
+            <h1>Performance Report</h1>
+        </div>
+        <div class="header-right">
+            <button class="add-chart-btn" mat-button [matMenuTriggerFor]="menu">
+                <span *ngIf="filterValue == 'daily'">Daily</span>
+                <span *ngIf="filterValue == 'month'">Monthly</span>
+                <span *ngIf="filterValue == 'week'">Weekly</span>
+                <span *ngIf="filterValue == 'Custom'">Custom</span>
+                <img src="assets/images/setting.png" width="20px" style="margin-left: 5px;" />
+            </button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="countFilter('daily')">Daily</button>
+                <button mat-menu-item (click)="countFilter('week')">Weekly</button>
+                <button mat-menu-item (click)="countFilter('month')">Monthly</button>
+            </mat-menu>
+            <div class="period-selector">
+                <mat-form-field class="custom-date-range-field">
+                    <mat-label class="cal_placeholder">Enter a date range</mat-label>
+                    <mat-date-range-input [rangePicker]="rangePicker">
+                        <input matStartDate placeholder="Start date" [(ngModel)]="dateRange.start" />
+                        <input matEndDate placeholder="End date" [(ngModel)]="dateRange.end" />
+                    </mat-date-range-input>
+                    <mat-datepicker-toggle matIconSuffix [for]="rangePicker"></mat-datepicker-toggle>
+                    <mat-date-range-picker #rangePicker>
+                        <mat-date-range-picker-actions align="end">
+                            <button mat-button matDateRangePickerCancel>Cancel</button>
+                            <button mat-raised-button matDateRangePickerApply color="primary"
+                                (click)="DateFilter($event)">
+                                Apply
+                            </button>
+                        </mat-date-range-picker-actions>
+                    </mat-date-range-picker>
+                </mat-form-field>
+            </div>
+        </div>
+    </header>
+
+    <div class="kpi-cards">
+
+        <!-- Leads -->
+        <div class="kpi-card" style="cursor: pointer;" (click)="countNavigate('leads')">
+            <div class="kpi-content">
+                <h2 *ngIf="leadFilter == 'daily'">{{ leadCount?.daily?.current || '0' }}</h2>
+                <h2 *ngIf="leadFilter == 'week'">{{ leadCount?.week?.current || '0' }}</h2>
+                <h2 *ngIf="leadFilter == 'month'">{{ leadCount?.month?.current || '0' }}</h2>
+                <p>leads
+                    <span *ngIf="leadFilter == 'daily'"
+                        [ngClass]="leadCount?.daily?.differencePercentage > 0 ? 'positive' : leadCount?.daily?.differencePercentage < 0 ? 'negative' : ''">{{
+                        leadCount?.daily?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="leadFilter == 'week'"
+                        [ngClass]="leadCount?.week?.differencePercentage > 0 ? 'positive' : leadCount?.week?.differencePercentage < 0 ? 'negative' : ''">{{
+                        leadCount?.week?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="leadFilter == 'month'"
+                        [ngClass]="leadCount?.month?.differencePercentage > 0 ? 'positive' : leadCount?.month?.differencePercentage < 0 ? 'negative' : ''">{{
+                        leadCount?.month?.differencePercentage || '0' }}%</span>
+                </p>
+            </div>
+            <div *ngIf="leadFilter == 'daily'">
+                <div
+                    [ngClass]="leadCount?.daily?.differencePercentage > 0 ? 'trend-icon positive' : leadCount?.daily?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="leadCount?.daily?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.daily?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.daily?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+
+            <div *ngIf="leadFilter == 'week'">
+                <div
+                    [ngClass]="leadCount?.week?.differencePercentage > 0 ? 'trend-icon positive' : leadCount?.week?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="leadCount?.week?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.week?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.week?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div *ngIf="leadFilter == 'month'">
+                <div
+                    [ngClass]="leadCount?.month?.differencePercentage > 0 ? 'trend-icon positive' : leadCount?.month?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="leadCount?.month?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.month?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="leadCount?.month?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer -->
+        <div class="kpi-card" style="cursor: pointer;" (click)="countNavigate('customer')">
+            <div class="kpi-content">
+                <h2 *ngIf="customerFilter == 'daily'">{{ customerCount?.daily?.current || '0' }}</h2>
+                <h2 *ngIf="customerFilter == 'week'">{{ customerCount?.week?.current || '0' }}</h2>
+                <h2 *ngIf="customerFilter == 'month'">{{ customerCount?.month?.current || '0' }}</h2>
+                <p>Customers
+                    <span *ngIf="customerFilter == 'daily'"
+                        [ngClass]="customerCount?.daily?.differencePercentage > 0 ? 'positive' : customerCount?.daily?.differencePercentage < 0 ? 'negative' : ''">{{
+                        customerCount?.daily?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="customerFilter == 'week'"
+                        [ngClass]="customerCount?.week?.differencePercentage > 0 ? 'positive' : customerCount?.week?.differencePercentage < 0 ? 'negative' : ''">{{
+                        customerCount?.week?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="customerFilter == 'month'"
+                        [ngClass]="customerCount?.month?.differencePercentage > 0 ? 'positive' : customerCount?.month?.differencePercentage < 0 ? 'negative' : ''">{{
+                        customerCount?.month?.differencePercentage || '0' }}%</span>
+                </p>
+            </div>
+            <div *ngIf="customerFilter == 'daily'">
+                <div
+                    [ngClass]="customerCount?.daily?.differencePercentage > 0 ? 'trend-icon positive' : customerCount?.daily?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="customerCount?.daily?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.daily?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.daily?.differencePercentage == 0"
+                            points="0,15 15,15 30,15 50,15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+
+            <div *ngIf="customerFilter == 'week'">
+                <div
+                    [ngClass]="customerCount?.week?.differencePercentage > 0 ? 'trend-icon positive' : customerCount?.week?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="customerCount?.week?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.week?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.week?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div *ngIf="customerFilter == 'month'">
+                <div
+                    [ngClass]="customerCount?.month?.differencePercentage > 0 ? 'trend-icon positive' : customerCount?.month?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="customerCount?.month?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.month?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="customerCount?.month?.differencePercentage == 0"
+                            points="0,15 15,15 30,15 50,15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booked Policies -->
+        <div class="kpi-card" style="cursor: pointer;" (click)="countNavigate('bookedLeads')">
+            <div class="kpi-content">
+                <h2 *ngIf="bookedLeadFilter == 'daily'">{{ bookedLeadCount?.daily?.current || '0' }}</h2>
+                <h2 *ngIf="bookedLeadFilter == 'week'">{{ bookedLeadCount?.week?.current || '0' }}</h2>
+                <h2 *ngIf="bookedLeadFilter == 'month'">{{ bookedLeadCount?.month?.current || '0' }}</h2>
+                <p>Booked Leads
+                    <span *ngIf="bookedLeadFilter == 'daily'"
+                        [ngClass]="bookedLeadCount?.daily?.differencePercentage > 0 ? 'positive' : bookedLeadCount?.daily?.differencePercentage < 0 ? 'negative' : ''">{{
+                        bookedLeadCount?.daily?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="bookedLeadFilter == 'week'"
+                        [ngClass]="bookedLeadCount?.week?.differencePercentage > 0 ? 'positive' : bookedLeadCount?.week?.differencePercentage < 0 ? 'negative' : ''">{{
+                        bookedLeadCount?.week?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="bookedLeadFilter == 'month'"
+                        [ngClass]="bookedLeadCount?.month?.differencePercentage > 0 ? 'positive' : bookedLeadCount?.month?.differencePercentage < 0 ? 'negative' : ''">{{
+                        bookedLeadCount?.month?.differencePercentage || '0' }}%</span>
+                </p>
+            </div>
+            <div *ngIf="bookedLeadFilter == 'daily'">
+                <div
+                    [ngClass]="bookedLeadCount?.daily?.differencePercentage > 0 ? 'trend-icon positive' : bookedLeadCount?.daily?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="bookedLeadCount?.daily?.differencePercentage > 0"
+                            points="0,20 15,15 30,5 50,10" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.daily?.differencePercentage < 0"
+                            points="0,10 15,15 30,20 50,25" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.daily?.differencePercentage == 0"
+                            points="0,15 15,15 30,15 50,15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+
+            <div *ngIf="bookedLeadFilter == 'week'">
+                <div
+                    [ngClass]="bookedLeadCount?.week?.differencePercentage > 0 ? 'trend-icon positive' : bookedLeadCount?.week?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="bookedLeadCount?.week?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.week?.differencePercentage < 0"
+                            points="0,10 15,15 30,20 50,25" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.week?.differencePercentage == 0"
+                            points="0,15 15,15 30,15 50,15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div *ngIf="bookedLeadFilter == 'month'">
+                <div
+                    [ngClass]="bookedLeadCount?.month?.differencePercentage > 0 ? 'trend-icon positive' : bookedLeadCount?.month?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="bookedLeadCount?.month?.differencePercentage > 0"
+                            points="0,20 15,15 30,5 50,10" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.month?.differencePercentage < 0"
+                            points="0,10 15,15 30,20 50,25" fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="bookedLeadCount?.month?.differencePercentage == 0"
+                            points="0,15 15,15 30,15 50,15" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales -->
+        <div class="kpi-card" style="cursor: pointer;" (click)="countNavigate('sales')">
+            <div class="kpi-content">
+                <h2 *ngIf="salesFilter == 'daily'">{{ salesCount?.daily?.current || '0' }}</h2>
+                <h2 *ngIf="salesFilter == 'week'">{{ salesCount?.week?.current || '0' }}</h2>
+                <h2 *ngIf="salesFilter == 'month'">{{ salesCount?.month?.current || '0' }}</h2>
+                <p>Sales
+                    <span *ngIf="salesFilter == 'daily'"
+                        [ngClass]="salesCount?.daily?.differencePercentage > 0 ? 'positive' : salesCount?.daily?.differencePercentage < 0 ? 'negative' : ''">{{
+                        salesCount?.daily?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="salesFilter == 'week'"
+                        [ngClass]="salesCount?.week?.differencePercentage > 0 ? 'positive' : salesCount?.week?.differencePercentage < 0 ? 'negative' : ''">{{
+                        salesCount?.week?.differencePercentage || '0' }}%</span>
+                    <span *ngIf="salesFilter == 'month'"
+                        [ngClass]="salesCount?.month?.differencePercentage > 0 ? 'positive' : salesCount?.month?.differencePercentage < 0 ? 'negative' : ''">{{
+                        salesCount?.month?.differencePercentage || '0' }}%</span>
+                </p>
+            </div>
+            <div *ngIf="salesFilter == 'daily'">
+                <div
+                    [ngClass]="salesCount?.daily?.differencePercentage > 0 ? 'trend-icon positive' : salesCount?.daily?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="salesCount?.daily?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.daily?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.daily?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+
+            <div *ngIf="salesFilter == 'week'">
+                <div
+                    [ngClass]="salesCount?.week?.differencePercentage > 0 ? 'trend-icon positive' : salesCount?.week?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="salesCount?.week?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.week?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.week?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+            <div *ngIf="salesFilter == 'month'">
+                <div
+                    [ngClass]="salesCount?.month?.differencePercentage > 0 ? 'trend-icon positive' : salesCount?.month?.differencePercentage < 0 ? 'trend-icon negative' : 'trend-icon neutral'">
+                    <svg viewBox="0 0 50 30" xmlns="http://www.w3.org/2000/svg">
+                        <polyline *ngIf="salesCount?.month?.differencePercentage > 0" points="0,20 15,15 30,5 50,10"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.month?.differencePercentage < 0" points="0,10 15,15 30,20 50,25"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                        <polyline *ngIf="salesCount?.month?.differencePercentage == 0" points="0,15 15,15 30,15 50,15"
+                            fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-container">
+
+        <!-- Bar Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <h3>Leads </h3>
+                </div>
+                <div class="chart-actions">
+                </div>
+            </div>
+            <div class="chart-content">
+                <app-chart [chartType]="'bar'" [chartData]="barChartData">
+                </app-chart>
+
+            </div>
+        </div>
+
+        <!-- Doghnut Chart -->
+        <div class="chart-card">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <h3>Costs </h3>
+                </div>
+                <div class="chart-actions">
+                </div>
+            </div>
+            <div class="chart-content">
+                <app-chart [chartType]="'doughnut'" [chartData]="pieChartData">
+                </app-chart>
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="color-box blue"></div>
+                        <div class="legend-text">Cost in time frame</div>
+                        <div class="legend-value">$41,017.77</div>
+                        <div class="legend-percent">34%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box green"></div>
+                        <div class="legend-text">Cost per application</div>
+                        <div class="legend-value">$57,907.44</div>
+                        <div class="legend-percent">48%</div>
+                    </div>
+                    <div class="legend-item">
+                        <div class="color-box orange"></div>
+                        <div class="legend-text">Cost per sale</div>
+                        <div class="legend-value">$21,715.29</div>
+                        <div class="legend-percent">18%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div *ngIf="host == 'localhost' || host == 'bpm.insurance24.in'" class="right_col dashboard_new">
+
+    <div class="dashboard-container">
+        <div class="dashboard-wrapper" [class.dark-theme]="isDarkMode">
+            <div class="container-fluid">
+                <!-- Header with Theme Toggle -->
+                <!-- <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="d-flex justify-content-between align-items-center dashboard-header">
+                            <div>
+                                <h1 class="dashboard-title mb-1">Insurance Broker Analytics</h1>
+                                <p class="dashboard-subtitle mb-0">Comprehensive business intelligence and performance
+                                    metrics</p>
+                            </div>
+                            <button class="btn btn-theme-toggle d-flex align-items-center gap-2"
+                                (click)="toggleTheme()">
+                                <i class="fas" [class.fa-moon]="!isDarkMode" [class.fa-sun]="isDarkMode"></i>
+                                {{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Business Overview Section -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center "
+                                    style="margin-bottom: 10px;">
+                                    <div class="business-div">
+                                        <div>
+                                            <h2 class="section-title mb-1">Business Overview</h2>
+                                            <p class="section-subtitle mb-0">Key performance indicators and revenue
+                                                metrics
+                                            </p>
+                                        </div>
+
+
+                                        <div class="theme-toggle-wrapper d-flex">
+                                            <button class="theme-tab-btn" [class.active]="!isDarkMode"
+                                                (click)="toggleTheme()">
+                                                <img src="/assets/images/night-mode (1).png" alt=""
+                                                    style="width: 20px; height: 20px;">
+                                            </button>
+
+                                            <button class="theme-tab-btn" [class.active]="isDarkMode"
+                                                (click)="toggleTheme()">
+                                                <img src="/assets/images/light-bulb.png" alt=""
+                                                    style="width: 20px; height: 20px;">
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="btn-group filter-buttons" role="group">
+                                        <button type="button" class="btn btn-filter"
+                                            [class.active]="selectedFilter === 'Day'" (click)="onFilterChange('Day')">
+                                            Day
+                                        </button>
+                                        <button type="button" class="btn btn-filter"
+                                            [class.active]="selectedFilter === 'Month'"
+                                            (click)="onFilterChange('Month')">
+                                            Month
+                                        </button>
+                                        <button type="button" class="btn btn-filter"
+                                            [class.active]="selectedFilter === 'Quarter'"
+                                            (click)="onFilterChange('Quarter')">
+                                            Quarter
+                                        </button>
+                                        <button type="button" class="btn btn-filter"
+                                            [class.active]="selectedFilter === 'Year'" (click)="onFilterChange('Year')">
+                                            Year
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Policy KPIs Grid -->
+                                <div class=" policy-kpi ">
+
+                                    <div class="product-cards tooltip1" *ngFor="let policy of policyKPIs">
+                                        <div class="card kpi-card">
+                                            <span class="tooltiptext"
+                                                [innerHTML]="policy.tooltipText || 'No booked policies'"></span>
+
+                                            <div class="kpi-icon">
+                                                <img [src]="getProductImage(policy.type)" width="40" height="40"
+                                                    alt="{{ policy.type }} Icon" />
+                                            </div>
+
+                                            <div>
+                                                <div>
+                                                    <div class="kpi-change" [class.positive]="policy.growth > 0"
+                                                        [class.negative]="policy.growth < 0">
+                                                        {{ policy.growth > 0 ? '+' : '' }}{{ policy.growth }}%
+                                                    </div>
+                                                    <h6 class="kpi-title">{{ policy.type }}</h6>
+                                                </div>
+                                            </div>
+
+                                            <div class="d-flex"
+                                                style="display: flex; justify-content: space-between; align-items: center; gap: 20px;">
+                                                <div>
+                                                    <div class="kpi-value">Booked: {{ policy.count | number }}</div>
+                                                    <div class="kpi-subtitle">QC Done: {{ policy.qcByDone | number }}</div>
+                                                    <div class="kpi-subtitle">Unbooked: {{ policy.unbooked | number }}</div>
+                                                    <div class="kpi-subtitle">Premium: {{ policy.premium }}</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+
+                                <!-- Charts Container - Horizontal Layout -->
+                                <div class="policy-kpi">
+                                    <div class="policy-count-chart">
+                                        <div class="card chart-card">
+                                            <div class="card-header d-flex justify-content-between align-items-center">
+                                                <h5 class="mb-0">Policy Count Trend (Multi-Axis)</h5>
+                                            </div>
+                                            <div class="">
+                                                <div class="chart-container">
+                                                    <canvas baseChart [data]="policyTrendData"
+                                                        [options]="policyTrendOptions" [type]="'line'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="policy-count-chart">
+                                        <div class="card chart-card">
+                                            <div class="card-header d-flex justify-content-between align-items-center">
+                                                <h5 class="mb-0">Net Premium Collection (Multi-Axis)</h5>
+                                            </div>
+                                            <div class="">
+                                                <div class="chart-container">
+                                                    <canvas baseChart [data]="netPremiumMultiAxisData"
+                                                        [options]="netPremiumMultiAxisOptions" [type]="'bar'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Analytics Section -->
+                <!-- <div class="row mb-4 mt-3" style="margin-top: 10px;">
+                    <div class="col-12">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <h2 class="section-title mb-1">Lead Analytics</h2>
+                                    <p class="section-subtitle mb-0">Quote requests, conversion funnel & pipeline
+                                        performance</p>
+                                </div>
+
+                                <div class="policy-kpi">
+                                    <div class="col-lg-4 col-md-6" *ngFor="let metric of leadMetrics"
+                                        style="width: 32.33%;">
+                                        <div class="card lead-card">
+                                            <div class="lead-card-body">
+                                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                                    <h6 class="lead-period">{{ metric.period }}</h6>
+                                                    <div class="conversion-rate"
+                                                        [class.high]="metric.conversionRate > 25">
+                                                        {{ metric.conversionRate }}% EPC
+                                                    </div>
+                                                </div>
+                                                <div class="row text-center lead-card-details">
+                                                    <div class="col-4">
+                                                        <div class="stat-value">{{ metric.quotes }}</div>
+                                                        <div class="stat-label">Quotes</div>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <div class="stat-value">{{ metric.leads }}</div>
+                                                        <div class="stat-label">Leads</div>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <div class="stat-value">{{ metric.conversions }}</div>
+                                                        <div class="stat-label">Conversions</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="policy-kpi">
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Lead Pipeline Funnel (Multi-Axis)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="leadFunnelMultiAxisData"
+                                                        [options]="leadFunnelMultiAxisOptions" [type]="'bar'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Renewal Pipeline (Multi-Axis)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="renewalPipelineMultiAxisData"
+                                                        [options]="renewalPipelineMultiAxisOptions" [type]="'bar'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Offline vs Digital Quotes</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="quotesComparisonData"
+                                                        [options]="quotesComparisonOptions" [type]="'doughnut'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Team Performance Section -->
+                <div *ngIf="loginType != 4" class="row mb-4" style="margin-top: 10px;">
+                    <div class="col-12">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <h2 class="section-title mb-1">Team Performance</h2>
+                                    <p class="section-subtitle mb-0">Agent rankings, channel partners & team comparisons
+                                    </p>
+                                </div>
+                                <div class="btn-group filter-buttons" role="group">
+                                    <button type="button" class="btn btn-filter"
+                                        [class.active]="performingFilter === 'netPremium'"
+                                        (click)="onFilterPerforming('netPremium')">
+                                        Net Premium
+                                    </button>
+                                    <button type="button" class="btn btn-filter"
+                                        [class.active]="performingFilter === 'policyCount'"
+                                        (click)="onFilterPerforming('policyCount')">
+                                        Policy Count
+                                    </button>
+                                </div>
+
+                                <!-- Top Performers -->
+                                <div class="policy-kpi">
+                                    <div class=" team-performance">
+                                        <div class="card leaderboard-card">
+                                            <div class="card-header d-flex justify-content-between align-items-center">
+                                                <h6 class="mb-0">Top Performing Agents</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="leaderboard hide-scrollbar ">
+                                                    <div class="leader-item"
+                                                        *ngFor="let agent of topAgents; let i = index"
+                                                        [class.top-performer]="i < 3">
+                                                        <div class="rank" [class.gold]="i === 0"
+                                                            [class.silver]="i === 1" [class.bronze]="i === 2">
+                                                            <i *ngIf="i === 0" class="fas fa-crown"></i>
+                                                            <span *ngIf="i > 0">{{ i + 1 }}</span>
+                                                        </div>
+                                                        <div class="agent-info flex-grow-1">
+                                                            <div class="agent-name">{{ agent.name }}</div>
+                                                            <div class="agent-sales">{{ agent.displayValue }}</div>
+                                                        </div>
+                                                        <div class="performance-bar">
+                                                            <div class="progress">
+                                                                <div class="progress-bar"
+                                                                    [style.width.%]="agent.percentage"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" team-performance" style="width: 49%;">
+                                        <div class="card leaderboard-card">
+                                            <div class="card-header d-flex justify-content-between align-items-center">
+                                                <h6 class="mb-0">Top Performing Employees</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="leaderboard hide-scrollbar">
+                                                    <div class="leader-item"
+                                                        *ngFor="let employee of topEmployees; let i = index"
+                                                        [class.top-performer]="i < 3">
+                                                        <div class="rank" [class.gold]="i === 0"
+                                                            [class.silver]="i === 1" [class.bronze]="i === 2">
+                                                            <i *ngIf="i === 0" class="fas fa-crown"></i>
+                                                            <span *ngIf="i > 0">{{ i + 1 }}</span>
+                                                        </div>
+                                                        <div class="agent-info flex-grow-1">
+                                                            <div class="agent-name">{{ employee.name }}</div>
+                                                            <div class="agent-sales">{{ employee.displayValue}}</div>
+                                                        </div>
+                                                        <div class="performance-bar">
+                                                            <div class="progress">
+                                                                <div class="progress-bar"
+                                                                    [style.width.%]="employee.percentage"></div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Performance Charts with Multi-Axis -->
+                                <div class="policy-kpi">
+                                    <div *ngIf="hasChartData(channelPartnerData)" class="team-performance">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Channel Partner Stats</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="channelPartnerData"
+                                                        [options]="channelPartnerOptions" [type]="'pie'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="team-performance" *ngIf="hasChartData(employeeData)">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Employee Stats</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="employeeData"
+                                                        [options]="channelPartnerOptions" [type]="'pie'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- <div class="" style="width: 32%;">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Team Comparison (Multi-Axis)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="teamComparisonMultiAxisData"
+                                                        [options]="teamComparisonMultiAxisOptions" [type]="'bar'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="" style="width: 32%;">
+                                        <div class="card chart-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Earnings Breakdown (Multi-Axis)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="chart-container small">
+                                                    <canvas baseChart [data]="earningsBreakdownMultiAxisData"
+                                                        [options]="earningsBreakdownMultiAxisOptions" [type]="'bar'">
+                                                    </canvas>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support & Service Center Section -->
+                <div *ngIf="loginType != 4" class="row mb-4 " style="margin-top: 10px;">
+                    <div class="col-12">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <h2 class="section-title mb-1">Support & Service Center</h2>
+                                    <p class="section-subtitle mb-0">Claims, endorsements, SLA KPIs & service requests
+                                    </p>
+                                </div>
+
+                                <!-- SLA KPIs -->
+                                <!-- <div class="policy-kpi">
+                                    <div class="col-lg-3 col-md-6" style="width:24%;">
+                                        <div class=" sla-card">
+                                            <div class="text-center">
+                                                <div class="sla-title">First Response Time</div>
+                                                <div class="sla-value">{{ slaKPIs.firstResponseTime }}</div>
+                                                <div class="sla-status good">Within SLA</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6" style="width:24%;">
+                                        <div class=" sla-card">
+                                            <div class=" text-center">
+                                                <div class="sla-title">Resolution Time</div>
+                                                <div class="sla-value">{{ slaKPIs.resolutionTime }}</div>
+                                                <div class="sla-status excellent">Excellent</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6" style="width:24%;">
+                                        <div class=" sla-card">
+                                            <div class=" text-center">
+                                               
+                                                <div class="sla-title">Customer Satisfaction</div>
+                                                <div class="sla-value">{{ slaKPIs.customerSatisfaction }}</div>
+                                                <div class="sla-status excellent">Outstanding</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-3 col-md-6" style="width:24%;">
+                                        <div class="sla-card">
+                                            <div class=" text-center">
+                                                <div class="sla-title">Tickets Resolved</div>
+                                                <div class="sla-value">{{ slaKPIs.ticketsResolved }}</div>
+                                                <div class="sla-status good">Above Target</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+                                <!-- Claims Status Timeline -->
+                                <div class="policy-kpi">
+                                    <div class="claims-status">
+                                        <div class="card timeline-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Claims Status Timeline</h6>
+                                            </div>
+                                            <div class="">
+                                                <div class="timeline Claims">
+                                                    <div class="timeline-item " *ngFor="let status of claimsTimeline">
+                                                        <div class="timeline-marker" [class]="status.status">
+                                                            <i class="fas" [class]="status.icon"></i>
+                                                        </div>
+                                                        <div class="timeline-content">
+                                                            <div>
+                                                                <h6 class="timeline-title">{{ status.title }}</h6>
+                                                                <p class="timeline-description">{{ status.description }}
+                                                                </p>
+                                                            </div>
+
+                                                            <div class="timeline-stats">
+                                                                <span class="stat-badge">{{ status.count }}
+                                                                    Claims</span>
+                                                                <span class="stat-percentage">{{ status.percentage
+                                                                    }}%</span>
+                                                            </div>
+                                                            <!-- <small class="timeline-time">{{ status.lastUpdated |
+                                                                date:'short' }}</small> -->
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Endorsements Breakdown -->
+                                    <div class="claims-status">
+                                        <div class="card endorsements-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Endorsements Breakdown</h6>
+                                            </div>
+                                            <div class="">
+                                                <div class="endorsements-grid">
+                                                    <div class="endorsement-item"
+                                                        *ngFor="let endorsement of endorsementsBreakdown">
+                                                        <div class="endorsement-header">
+                                                            <div class="endorsement-icon">
+                                                                <i class="fas" [class]="endorsement.icon"></i>
+                                                            </div>
+                                                            <div class="endorsement-info">
+                                                                <h6 class="endorsement-title">{{ endorsement.type }}
+                                                                </h6>
+                                                                <p class="endorsement-subtitle">{{
+                                                                    endorsement.description }}</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="endorsement-stats">
+                                                            <div class="stat-item raised">
+                                                                <span class="stat-label">Raised</span>
+                                                                <span class="stat-value">{{ endorsement.raised }}</span>
+                                                            </div>
+                                                            <div class="stat-item progress">
+                                                                <span class="stat-label in-Progress">In-Progress</span>
+                                                                <span class="stat-value">{{ endorsement.inProgress
+                                                                    }}</span>
+                                                            </div>
+                                                            <div class="stat-item settled">
+                                                                <span class="stat-label">Settled</span>
+                                                                <span class="stat-value">{{ endorsement.settled
+                                                                    }}</span>
+                                                            </div>
+                                                            <div class="stat-item rejected">
+                                                                <span class="stat-label">Rejected</span>
+                                                                <span class="stat-value">{{ endorsement.rejected
+                                                                    }}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="endorsement-chart">
+                                                            <div class="progress-stack">
+                                                                <div class="progress-segment raised"
+                                                                    [style.width.%]="endorsement.raisedPercentage">
+                                                                </div>
+                                                                <div class="progress-segment progress"
+                                                                    [style.width.%]="endorsement.progressPercentage">
+                                                                </div>
+                                                                <div class="progress-segment settled"
+                                                                    [style.width.%]="endorsement.settledPercentage">
+                                                                </div>
+                                                                <div class="progress-segment rejected"
+                                                                    [style.width.%]="endorsement.rejectedPercentage">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Recent Support Tickets Table -->
+                                <!-- <div class="card table-card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h6 class="mb-0">Recent Support Tickets</h6>
+                                        <div class="d-flex align-items-center gap-3">
+                                            <span class="ticket-summary">{{ supportTicketsSummary.open }} Open | {{
+                                                supportTicketsSummary.closed }} Closed</span>
+                                            <button class="btn btn-sm btn-outline-primary text-dark"
+                                                style="color: #000;" (click)="viewAllTickets()">View All</button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover support-table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Ticket ID</th>
+                                                        <th>Type</th>
+                                                        <th>Customer</th>
+                                                        <th>Status</th>
+                                                        <th>Priority</th>
+                                                        <th>Created</th>
+                                                        <th>Actions</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr *ngFor="let ticket of supportData">
+                                                        <td>
+                                                            <span class="ticket-id">{{ ticket.id }}</span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge badge-type"
+                                                                [class]="'badge-' + ticket.type.toLowerCase()">
+                                                                {{ ticket.type }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <div class="customer-info">
+                                                                <span class="customer-name">{{ ticket.customer }}</span>
+                                                                <small class="customer-email">{{ ticket.customerEmail
+                                                                    }}</small>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge badge-status"
+                                                                [class]="'badge-status-' + ticket.status.toLowerCase().replace('-', '')">
+                                                                {{ ticket.status }}
+                                                            </span>
+                                                        </td>
+                                                        <td>
+                                                            <span class="badge badge-priority"
+                                                                [class]="'badge-priority-' + ticket.priority.toLowerCase()">
+                                                                {{ ticket.priority }}
+                                                            </span>
+                                                        </td>
+                                                        <td>{{ ticket.created | date:'short' }}</td>
+                                                        <td>
+                                                            <div class="btn-group btn-group-sm">
+                                                                <button class="btn btn-outline-primary btn-sm"
+                                                                    (click)="viewTicket(ticket.id)">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </button>
+                                                                <button class="btn btn-outline-secondary btn-sm"
+                                                                    (click)="editTicket(ticket.id)">
+                                                                    <i class="fas fa-edit"></i>
+                                                                </button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Battle Dashboard Section -->
+                <!-- <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="card dashboard-card">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <h2 class="section-title mb-1">Sales Battle Dashboard</h2>
+                                    <p class="section-subtitle mb-0">Competitive analysis, performance battles &
+                                        strategic insights</p>
+                                </div>
+
+                             
+                                <div class="policy-kpi">
+                                    <div class="col-lg-3 col-md-6" *ngFor="let metric of battleMetrics"
+                                        style="width:24%;">
+                                        <div class="card battle-metric-card">
+                                            <div class="card-body">
+                                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <div class="battle-icon">
+                                                        <i class="fas fa-chart-line"></i>
+                                                    </div>
+                                                    <div class="battle-trend" [class.positive]="metric.change > 0"
+                                                        [class.negative]="metric.change < 0">
+                                                        <i class="fas" [class.fa-trending-up]="metric.change > 0"
+                                                            [class.fa-trending-down]="metric.change < 0"></i>
+                                                    </div>
+                                                </div>
+                                                <h6 class="battle-title">{{ metric.label }}</h6>
+                                                <div class="battle-value">{{ metric.value }}</div>
+                                                <div class="battle-change" [class.positive]="metric.change > 0"
+                                                    [class.negative]="metric.change < 0">
+                                                    {{ metric.change > 0 ? '+' : '' }}{{ metric.change }}% vs Last
+                                                    Period
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="policy-kpi">
+                                    <div class="col-lg-6" style="width: 49%;">
+                                        <div class="card battle-comparison-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Policy Count Battle (LM vs TM)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="battle-comparison">
+                                                    <div class="battle-side last-month">
+                                                        <div class="battle-label">Last Month</div>
+                                                        <div class="battle-number">{{
+                                                            salesComparisonData.lastMonth.policies | number }}</div>
+                                                        <div class="battle-bar">
+                                                            <div class="battle-progress"
+                                                                [style.width.%]="getSalesPercentage('lastMonth', 'policies')">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="battle-vs">
+                                                        <div class="vs-circle">VS</div>
+                                                        <div class="battle-winner"
+                                                            *ngIf="salesComparisonData.thisMonth.policies > salesComparisonData.lastMonth.policies">
+                                                            <i class="fas fa-trophy text-warning"></i>
+                                                            <span>This Month Wins!</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="battle-side this-month">
+                                                        <div class="battle-label">This Month</div>
+                                                        <div class="battle-number">{{
+                                                            salesComparisonData.thisMonth.policies | number }}</div>
+                                                        <div class="battle-bar">
+                                                            <div class="battle-progress"
+                                                                [style.width.%]="getSalesPercentage('thisMonth', 'policies')">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6" style="width: 49%;">
+                                        <div class="card battle-comparison-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Premium Collection Battle (LM vs TM)</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="battle-comparison">
+                                                    <div class="battle-side last-month">
+                                                        <div class="battle-label">Last Month</div>
+                                                        <div class="battle-number">{{
+                                                            salesComparisonData.lastMonth.premium |
+                                                            currency:'INR':'symbol':'1.0-0' }}</div>
+                                                        <div class="battle-bar">
+                                                            <div class="battle-progress"
+                                                                [style.width.%]="getSalesPercentage('lastMonth', 'premium')">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="battle-vs">
+                                                        <div class="vs-circle">VS</div>
+                                                        <div class="battle-winner"
+                                                            *ngIf="salesComparisonData.thisMonth.premium > salesComparisonData.lastMonth.premium">
+                                                            <i class="fas fa-trophy text-warning"></i>
+                                                            <span>This Month Wins!</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="battle-side this-month">
+                                                        <div class="battle-label">This Month</div>
+                                                        <div class="battle-number">{{
+                                                            salesComparisonData.thisMonth.premium |
+                                                            currency:'INR':'symbol':'1.0-0' }}</div>
+                                                        <div class="battle-bar">
+                                                            <div class="battle-progress"
+                                                                [style.width.%]="getSalesPercentage('thisMonth', 'premium')">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="policy-kpi">
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card partner-battle-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Partner Acquisition Race</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="acquisition-race">
+                                                    <div class="race-item" *ngFor="let team of partnerAcquisitionRace">
+                                                        <div class="race-team">
+                                                            <span class="team-name">{{ team.teamName }}</span>
+                                                            <span class="team-score">{{ team.acquisitions }}</span>
+                                                        </div>
+                                                        <div class="race-bar">
+                                                            <div class="race-progress" [style.width.%]="team.percentage"
+                                                                [class]="team.rank === 1 ? 'winner' : ''"></div>
+                                                        </div>
+                                                        <div class="race-rank"
+                                                            [class]="team.rank === 1 ? 'first' : team.rank === 2 ? 'second' : 'third'">
+                                                            #{{ team.rank }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card activation-battle-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Partner Activation Status</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="activation-stats">
+                                                    <div class="activation-item active">
+                                                        <div class="activation-icon">
+                                                            <i class="fas fa-check-circle"></i>
+                                                        </div>
+                                                        <div class="activation-info">
+                                                            <div class="activation-count">{{ partnerActivations.active
+                                                                }}</div>
+                                                            <div class="activation-label">Active Partners</div>
+                                                            <div class="activation-percentage">{{
+                                                                getActivationPercentage('active') }}%</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="activation-item pending">
+                                                        <div class="activation-icon">
+                                                            <i class="fas fa-clock"></i>
+                                                        </div>
+                                                        <div class="activation-info">
+                                                            <div class="activation-count">{{ partnerActivations.pending
+                                                                }}</div>
+                                                            <div class="activation-label">Pending</div>
+                                                            <div class="activation-percentage">{{
+                                                                getActivationPercentage('pending') }}%</div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="activation-item dormant">
+                                                        <div class="activation-icon">
+                                                            <i class="fas fa-pause-circle"></i>
+                                                        </div>
+                                                        <div class="activation-info">
+                                                            <div class="activation-count">{{ partnerActivations.dormant
+                                                                }}</div>
+                                                            <div class="activation-label">Dormant</div>
+                                                            <div class="activation-percentage">{{
+                                                                getActivationPercentage('dormant') }}%</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-4" style="width: 32.33%;">
+                                        <div class="card battle-leaderboard-card">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Monthly Battle Leaderboard</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="battle-leaderboard">
+                                                    <div class="leaderboard-item"
+                                                        *ngFor="let leader of battleLeaderboard; let i = index">
+                                                        <div class="leader-rank"
+                                                            [class]="i === 0 ? 'champion' : i === 1 ? 'runner-up' : 'participant'">
+                                                            <i *ngIf="i === 0" class="fas fa-crown"></i>
+                                                            <span *ngIf="i > 0">{{ i + 1 }}</span>
+                                                        </div>
+                                                        <div class="leader-info">
+                                                            <div class="leader-name">{{ leader.name }}</div>
+                                                            <div class="leader-achievement">{{ leader.achievement }}
+                                                            </div>
+                                                        </div>
+                                                        <div class="leader-score">{{ leader.score }}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+
+</div>

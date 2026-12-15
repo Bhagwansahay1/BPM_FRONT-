@@ -1,0 +1,177 @@
+<div class="drawer-container" [ngClass]="{ open: isDetailDrawerOpen }">
+  <div class="drawer-overlay"></div>
+
+  <div class="drawer-content">
+    <!-- Header -->
+    <div class="drawer-header d-flex justify-content-between align-items-center">
+      <h2 class="text-primary font-weight-bold">
+        {{ detailsHeading }}
+      </h2>
+      <button type="button" class="close-btn btn btn-light border" (click)="close()">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <!-- CRM Heading -->
+    <h4 *ngIf="bpmHeading === 'CRM'" class="drawer-header d-flex justify-content-between align-items-center">
+      CRM (Continue with Telecaller)
+    </h4>
+
+    <!-- Main Content -->
+    <div class="drawer-body p-3">
+      <div id="wizard" class="form_wizard wizard_horizontal">
+
+        <!-- Redesigned sections to show field names once with grouped values -->
+        <!-- Dynamic Sections -->
+        <div class="x_panel mb-4" *ngFor="let section of getGroupKeys(groupedFields)">
+          <h4 class="text-primary mt-3 mb-3 pb-2 border-bottom">{{ section }}</h4>
+
+          <!-- New grid layout showing field names as headers with values below -->
+          <div class="field-grid">
+            <div class="field-item" *ngFor="let fieldGroup of getGroupedByLabel(groupedFields[section])">
+              <div class="field-label font-weight-bold text-muted mb-2">{{ fieldGroup.label }}</div>
+              <div class="field-values">
+                <div class="value-item" *ngFor="let item of fieldGroup.values">
+                  {{ item }}
+                </div>
+                <div class="value-item text-muted" *ngIf="fieldGroup.values.length === 0">
+                  N/A
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- HISTORY SECTIONS -->
+        <!-- <div class="x_panel mb-4" *ngFor="let h of historyGrouped; let i = index">
+
+          <h3 class="text-danger mt-4 mb-3">
+            History #{{ i + 1 }}
+            <small class="text-muted">(Saved At: {{ h.savedAt }})</small>
+          </h3>
+
+          <div *ngFor="let section of getGroupKeys(h.grouped)">
+            <h5 class="text-primary mt-3 mb-2 border-bottom">{{ section }}</h5>
+
+            <div class="field-grid">
+              <div class="field-item" *ngFor="let fieldGroup of getGroupedByLabel(h.grouped[section])">
+                <div class="field-label font-weight-bold text-muted mb-2">
+                  {{ fieldGroup.label }}
+                </div>
+
+                <div class="field-values">
+                  <div class="value-item" *ngFor="let item of fieldGroup.values">
+                    {{ item }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div> -->
+
+        <!-- HISTORY SECTIONS -->
+        <!-- HISTORY SECTIONS - NOW IN ACCORDION -->
+        <div class="accordion" id="historyAccordion">
+
+          <div class="accordion-item" *ngFor="let h of historyGrouped; let i = index">
+
+            <!-- Accordion Header -->
+            <h2 class="accordion-header" id="heading{{i}}">
+              <button class="accordion-button collapsed history-accordion-btn" type="button"
+                (click)="toggleAccordion(i)" [class.collapsed]="!isAccordionOpen[i]">
+                History {{ i + 1 }}
+                <small class="text-muted ms-2">(Saved At: {{ h.savedAt }})</small>
+              </button>
+            </h2>
+
+            <!-- Accordion Body -->
+            <div [id]="'collapse' + i" class="accordion-collapse" [class.show]="isAccordionOpen[i]">
+              <div class="accordion-body history-box">
+
+                <div *ngFor="let section of getGroupKeys(h.grouped)">
+
+                  <h5 class="history-section-title">{{ section }}</h5>
+
+                  <div class="field-grid">
+                    <div class="field-item" *ngFor="let fieldGroup of getGroupedByLabel(h.grouped[section])">
+                      <div class="field-label">{{ fieldGroup.label }}</div>
+
+                      <div class="field-values">
+                        <div class="value-item" *ngFor="let item of fieldGroup.values">
+                          {{ item }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- KYC Documents Section -->
+        <div class="x_panel mb-4" *ngIf="kycDocuments && kycDocuments.length > 0">
+          <h4 class="text-primary mt-3 mb-3 pb-2 border-bottom">KYC Documents</h4>
+          <div class="field-grid">
+            <div class="field-item" *ngFor="let doc of kycDocuments">
+              <div class="field-label font-weight-bold text-muted mb-2">{{ doc.key }}</div>
+              <div class="field-values">
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc.value)" class="value-item text-primary">
+                  View Document
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vehicle/Claim Documents Section -->
+        <div class="x_panel mb-4" *ngIf="claimDocuments && claimDocuments.length > 0">
+          <h4 class="text-primary mt-3 mb-3 pb-2 border-bottom">Vehicle Documents</h4>
+          <div class="field-grid">
+            <div class="field-item" *ngFor="let doc of claimDocuments">
+              <div class="field-label font-weight-bold text-muted mb-2">{{ doc.key }}</div>
+              <div class="field-values">
+                <a href="javascript:void(0)" (click)="openDecryptedLink(doc.value)" class="value-item text-primary">
+                  View Document
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action History / Remarks Section -->
+        <!-- <div *ngIf="remarkList && remarkList.length > 0" class="x_panel mb-4">
+          <h4 class="text-primary mt-3 mb-3 pb-2 border-bottom">Action History</h4>
+          <div class="table-responsive">
+            <table class="table table-hover table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>Remark By</th>
+                  <th>Remark</th>
+                  <th>Status</th>
+                  <th>Date & Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let row of remarkList">
+                  <td>{{ row.userName }}</td>
+                  <td>{{ row.remark }}</td>
+                  <td>{{ row.status }}</td>
+                  <td>{{ row.date }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div> -->
+
+      </div>
+    </div>
+  </div>
+</div>

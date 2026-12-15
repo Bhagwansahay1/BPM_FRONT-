@@ -1,0 +1,144 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <div class="x_title">
+                <h2>Exam</h2>
+                
+                <!-- <div>
+                    <h2>Time : 1 Hour</h2> 
+                    <h2>Remaining Time : 01:00:44</h2>
+                </div> -->
+
+                <div class="title_right" style="text-align: right;">
+                    <button type="button" class="btn btn-box-tool btn btn-success">
+                        Total Time 1:00 Hrs  <i style="color:#000;" class="fa fa-clock-o"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-box-tool">
+                        Remaining Time : {{display}}   <i style="color:#000;" class="fa fa-clock-o"></i>
+                    </button>
+                </div>
+
+                <div class="clearfix"></div>
+              </div>
+
+         
+              
+              <div class="x_content">
+
+                    <div class="row" *ngIf="questions?.length != 0">
+
+                        <div class="col-sm-8">
+                            <div class="row">
+                                <div class="col-sm-12" style="text-align: left;"><h2>Question : {{activeQuestion+1}}</h2></div>
+
+                                <div class="col-sm-12">
+                                    <label class="form-check-label">
+                                       {{questions[activeQuestion]['title']}}
+                                    </label>   
+                                </div>
+
+                                <div class="col-sm-12">
+                                    <hr>
+                                    <div class="">
+                                        <input type="radio" id="radio1" [(ngModel)]="questions[activeQuestion]['user_answer']" value="1">
+                                        &nbsp;&nbsp;
+                                        <label class="form-check-label" for="radio1">
+                                            {{questions[activeQuestion]['option_1']}}
+                                        </label>
+                                     </div>
+
+                                     <div class="">
+                                        <input type="radio" id="radio2" [(ngModel)]="questions[activeQuestion]['user_answer']" value="2">
+                                        &nbsp;&nbsp;
+                                        <label class="form-check-label" for="radio2">
+                                            {{questions[activeQuestion]['option_2']}}
+                                        </label>
+                                     </div>
+
+                                     <div class="">
+                                        <input type="radio" id="radio3" [(ngModel)]="questions[activeQuestion]['user_answer']" value="3">
+                                        &nbsp;&nbsp;
+                                        <label class="form-check-label" for="radio3">
+                                            {{questions[activeQuestion]['option_3']}}
+                                        </label>
+                                     </div>
+
+
+                                     <div class="">
+                                        <input type="radio" id="radio4" [(ngModel)]="questions[activeQuestion]['user_answer']" value="4">
+                                        &nbsp;&nbsp;
+                                        <label class="form-check-label" for="radio4">
+                                            {{questions[activeQuestion]['option_4']}}
+                                        </label>
+                                     </div>
+                                </div>
+
+                            </div>
+                        </div> 
+
+                        <div class="col-sm-4">
+                            <div class="row">
+
+                                <div class="col-sm-12"><h2>Questions</h2></div>
+
+                                <div style="margin-right:10px;text-align: center;" *ngFor="let row of questions; let i=index;" class="col-sm-1">
+                                    
+                                    <button *ngIf="row.question_status==1" type="button" (click)="goToQuestion(i)" class="btn btn-info">{{i+1}}</button>
+                                    <button *ngIf="row.question_status==2" type="button" (click)="goToQuestion(i)" class="btn btn-warning">{{i+1}}</button>
+                                    <button *ngIf="row.question_status==3" type="button" (click)="goToQuestion(i)" class="btn btn-danger">{{i+1}}</button>
+
+                                </div> 
+
+                                <div class="col-sm-12">
+                                    <hr>
+                                    <h2>Summary</h2>
+
+                                    <button type="button" class="btn btn-danger">Un-Answered ({{un_answered}})</button>
+                                    <button type="button" class="btn btn-warning">Review ({{review}})</button>
+                                    <button type="button" class="btn btn-info">Answered ({{answered}})</button>
+
+                                    <hr>
+
+                                    <button (click)="FinishExam()" type="button" class="btn btn-info">Finish Exam</button>
+                                    
+                                    
+                                </div>
+
+                                
+                                 
+
+                            </div>    
+                        </div>
+                        
+
+                        <div class="col-sm-8">
+                            <hr>
+                            <div style="text-align: left;float: left;">
+                                <button [disabled]="(activeQuestion==0)?true:false" (click)="Previous()" type="button" class="btn btn-warning">Previous</button>
+                            </div>
+                            <div style="text-align: right;">
+                                <button (click)="SaveAndNext()" type="button" class="btn btn-info">Save & Next</button>
+                            </div>
+                            
+                        </div>
+
+                    </div>
+                
+              </div>
+
+              
+
+
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  

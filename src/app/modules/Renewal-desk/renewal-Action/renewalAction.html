@@ -1,0 +1,374 @@
+<div class="right_col" role="main" [@slideInPage]>
+  <div id="wizard" class="form_wizard wizard_horizontal">
+    <!-- Header Panel -->
+    <div class="x_panel header-panel">
+      <h4 style="font-size: 20px !important; color: #000">
+        Renewal Action
+      </h4>
+      <div class="icon-actions" role="group" aria-label="Contact actions"
+        style="float:right; display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-light" aria-label="Call">
+          <mat-icon>call</mat-icon>
+        </button>
+        <button type="button" class="btn btn-light" aria-label="Send SMS">
+          <mat-icon>sms</mat-icon>
+        </button>
+        <button type="button" class="btn btn-light" aria-label="Send Email">
+          <mat-icon>email</mat-icon>
+        </button>
+      </div>
+      <button (click)="goBack()" class="btn btn-info" type="button">
+        Back <i class="fa fa-reply"></i>
+      </button>
+    </div>
+
+    <!-- Main Content: Two-Column Layout -->
+    <div class="main-container">
+
+      <!-- Left Panel: Details (Scrollable) -->
+      <div class="left-panel">
+        <div class="details-content">
+
+          <!-- Customer, Vehicle, Policy Details -->
+          <div class="detail-section" *ngFor="let section of getGroupKeys(groupedFields)">
+            <div class="section-header" (click)="toggleSection(section)">
+              <h4 class="section-title">
+                <mat-icon class="expand-icon" [class.expanded]="expandedSections[section]">
+                  {{ expandedSections[section] ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+                {{ section }}
+              </h4>
+            </div>
+
+            <div class="section-content" [class.collapsed]="!expandedSections[section]">
+              <div class="detail-grid">
+                <div class="detail-item" *ngFor="let field of groupedFields[section]">
+                  <div class="detail-label">{{ field.label }}</div>
+                  <div class="detail-value">{{ field.value || '-' }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KYC Documents -->
+          <div class="detail-section" *ngIf="kycDocuments.length">
+            <div class="section-header" (click)="toggleSection('kyc_documents')">
+              <h4 class="section-title">
+                <mat-icon class="expand-icon" [class.expanded]="expandedSections['kyc_documents']">
+                  {{ expandedSections['kyc_documents'] ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+                KYC Documents
+              </h4>
+            </div>
+
+            <div class="section-content" [class.collapsed]="!expandedSections['kyc_documents']">
+              <div class="document-list">
+                <div class="document-item" *ngFor="let item of kycDocuments">
+                  <div class="document-name">{{ item.key }}</div>
+                  <div class="document-action">
+                    <button class="btn btn-sm btn-outline-primary" (click)="openDecryptedLink(item.value)">
+                      <mat-icon>visibility</mat-icon>
+                      View
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vehicle Documents -->
+          <div class="detail-section" *ngIf="claimDocuments.length">
+            <div class="section-header" (click)="toggleSection('vehicle_documents')">
+              <h4 class="section-title">
+                <mat-icon class="expand-icon" [class.expanded]="expandedSections['vehicle_documents']">
+                  {{ expandedSections['vehicle_documents'] ? 'expand_less' : 'expand_more' }}
+                </mat-icon>
+                Vehicle Documents
+              </h4>
+            </div>
+
+            <div class="section-content" [class.collapsed]="!expandedSections['vehicle_documents']">
+              <div class="document-list">
+                <div class="document-item" *ngFor="let item of claimDocuments">
+                  <div class="document-name">{{ item.key }}</div>
+                  <div class="document-action">
+                    <button class="btn btn-sm btn-outline-primary" (click)="openDecryptedLink(item.value)">
+                      <mat-icon>visibility</mat-icon>
+                      View
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Panel: Form (Fixed) -->
+      <div class="right-panel">
+        <div class="form-container">
+          <form [formGroup]="form_I" (ngSubmit)="submitForm1()">
+
+            <div class="form-header">
+              <h4 class="form-title">
+                <mat-icon>edit</mat-icon>
+                Action Details
+              </h4>
+            </div>
+
+            <div class="form-content">
+              <!-- Form Fields -->
+              <div class="form-grid">
+                <ng-container *ngFor="let item of visibleFields; let i = index">
+                  <div class="form-field" [class.full-width]="item.keyName === 'remark'">
+                    <label class="field-label">
+                      {{ item.label }}
+                      <span class="required-asterisk" *ngIf="item.isMandatory">*</span>
+                    </label>
+
+                    <!-- Textarea for remark -->
+                    <ng-container *ngIf="item.keyName === 'remark' else normalField">
+                      <textarea class="form-control" rows="4" [formControlName]="item.keyName"
+                        [placeholder]="item.label" [readonly]="item.isDisabled">
+                      </textarea>
+                    </ng-container>
+
+                    <ng-template #normalField>
+                      <ng-container *ngIf="item.keyName === 'follow_up_date' && form_I.get('status')?.value === 'FOLLOW_UP'; else notFollowUpDate">
+                        <input type="date"
+                               class="form-control"
+                               formControlName="follow_up_date"
+                               [min]="minDate" />
+                        <div class="validation-error" *ngIf="isSubmitted_I && form_I.get('follow_up_date')?.invalid">
+                          Date is required
+                        </div>
+                      </ng-container>
+                      <ng-template #notFollowUpDate>
+                        <ng-container *ngIf="item.keyName === 'follow_up_time' && form_I.get('status')?.value === 'FOLLOW_UP'; else defaultSwitch">
+                          <div class="time-picker">
+                            <div class="time-display" (click)="toggleTimePanel()" tabindex="0">
+                              <span>{{ getSelectedTimeLabel() || 'Select time' }}</span>
+                              <mat-icon>schedule</mat-icon>
+                            </div>
+
+                            <div class="time-panel" *ngIf="timePanelOpen">
+                              <div class="col hours">
+                                <div class="time-option"
+                                     *ngFor="let h of hourList"
+                                     [class.selected]="h === selectedHour"
+                                     (click)="selectHour(h)">
+                                  {{ h }}
+                                </div>
+                              </div>
+                              <div class="col minutes">
+                                <div class="time-option"
+                                     *ngFor="let m of minuteList"
+                                     [class.selected]="m === selectedMinute"
+                                     (click)="selectMinute(m)">
+                                  {{ m }}
+                                </div>
+                              </div>
+                              <div class="col meridiem">
+                                <div class="time-option"
+                                     [class.selected]="selectedMeridiem === 'AM'"
+                                     (click)="selectMeridiem('AM')">AM</div>
+                                <div class="time-option"
+                                     [class.selected]="selectedMeridiem === 'PM'"
+                                     (click)="selectMeridiem('PM')">PM</div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- 
+                          <div class="selected-time-pill" *ngIf="getSelectedTimeLabel()">
+                            <span>{{ getSelectedTimeLabel() }}</span>
+                            <mat-icon>schedule</mat-icon>
+                          </div> -->
+
+                          <div class="validation-error" *ngIf="isSubmitted_I && form_I.get('follow_up_time')?.invalid">
+                            Time is required
+                          </div>
+                        </ng-container>
+                        <ng-template #defaultSwitch>
+                          <ng-container [ngSwitch]="item.inputType">
+
+                            <!-- Dropdown -->
+                            <mat-select *ngSwitchCase="'dropDown'" class="form-control" formControlName="{{ item.keyName }}"
+                              (selectionChange)="getSelectedOption($event, item.keyName)">
+                              <mat-option style="background-color: #fff">
+                                <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{ standalone: true }"
+                                  placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                                  (ngModelChange)="getOptionChange($event, item.keyName)">
+                                </ngx-mat-select-search>
+                              </mat-option>
+                              <ng-container *ngIf="item.keyName === 'status'">
+                                <mat-option *ngFor="let option of renewalStatusData | search: searchTxt" [value]="option.value">
+                                  {{ option.key }}
+                                </mat-option>
+                              </ng-container>
+
+                               <ng-container *ngIf="item.keyName === 'new_insurer_name'">
+                                <mat-option *ngFor="let option of insurersData | search: searchTxt" [value]="option.name">
+                                  {{ option.name }}
+                                </mat-option>
+                              </ng-container>
+                            </mat-select>
+
+                            <!-- DateTime Input -->
+                            <input *ngSwitchCase="'datetime-local'"
+                                   type="datetime-local"
+                                   class="form-control"
+                                   formControlName="follow_up_dt"
+                                   [min]="minDateTimeLocal"
+                                   [readonly]="item.isDisabled"
+                                   (input)="sanitizeInput($event, item.keyName, item.regex)" />
+
+                            <!-- File Input -->
+                            <div *ngSwitchCase="'file'" class="file-upload">
+                              <input (change)="UploadDocss($event, item.keyName, 'regular')" type="file"
+                                     class="form-control" [formControlName]="item.keyName">
+                            </div>
+
+                            <!-- Default Text Input -->
+                            <input *ngSwitchDefault type="text" class="form-control" [formControlName]="item.keyName"
+                                   [placeholder]="(item.label === 'Payout' || item.keyName === 'payout') ? 'Amount ₹' : item.label"
+                                   [readonly]="item.isDisabled" [maxlength]="item.max" [minlength]="item.min" />
+                          </ng-container>
+                        </ng-template>
+                      </ng-template>
+                    </ng-template>
+                    <!-- Validation Messages -->
+                    <div class="validation-error"
+                      *ngIf="formControls[item.keyName]?.errors?.['pattern'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                      Invalid input pattern
+                    </div>
+                    <div class="validation-error"
+                      *ngIf="formControls[item.keyName]?.errors?.['required'] && (formControls[item.keyName]?.touched || isSubmitted_I)">
+                      Field is required
+                    </div>
+
+                  </div>
+                </ng-container>
+              </div>
+
+              <!-- Company & Premium Section -->
+              <div class="company-premium-section" *ngIf="form_I.get('status')?.value === 'FOLLOW_UP'">
+                <div class="section-header-small">
+                  <h5>
+                    <mat-icon>business</mat-icon>
+                    Company & Premium
+                  </h5>
+                </div>
+
+                <div class="company-premium-list">
+                  <div *ngFor="let cp of companyPremiumArr; let i = index" class="company-premium-item">
+
+                    <div class="cp-row">
+                      <div class="cp-field">
+                        <label>Company
+                          <span class="required-asterisk" *ngIf="isCompanyMandatory()">*</span>
+                        </label>
+                        <mat-select class="form-control" [(ngModel)]="cp.company" [ngModelOptions]="{standalone: true}">
+                          <mat-option *ngIf="loadingInsurers" disabled>Loading companies...</mat-option>
+                          <mat-option *ngIf="!loadingInsurers && insurerLoadError" disabled>
+                            {{ insurerLoadError }}
+                          </mat-option>
+                          <mat-option *ngFor="let option of insurersData" [value]="option.name">
+                            {{ option.name }}
+                          </mat-option>
+                        </mat-select>
+                        <div class="validation-error" *ngIf="isSubmitted_I && isCompanyMandatory() && (!cp.company || cp.company.trim() === '')">
+                          Company is required
+                        </div>
+                      </div>
+
+                      <div class="cp-field">
+                        <label>Premium
+                          <span class="required-asterisk" *ngIf="isPremiumMandatory()">*</span>
+                        </label>
+                        <input type="number" class="form-control" placeholder="Enter Premium" [(ngModel)]="cp.premium"
+                          [ngModelOptions]="{standalone: true}" />
+                        <div class="validation-error" *ngIf="isSubmitted_I && isPremiumMandatory() && (!cp.premium || cp.premium === null || cp.premium === '')">
+                          Premium is required
+                        </div>
+                      </div>
+
+                      <div class="cp-actions">
+                        <button *ngIf="i === companyPremiumArr.length - 1" type="button" class="btn btn-success btn-sm"
+                          (click)="addCompanyPremium()">
+                          <mat-icon>add</mat-icon>
+                        </button>
+                        <button *ngIf="companyPremiumArr.length > 1" type="button" class="btn btn-danger btn-sm"
+                          (click)="removeCompanyPremium(i)">
+                          <mat-icon>remove</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline-secondary" (click)="goBack()">
+                  <mat-icon>close</mat-icon>
+                  Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                  <mat-icon>save</mat-icon>
+                  Submit
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Section: Remark History (Full Width) -->
+    <div class="bottom-section" *ngIf="remarkList && remarkList?.length != 0">
+      <div class="remark-history-container">
+        <div class="section-header">
+          <h4 class="section-title">
+            <mat-icon>history</mat-icon>
+            Remark History
+          </h4>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-item" *ngFor="let remark of remarkList; let i = index">
+            <div class="timeline-marker">
+              <div class="timeline-dot"></div>
+              <div class="timeline-line" *ngIf="i !== remarkList.length - 1"></div>
+            </div>
+
+            <div class="timeline-content">
+              <div class="remark-card">
+                <div class="remark-header">
+                  <div class="remark-user">
+                    <mat-icon>person</mat-icon>
+                    {{ remark.userName }}
+                  </div>
+                  <div class="remark-date">{{ remark.date }}</div>
+                </div>
+
+                <div class="remark-body">
+                  <div class="remark-text"> Remark :- {{ remark.remark }}</div>
+                  <div class="remark-meta">
+                    <span class="status-badge" [class]="'status-' + remark.status?.toLowerCase()">
+                      Status :- {{ remark.status }}
+                    </span>
+                    <span class="source-badge">Source :- {{ remark.source }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

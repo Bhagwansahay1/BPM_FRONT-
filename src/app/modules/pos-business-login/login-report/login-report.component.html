@@ -1,0 +1,189 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2>{{activeLob}} Login Report</h2>
+
+            <div class="title_right" style="text-align: right;">
+              <div class="col-md-11 col-sm-11 col-xs-12">
+                <button routerLink="/posp-business-login/new-login/{{activeLob}}/0" class="btn btn-info"
+                  type="button">Add New <i class="fa fa-plus"></i></button>
+
+                <button (click)="IsFilterOpen()" class="btn btn-info" type="button">
+                  Filter's <i *ngIf="IsOpen==0" class="fa fa-plus"></i>
+                  <i *ngIf="IsOpen==1" class="fa fa-minus"></i>
+                </button>
+
+              </div>
+            </div>
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <form *ngIf="IsOpen==1" [formGroup]="searchForm" (ngSubmit)="search()">
+            <div class="row">
+
+              <!-- <div class="col-sm-4">
+                          <label class="control-label" for="label_id">LOB</label>
+                          <select class="form-control" formControlName="lob">
+                            <option disabled="" selected value="">---Select---</option>
+                            <option value="Motor">Motor</option>
+                        </select> 
+                      </div> -->
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Insurer</label>
+                <mat-select [multiple]="true" class="form-control" formControlName="ins_id">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['insurer'] | search : searchTxt" [value]="r.insurerId">
+                    {{ r.insurerName }}
+                  </mat-option>
+                </mat-select>
+              </div>
+
+              <div *ngIf="activeLob == 'Motor'" class="col-sm-4">
+                <label class="control-label" for="label_id">Product Type</label>
+                <mat-select [multiple]="true" class="form-control"
+                  formControlName="product">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['products'] | search : searchTxt" [value]="r.id">
+                    {{ r.name }}
+                  </mat-option>
+                </mat-select>
+              </div>
+
+              <div *ngIf="activeLob == 'Motor'" class="col-sm-4">
+                <label class="control-label" for="label_id">Plan/Policy Type</label>
+                <mat-select [multiple]="true" class="form-control" formControlName="policy_type">
+                  <mat-option class="custom-select-panel">
+                    <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                      placeholderLabel="Search" noEntriesFoundLabel="No matching data found">
+                    </ngx-mat-select-search>
+                  </mat-option>
+                  <mat-option *ngFor="let r of filterAr['policy_type'] | search : searchTxt" [value]="r.id">
+                    {{ r.name }}
+                  </mat-option>
+                </mat-select>
+              </div>
+            </div>
+
+            <div class="row">
+
+
+
+              <div class="col-sm-4">
+                <label class="control-label" for="label_id">Date or Date-Range</label>
+
+                <mat-date-range-input class="form-control" [rangePicker]="picker" [max]="maxDate">
+                  <input formControlName="start_date" matStartDate placeholder="Start date"
+                    (input)="onDateInput($event, 'start_date')">
+                  <input formControlName="end_date" matEndDate placeholder="End date"
+                    (input)="onDateInput($event, 'end_date')">
+                </mat-date-range-input>
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-date-range-picker #picker></mat-date-range-picker>
+
+
+                <div *ngIf="isSubmitted && formControls['start_date'].errors" class="ValidationError">
+                  <div *ngIf="formControls['start_date'].errors['required']">Date or Date-Range is required.</div>
+                </div>
+
+
+              </div>
+
+              <div class="col-sm-4" style="margin-top: 30px;">
+
+                <input type="submit" value="Search" class="btn btn-primary">
+
+                <input *ngIf="Is_Export==1" type="button" (click)="ExcelExport()" value="Export" class="btn btn-info">
+
+                <input type="button" (click)="ClearSearch()" value="Reset" class="btn btn-danger">
+
+              </div>
+
+              <!-- <hr style="width: 100%;"> -->
+            </div>
+          </form>
+
+
+          <div class="x_content table-responsive">
+
+            <table datatable [dtOptions]="dtOptions" class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Sr.No.</th>
+                  <th>Action</th>
+                  <th>SR No</th>
+                  <th>Status</th>
+                  <!-- <th>Remark</th> -->
+                  <th>RM Name/Code</th>
+                  <th>Partner Name/Code</th>
+                  <th>Customer Name</th>
+                  <th>LOB</th>
+                  <th *ngIf="activeLob=='Health'">Insurer</th>
+                  <th *ngIf="activeLob=='Motor'">Product</th>
+                  <th *ngIf="activeLob=='Motor'">Vehicle No.</th>
+                  <th>Policy No.</th>
+                  <th>Login Date/Time</th>
+                  <th>Last Update Date/Time</th>
+                </tr>
+              </thead>
+              <tbody *ngIf="dataAr?.length != 0">
+                <tr *ngFor="let row of dataAr">
+                  <td>{{row.SrNo}}.</td>
+                  <td>
+                    <!-- <a routerLink="/business-login/sr/{{activeLob}}/{{row.id}}" (click)="Edit(row.id)"><span class="label label-primary">Edit</span></a> &nbsp; -->
+
+                    <a (click)="getPolicyPdf(row)" href="javascript:void(0);"><span class="label label-info">Policy
+                        Doc</span></a>
+                  </td>
+                  <td>{{row.full_sr_no}}</td>
+                  <td>
+                    <span *ngIf="row.status==1" class="label label-success">Booked</span>
+                    <span *ngIf="row.status==2" class="label label-warning">Un-Booked</span>
+                    <span *ngIf="row.status==3" class="label label-danger">Cancelled</span>
+                  </td>
+                  <!-- <td>{{row.remark}}</td> -->
+                  <td>{{row.rmName}}</td>
+                  <td>{{row.agentName}}</td>
+                  <td>{{row.customer_name}}</td>
+                  <td>{{row.lob}}</td>
+                  <td *ngIf="activeLob=='Health'">{{row.insurerName}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.product}}</td>
+                  <td *ngIf="activeLob=='Motor'">{{row.reg_no}}</td>
+                  <td>{{row.policy_no}}</td>
+                  <td>{{row.add_stamp}}</td>
+                  <td>{{row.update_stamp}}</td>
+                </tr>
+              </tbody>
+
+              <tbody *ngIf="dataAr?.length == 0">
+                <tr>
+                  <td colspan="14" align="center">No data available !</td>
+                </tr>
+              <tbody>
+
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

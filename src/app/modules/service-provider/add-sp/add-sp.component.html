@@ -1,0 +1,560 @@
+<!-- page content -->
+<div class="right_col" role="main">
+  <div class="">
+
+
+    <div class="row">
+      <div class="col-md-12 col-sm-12 col-xs-12">
+        <div class="x_panel">
+          <div class="x_title">
+            <h2 *ngIf="id==0">Add New</h2>
+            <h2 *ngIf="id!=0">Edit New</h2>
+
+            <!-- <div class="title_right" style="text-align: right;">
+                  <div class="col-md-11 col-sm-11 col-xs-12">
+                    <button (click)="openAddDialog(0,'','')" class="btn btn-info" type="button">Add New <i class="fa fa-plus"></i></button>
+                  </div>
+                </div> -->
+
+            <div class="clearfix"></div>
+          </div>
+
+
+          <div class="x_content">
+
+            <div id="wizard" class="form_wizard wizard_horizontal">
+              <ul class="wizard_steps">
+                <li>
+                  <a [ngClass]="stepDoneI==1?'done':''" href="javascript:void(0);">
+                    <span class="step_no">1</span>
+                    <span class="step_descr"> Step 1<br /> <small>Personal Details</small> </span>
+                  </a>
+                </li>
+                <li>
+                  <a [ngClass]="stepDoneII==1?'done':''" href="javascript:void(0);">
+                    <span class="step_no">2</span>
+                    <span class="step_descr"> Step 2<br /> <small>Address Details</small> </span>
+                  </a>
+                </li>
+                <li>
+                  <a [ngClass]="stepDoneIII==1?'done':''" href="javascript:void(0);">
+                    <span class="step_no">3</span>
+                    <span class="step_descr"> Step 3<br /> <small>Banking Details</small> </span>
+                  </a>
+                </li>
+                <li>
+                  <a [ngClass]="stepDoneIV==1?'done':''" href="javascript:void(0);">
+                    <span class="step_no">4</span>
+                    <span class="step_descr"> Step 4<br /> <small>Document</small> </span>
+                  </a>
+                </li>
+
+
+              </ul>
+
+              <div *ngIf="stepI==1" id="step-1">
+                <form [formGroup]="form_I" (ngSubmit)="submitForm1()" class="">
+
+                  <div class="row">
+
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label>Type <span class="astrik">*</span></label>
+                        <select (change)="partner_type()" formControlName="partner_type" name="partner_type"
+                          class="form-control">
+                          <option value="1">Individual</option>
+                          <option value="2">Organization</option>
+                        </select>
+                        <div *ngIf="isSubmitted_I && formControls['partner_type'].errors" class="ValidationError">
+                          <div *ngIf="formControls['partner_type'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="name">Full Name <span class="astrik">*</span> </label>
+                        <input type="text" id="name" class="form-control" formControlName="name" name="name"
+                          (input)="sanitizeInput($event, 'name')" />
+                        <div *ngIf="isSubmitted_I && formControls['name'].errors" class="ValidationError">
+                          <div *ngFor="let error of getErrorMessages('name')">
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div *ngIf="form_I.value['partner_type']=='1'" class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="dob">Date Of Birth <span class="astrik">*</span> </label>
+                        <input type="date" id="dob" class="form-control" formControlName="dob" name="dob"
+                          [max]="minDate" (input)="sanitizeInput($event, 'dob')" />
+                        <div *ngIf="formControls['dob'].errors && (formControls['dob'].touched || isSubmitted_I)"
+                          class="ValidationError">
+                          <div *ngIf="formControls['dob'].errors['required']">Date Of Birth is required.</div>
+                          <div *ngIf="formControls['dob'].errors['invalidDate']">Invalid Date of Birth. Please select a
+                            valid date.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div *ngIf="form_I.value['partner_type']=='1'" class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label>Gender <span class="astrik">*</span></label>
+                        <select formControlName="gender" name="gender" class="form-control">
+                          <option>Male</option>
+                          <option>Female</option>
+                        </select>
+                        <div *ngIf="isSubmitted_I && formControls['gender'].errors" class="ValidationError">
+                          <div *ngIf="formControls['gender'].errors['required']">gender is required.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="mobile_no">Mobile No <span class="astrik">*</span> </label>
+                        <input type="text" id="mobile_no" maxlength="10" Onlynumber class="form-control"
+                          formControlName="mobile_no" name="mobile_no" (input)="sanitizeInput($event, 'mobile_no')" />
+                        <div *ngIf="isSubmitted_I && formControls['mobile_no'].errors" class="ValidationError">
+                          <div *ngIf="formControls['mobile_no'].errors['required']">Mobile No is required.</div>
+                          <div *ngIf="formControls['mobile_no'].errors['pattern']">Please enter vaild mobile no!</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div *ngIf="form_I.value['partner_type']=='1'" class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="qualification_name">Qualification <span class="astrik">*</span> </label>
+                        <select id="qualification_name" class="form-control" formControlName="qualification_name"
+                          name="qualification_name">
+                          <option value="" selected disabled>--select--</option>
+                          <option value="10th">10th</option>
+                          <option value="12th">12th</option>
+                          <option value="Graduation">Graduation</option>
+                          <option value="Post Graduation">Post Graduation</option>
+                        </select>
+                        <div *ngIf="isSubmitted_I && formControls['qualification_name'].errors" class="ValidationError">
+                          <div *ngIf="formControls['qualification_name'].errors['required']">this field is required.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="email">Email <span class="astrik">*</span> </label>
+                        <input type="text" id="email" smallLetter class="form-control" formControlName="email"
+                          name="email" maxlength="50" (input)="sanitizeInput($event, 'email')" />
+                        <div *ngIf="isSubmitted_I && formControls['email'].errors" class="ValidationError">
+                          <div *ngIf="formControls['email'].errors['required']">email is required.</div>
+                          <div *ngIf="formControls['email'].errors['pattern']">Please enter vaild email!</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div *ngIf="form_I.value['partner_type']=='1'" class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="aadhar_no">Aadhar No. <span class="astrik">*</span> </label>
+                        <input type="text" id="aadhar_no" maxlength="12" Onlynumber class="form-control"
+                          formControlName="aadhar_no" name="aadhar_no" />
+                        <div *ngIf="isSubmitted_I && formControls['aadhar_no'].errors" class="ValidationError">
+                          <div *ngIf="formControls['aadhar_no'].errors['required']">Aadhar No. is required.</div>
+                          <div *ngIf="formControls['aadhar_no'].errors['pattern']">Please enter vaild Aadhar no.!</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="pan_no">Pan No. <span class="astrik">*</span> </label>
+                        <input type="text" id="pan_no" Camalcase class="form-control" formControlName="pan_no"
+                          name="pan_no" maxlength="10" (input)="sanitizeInput($event, 'pan_no')" />
+                        <div *ngIf="isSubmitted_I && formControls['pan_no'].errors" class="ValidationError">
+                          <div *ngIf="formControls['pan_no'].errors['required']">Pan No. is required.</div>
+                          <div *ngIf="formControls['pan_no'].errors['pattern']">Please enter vaild Pan no.!</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                      <button type="submit" class="btn btn-primary">Next</button>
+                      <!--<button class="btn btn-danger" (click)="CloseModel()">Cancel</button>-->
+                    </div>
+
+                  </div>
+
+
+
+                </form>
+              </div>
+
+              <div *ngIf="stepII==1" id="step-2">
+                <form [formGroup]="form_II" (ngSubmit)="submitForm2()" class="">
+
+                  <div class="row">
+
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                      <div class="form-group">
+                        <label for="address">Address Line 1 <span class="astrik">*</span> </label>
+                        <input type="text" id="address" class="form-control" formControlName="address_line_1"
+                          name="address_line_1" (input)="sanitizeInput($event, 'address_line_1')" />
+                        <div *ngIf="isSubmitted_II && fc_2['address_line_1'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['address_line_1'].errors['required']">address is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                      <div class="form-group">
+                        <label for="address_line_2">Address Line 2 <span class="astrik">*</span> </label>
+                        <input type="text" id="address_line_2" class="form-control" formControlName="address_line_2"
+                          name="address_line_2" (input)="sanitizeInput($event, 'address_line_2')" />
+                        <div *ngIf="isSubmitted_II && fc_2['address_line_2'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['address_line_2'].errors['required']">address is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-4 col-sm-4 col-xs-12">
+                      <div class="form-group">
+                        <label for="address_line_3">Address Line 3 </label>
+                        <input type="text" id="address_line_3" class="form-control" formControlName="address_line_3"
+                          name="address_line_3" (input)="sanitizeInput($event, 'address_line_3')" />
+                        <div *ngIf="isSubmitted_II && fc_2['address_line_3'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['address_line_3'].errors['required']">address is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3 col-xs-12">
+                      <div class="form-group">
+                        <label for="State">State <span class="astrik">*</span> </label>
+
+                        <mat-select (selectionChange)="getDistrict($event.value)" class="form-control"
+                          formControlName="state_id">
+                          <mat-option style="background-color: #fff;" class="custom-select-panel">
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                              placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                              (input)="sanitizeInput($event, 'state')">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                          <mat-option *ngFor="let r of statesAr | search : searchTxt" [value]="r.stateId">
+                            {{ r.state }}
+                          </mat-option>
+                        </mat-select>
+
+                        <div *ngIf="isSubmitted_II && fc_2['state_id'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['state_id'].errors['required']">State is required.</div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3 col-xs-12">
+                      <div class="form-group">
+                        <label for="State">District <span class="astrik">*</span> </label>
+                        <mat-select (selectionChange)="getCity($event.value)" class="form-control"
+                          formControlName="district_id">
+                          <mat-option style="background-color: #fff;" class="custom-select-panel">
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                              placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                              (input)="sanitizeInput($event, 'District')"></ngx-mat-select-search></mat-option>
+                          <mat-option *ngFor="let r of districtAr | search : searchTxt" [value]="r.districtId">
+                            {{ r.District }}
+                          </mat-option>
+                        </mat-select>
+                        <div *ngIf="isSubmitted_II && fc_2['district_id'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['district_id'].errors['required']">district is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3 col-xs-12">
+                      <div class="form-group">
+                        <label for="State">City <span class="astrik">*</span> </label>
+                        <mat-select (selectionChange)="getPincode($event.value)" class="form-control"
+                          formControlName="city_id">
+                          <mat-option style="background-color: #fff;" class="custom-select-panel">
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                              placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                              (input)="sanitizeInput($event, 'City')"></ngx-mat-select-search></mat-option>
+                          <mat-option *ngFor="let r of cityAr | search : searchTxt" [value]="r.cityId">
+                            {{ r.City }}
+                          </mat-option>
+                        </mat-select>
+                        <div *ngIf="isSubmitted_II && fc_2['city_id'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['city_id'].errors['required']">city is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3 col-xs-12">
+                      <div class="form-group">
+                        <label for="pincode">Pincode <span class="astrik">*</span> </label>
+                        <!-- <input type="text" id="pincode" class="form-control" formControlName="pincode" name="pincode"  /> -->
+
+                        <mat-select class="form-control" formControlName="pincode">
+                          <mat-option style="background-color: #fff;" class="custom-select-panel">
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                              placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                              (input)="sanitizeInput($event, 'Pin_Code')"></ngx-mat-select-search></mat-option>
+                          <mat-option *ngFor="let r of pincodeAr | search : searchTxt" [value]="r.Pin_Code">
+                            {{ r.Pin_Code }}
+                          </mat-option>
+                        </mat-select>
+
+                        <div *ngIf="isSubmitted_II && fc_2['pincode'].errors" class="ValidationError">
+                          <div *ngIf="fc_2['pincode'].errors['required']">pincode is required.</div>
+                          <div *ngIf="fc_2['pincode'].errors['pattern']">Please enter vaild pincode!</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                      <button type="button" (click)="Previous(2)" class="btn btn-danger">Previous</button>
+                      <button type="submit" class="btn btn-primary">Next</button>
+                    </div>
+
+                  </div>
+                </form>
+              </div>
+
+              <div *ngIf="stepIII==1" id="step-3">
+                <form [formGroup]="form_III" (ngSubmit)="submitForm3()" class="">
+
+                  <div class="row">
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="bank_id">Select Bank <span class="astrik">*</span> </label>
+                        <mat-select class="form-control" formControlName="bank_id" [(value)]="selectedBankId" (selectionChange)="onBankChange($event)">
+                          <mat-option style="background-color: #fff;" class="custom-select-panel">
+                            <ngx-mat-select-search [(ngModel)]="searchTxt" (ngModelChange)="searchBank($event)"
+                              [ngModelOptions]="{standalone: true}" placeholderLabel="Search"
+                              noEntriesFoundLabel="No matching data found" (input)="sanitizeInput($event, 'financer')">
+                            </ngx-mat-select-search>
+                          </mat-option>
+                            <mat-option *ngFor="let r of banksAr | search : searchTxt" [value]="r.financerId">
+                              {{ r.financer }}
+                            </mat-option>
+                        </mat-select>
+                        <div *ngIf="isSubmitted_III && fc_3['bank_id'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['bank_id'].errors['required']">this field is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="branch_name">Branch Name <span class="astrik">*</span> </label>
+                        <input [readonly]="isReadOnly" type="text" id="branch_name" class="form-control" formControlName="branch_name"
+                          name="branch_name" maxlength="30" (input)="sanitizeInput($event, 'branch_name')">
+                        <div *ngIf="isSubmitted_III && fc_3['branch_name'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['branch_name'].errors['required']">branch name is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="account_type">Account Type <span class="astrik">*</span> </label>
+                        <select id="account_type" class="form-control" formControlName="account_type"
+                          name="account_type">
+                          <option value="" selected disabled>--select--</option>
+                          <option value="Saving">Saving</option>
+                          <option value="Current">Current</option>
+                        </select>
+                        <div *ngIf="isSubmitted_III && fc_3['account_type'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['account_type'].errors['required']">this field is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="account_holder_name">Account Holder Name </label>
+                        <input [readonly]="isReadOnly" type="text" id="account_holder_name" class="form-control"
+                          formControlName="account_holder_name" name="account_holder_name"
+                          (input)="sanitizeInput($event, 'account_holder_name')">
+                        <div *ngIf="isSubmitted_III && fc_3['account_holder_name'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['account_holder_name'].errors['required']">account holder name is required.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="account_no">Account No.</label>
+                        <input [readonly]="isReadOnly" type="text" id="account_no" class="form-control" formControlName="account_no"
+                          name="account_no" minlength="8" maxlength="20" (input)="sanitizeInput($event, 'account_no')">
+                        <div *ngIf="isSubmitted_III && fc_3['account_no'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['account_no'].errors['required']">account no is required.</div>
+                          <div *ngIf="fc_3['account_no'].errors['pattern']">Please enter vaild account no!</div>
+
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-4 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="ifsc_code">IFSC Code <span class="astrik">*</span> </label>
+                        <input [readonly]="isReadOnly" type="text" id="ifsc_code" class="form-control" formControlName="ifsc_code"
+                          name="ifsc_code" (input)="sanitizeInput($event, 'ifsc_code')">
+                        <div *ngIf="isSubmitted_III && fc_3['ifsc_code'].errors" class="ValidationError">
+                          <div *ngIf="fc_3['ifsc_code'].errors['required']">IFSC code is required.</div>
+                          <div *ngIf="fc_3['ifsc_code'].errors['pattern']">Please enter vaild IFSC code!</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                      <button type="button" (click)="Previous(3)" class="btn btn-danger">Previous</button>
+                      <button type="submit" class="btn btn-primary">Next</button>
+                    </div>
+
+
+                  </div>
+                </form>
+              </div>
+
+              <div *ngIf="stepIV==1" id="step-3">
+                <form [formGroup]="form_IV" (ngSubmit)="submitForm4()" class="">
+
+                  <div class="row">
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="photo">Photo <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'photo')" type="file" id="photo" class="form-control"
+                          formControlName="photo" name="photo">
+                        <div *ngIf="isSubmitted_IV && fc_4['photo'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['photo'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="signature">Signature <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'signature')" type="file" id="signature"
+                          class="form-control" formControlName="signature" name="signature">
+                        <div *ngIf="isSubmitted_IV && fc_4['signature'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['signature'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="aadhar_card">Aadhar card front <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'aadhar_card_front')" type="file" id="aadhar_card_front"
+                          class="form-control" formControlName="aadhar_card_front" name="aadhar_card_front">
+                        <div *ngIf="isSubmitted_IV && fc_4['aadhar_card_front'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['aadhar_card_front'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="aadhar_card">Aadhar card back <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'aadhar_card_back')" type="file" id="aadhar_card_back"
+                          class="form-control" formControlName="aadhar_card_back" name="aadhar_card_back">
+                        <div *ngIf="isSubmitted_IV && fc_4['aadhar_card_back'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['aadhar_card_back'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="pancard">Pancard <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'pancard')" type="file" id="pancard" class="form-control"
+                          formControlName="pancard" name="pancard">
+                        <div *ngIf="isSubmitted_IV && fc_4['pancard'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['pancard'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="qualification">10th/12th/Graduation <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'qualification')" type="file" id="qualification"
+                          class="form-control" formControlName="qualification" name="qualification">
+                        <div *ngIf="isSubmitted_IV && fc_4['qualification'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['qualification'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="cheque">Cheque Copy <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'cheque')" type="file" id="cheque" class="form-control"
+                          formControlName="cheque" name="cheque">
+                        <div *ngIf="isSubmitted_IV && fc_4['cheque'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['cheque'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-12 col-xs-12">
+                      <div class="form-group">
+                        <label for="other">Other <!--<span class="astrik">*</span>--> </label>
+                        <input (change)="UploadDocss($event,'other')" type="file" id="other" class="form-control"
+                          formControlName="other" name="other">
+                        <div *ngIf="isSubmitted_IV && fc_4['other'].errors" class="ValidationError">
+                          <div *ngIf="fc_4['other'].errors['required']">type is required.</div>
+                        </div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-sm-6">
+                      <label class="control-label" for="label_id">Select Relationship Manager</label>
+                      <mat-select formControlName="rm_id" class="form-control">
+                        <mat-option class="custom-select-panel">
+                          <ngx-mat-select-search [(ngModel)]="searchTxt" [ngModelOptions]="{standalone: true}"
+                            placeholderLabel="Search" noEntriesFoundLabel="No matching data found"
+                            (input)="sanitizeInput($event, 'name')">
+                          </ngx-mat-select-search>
+                        </mat-option>
+                        <mat-option *ngFor="let r of rm_ar | search : searchTxt" [value]="r.id">
+                          {{ r.name + ' ' + (r.username) }}
+                        </mat-option>
+                      </mat-select>
+
+                      <div *ngIf="isSubmitted_IV && fc_4['rm_id'].errors" class="ValidationError">
+                        <div *ngIf="fc_4['rm_id'].errors['required']">Please choose the Relationship Manager.</div>
+                      </div>
+                    </div>
+
+
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="text-align: right;">
+                      <button type="button" (click)="Previous(4)" class="btn btn-danger">Previous</button>
+                      <button type="submit" class="btn btn-primary">Next</button>
+                    </div>
+
+
+                  </div>
+                </form>
+              </div>
+
+            </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- /page content -->

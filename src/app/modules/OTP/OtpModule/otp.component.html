@@ -1,0 +1,70 @@
+<!-- page content -->
+<div class="right_col" role="main">
+    <div class="">
+        
+    
+        <div class="row">
+          <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="x_panel">
+              <!-- <div class="x_title">
+                <h2>OTP</h2>
+  
+                <div class="title_right" style="text-align: right;">
+                  <div class="col-md-11 col-sm-11 col-xs-12">
+                    <button (click)="openAddDialog(0,'','')" class="btn btn-info" type="button">Add New <i class="fa fa-plus"></i></button>
+                  </div>
+                </div>
+  
+                <div class="clearfix"></div>
+              </div> -->
+  
+              
+              <div class="x_content">
+                 
+                <table datatable [dtOptions]="dtOptions" class="table table-hover">
+                  <thead>
+                    <tr>
+                      <th>Sr.No.</th>
+                      <th>Username</th>
+                      <th>Name</th>
+                      <th>Status</th>
+                      <th>OTP</th>
+                      <th>Create Date</th>
+                      <th>Last Update Date</th>   
+                    </tr>
+                  </thead>
+                  <tbody *ngIf="dataAr?.length != 0">
+                    <tr *ngFor="let row of dataAr">
+                      <td>{{row.SrNo}}.</td>
+                      <td>{{row.username}}</td>
+                      <td>{{row.name}}</td>
+                      <td>
+                        <span *ngIf="row.status==8" class="label label-danger">Rejected</span>
+                        <span *ngIf="row.status==0" class="label label-warning">Pending For QC</span>
+                        <span *ngIf="row.status==5" class="label label-success">Active</span>
+                        <span *ngIf="row.status==9" class="label label-warning">Incomplete</span>
+                        <span *ngIf="row.status==2" class="label label-danger">In-Active</span>
+                      </td>
+                      <td>{{row.otp}}</td>
+                      <td>{{row.add_stamp}}</td>
+                      <td>{{row.update_stamp}}</td>
+                    </tr>       
+                  </tbody>
+  
+                  <tbody *ngIf="dataAr?.length == 0">
+                    <tr>
+                      <td colspan="6" align="center">No data available !</td>
+                    </tr>
+                  <tbody>
+  
+                    
+                </table>
+  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>     
+  </div>
+  <!-- /page content -->
+  
